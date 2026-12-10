@@ -94,7 +94,7 @@ nav button[aria-current=page] svg{color:#e0b000}
 .memo .h{display:flex;justify-content:space-between;font-size:12px;color:rgba(0,0,0,.5);margin-bottom:4px}
 .add{width:100%;min-height:52px;border-radius:14px;border:2px dashed var(--line);color:var(--sub);font-weight:700;margin-bottom:10px}
 /* 시트 */
-.qa .go.ai{background:linear-gradient(135deg,#ffd650,#ff8ec7 60%,#b99cff);padding:0 14px;margin-left:6px;font-size:18px}
+.qa .go.ai{background:var(--card2);padding:0 14px;margin-left:6px;font-size:18px}
 .ai-it{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border-radius:12px;padding:10px 12px;border-left:4px solid var(--c,#b99cff);margin-top:8px}
 .ai-it input{width:22px;height:22px;margin:1px 0 0;accent-color:#e6b800;flex:none}
 .ai-it .m{flex:1;min-width:0}.ai-it .k{font-size:12px;padding:2px 8px;border-radius:10px;background:var(--line);flex:none}
@@ -111,6 +111,20 @@ nav button[aria-current=page] svg{color:#e0b000}
 .sh .bt button{flex:1;min-height:48px;border-radius:12px;background:var(--card2);font-weight:700}
 .sh .bt .pri{background:var(--acc);color:#1d1d1f}
 .small{font-size:13px;color:var(--sub);margin-top:10px}
+
+/* ===== 디자인 A · 차분한 다크 (v1.4) ===== */
+:root{--acc:#ffd650}
+header h1{font-weight:800;letter-spacing:-.03em}
+header .d{font-weight:600}
+h2{font-size:13px;color:var(--ink);margin:20px 6px 6px}
+h2.late{color:var(--late)}
+.row{background:transparent;padding:10px 12px;border-radius:14px;min-height:56px}
+.row::before{display:none}
+.ck{border-color:var(--c,var(--sub));margin-left:0}
+.late .row{background:var(--lateBg)}
+.tx .t{font-weight:600}
+.dd .k{box-shadow:none;background:var(--card2)}
+.qa .in{border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.3),0 0 0 1px var(--line)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1e1e20">
