@@ -1,0 +1,101 @@
+/* 아이폰·아이패드·웹용: 안드로이드 앱의 Native 다리를 브라우저에서 흉내 낸다. 세션과 AI 키는 이 기기 브라우저에만 저장. */
+(function () {
+  if (window.Native) return;
+  document.documentElement.classList.add('webapp');
+  var BASE = 'https://diuoixzaufnqqdkuygtz.supabase.co', KEY = 'sb_publishable_zZ51bjkI6anXUehVvK_Ffw_K7ZuFpRG';
+  var HERE = location.origin + location.pathname;
+  var LS = window.localStorage;
+  function get(k) { try { return JSON.parse(LS.getItem('ms.' + k)); } catch (e) { return null; } }
+  function set(k, v) { if (v == null) LS.removeItem('ms.' + k); else LS.setItem('ms.' + k, JSON.stringify(v)); }
+  function b64url(bytes) { var s = ''; bytes.forEach(function (b) { s += String.fromCharCode(b); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function enc(t) { return btoa(unescape(encodeURIComponent(t))); }
+  function reply(id, code, text, already) {
+    var ok = code >= 200 && code < 300;
+    if (!ok && code > 0 && !already) text = JSON.stringify({ status: code, message: text });
+    setTimeout(function () { window.Native_cb && window.Native_cb(id, ok, enc(text || '')); }, 0);
+  }
+  function keep(j) {
+    var s = { access: j.access_token, refresh: j.refresh_token, exp: Date.now() + ((j.expires_in || 3600) - 60) * 1000 };
+    var u = j.user || {}, md = u.user_metadata || {};
+    s.email = u.email || (get('s') || {}).email || ''; s.name = md.full_name || md.name || (get('s') || {}).name || '';
+    set('s', s);
+  }
+  async function raw(method, url, body, bearer, prefer) {
+    var h = { apikey: KEY, 'Content-Type': 'application/json; charset=utf-8' };
+    if (bearer) h.Authorization = 'Bearer ' + bearer;
+    if (prefer) h.Prefer = prefer;
+    try { var r = await fetch(url, { method: method, headers: h, body: body || undefined }); return [r.status, await r.text()]; }
+    catch (e) { return [0, JSON.stringify({ status: 0, message: '인터넷 연결을 확인해 주세요' })]; }
+  }
+  var refreshing = null;
+  function refresh() {
+    if (refreshing) return refreshing;
+    refreshing = (async function () {
+      var s = get('s'); if (!s || !s.refresh) return false;
+      var r = await raw('POST', BASE + '/auth/v1/token?grant_type=refresh_token', JSON.stringify({ refresh_token: s.refresh }));
+      if (r[0] === 200) { keep(JSON.parse(r[1])); return true; }
+      if (r[0] === 400 || r[0] === 401) set('s', null);
+      return false;
+    })().finally(function () { refreshing = null; });
+    return refreshing;
+  }
+  function uid() { try { var p = ((get('s') || {}).access || '').split('.')[1]; return JSON.parse(decodeURIComponent(escape(atob(p.replace(/-/g, '+').replace(/_/g, '/'))))).sub || ''; } catch (e) { return ''; } }
+
+  window.Native = {
+    web: true,
+    getToken: function () { return ''; },
+    setToken: function () { },
+    signedIn: function () { return !!(get('s') && get('s').refresh); },
+    account: function () { var s = get('s') || {}; return JSON.stringify({ id: uid(), email: s.email || '', name: s.name || '' }); },
+    login: async function () {
+      var r = new Uint8Array(48); crypto.getRandomValues(r); var v = b64url(r);
+      var d = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)));
+      set('verifier', v);
+      location.href = BASE + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(HERE) + '&code_challenge=' + b64url(d) + '&code_challenge_method=s256';
+    },
+    logout: function () { set('s', null); },
+    cloud: async function (id, method, path, body, prefer) {
+      if (!this.signedIn()) return reply(id, 401, '로그인이 필요해요');
+      for (var i = 0; i < 2; i++) {
+        if (Date.now() > (get('s') || {}).exp) await refresh();
+        var r = await raw(method, BASE + path, body, (get('s') || {}).access, prefer);
+        if (r[0] === 401 && i === 0 && await refresh()) continue;
+        return reply(id, r[0], r[1]);
+      }
+      reply(id, 401, '다시 로그인해 주세요');
+    },
+    request: function (id) { reply(id, 0, JSON.stringify({ status: 0, code: 'no_native', message: '노션 연결은 PC·갤럭시 앱에서 해 주세요' }), true); },
+    getAI: function () { var a = get('ai') || {}; return JSON.stringify({ provider: a.provider || '', model: a.model || '', hasKey: !!a.key }); },
+    setAI: function (json) { var n = {}; try { n = JSON.parse(json); } catch (e) { return; } var a = get('ai') || {}; a.provider = n.provider || ''; a.model = n.model || ''; if (n.key != null) a.key = String(n.key).trim(); set('ai', a); },
+    ai: async function (id, url, headers, body) {
+      try {
+        var u = new URL(url);
+        if (u.protocol !== 'https:' || ['generativelanguage.googleapis.com', 'api.anthropic.com', 'api.openai.com', 'api.groq.com'].indexOf(u.hostname) < 0) throw new Error('허용되지 않은 주소');
+        var key = (get('ai') || {}).key || '', hs = JSON.parse(headers), h = {};
+        Object.keys(hs).forEach(function (k) { h[k] = String(hs[k]).replace('__KEY__', key); });
+        if (u.hostname === 'api.anthropic.com') h['anthropic-dangerous-direct-browser-access'] = 'true';
+        var r = await fetch(url, { method: 'POST', headers: h, body: body }), t = await r.text();
+        if (r.status >= 400) { var rawj = null; try { rawj = JSON.parse(t); } catch (e) { } return reply(id, r.status, JSON.stringify({ status: r.status, message: 'AI 오류', raw: rawj }), true); }
+        reply(id, r.status, t);
+      } catch (e) { reply(id, 0, JSON.stringify({ status: 0, message: String(e.message || e) }), true); }
+    },
+    openUrl: function (u) { if (/^https:\/\//.test(u)) window.open(u, '_blank', 'noopener'); },
+    refreshWidget: function () { },
+    exit: function () { }
+  };
+
+  // 구글 로그인에서 돌아왔을 때
+  var q = new URLSearchParams(location.search), code = q.get('code'), err = q.get('error_description');
+  if (code || err) {
+    history.replaceState(null, '', HERE);
+    window.__loginDone = (async function () {
+      if (err) return err;
+      var v = get('verifier'); if (!v) return '로그인을 처음부터 다시 해 주세요';
+      var r = await raw('POST', BASE + '/auth/v1/token?grant_type=pkce', JSON.stringify({ auth_code: code, code_verifier: v }));
+      if (r[0] !== 200) return '로그인 실패 (' + r[0] + ')';
+      keep(JSON.parse(r[1])); set('verifier', null); return null;
+    })();
+    window.addEventListener('load', function () { window.__loginDone.then(function (e) { window.onLogin && window.onLogin(e || null); }); });
+  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () { });
+})();

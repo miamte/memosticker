@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>메모 스티커 다운로드</title>
+<meta name="description" content="바탕화면에 붙이는 메모와 달력. Windows, Mac, 갤럭시, 아이폰, 아이패드 어디서나 같은 구글 계정으로.">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1e1e20">
+<style>
+:root{--bg:#1e1e20;--card:#2a2a2d;--card2:#333337;--line:#3d3d42;--ink:#f4f1ea;--mut:#a9a59c;--y:#ffd650;--yk:#2b2410;--g:#7bd88f}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{max-width:880px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 24px;text-align:center}
+.logo{width:84px;height:84px;border-radius:22px;box-shadow:0 10px 30px rgba(255,214,80,.18)}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.2;margin:18px 0 8px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 auto;max-width:520px}
+.main{margin:32px auto 8px;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;text-align:center}
+.main .for{font-size:14px;color:var(--mut)}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 6px;width:100%;min-height:58px;border-radius:14px;background:var(--y);color:var(--yk);font-weight:800;font-size:18px;text-decoration:none;border:0;cursor:pointer}
+.big:hover{filter:brightness(1.05)}
+.big:focus-visible,.opt:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sm{font-size:13px;color:var(--mut)}
+.alt{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.alt a{font-size:14px;color:var(--mut)}
+.steps{text-align:left;margin:16px 0 0;padding:14px 16px;background:var(--card2);border-radius:12px;font-size:14px}
+.steps ol{margin:6px 0 0;padding-left:20px}
+.steps li{margin:4px 0}
+.steps b{color:var(--y)}
+h2{font-size:20px;margin:48px 0 14px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.opt{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:96px}
+.opt:hover{border-color:var(--y)}
+.opt .ic{font-size:24px}
+.opt b{display:block;margin-top:4px}
+.opt span{font-size:13px;color:var(--mut)}
+.opt.me{border-color:var(--y);box-shadow:0 0 0 1px var(--y) inset}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.f b{display:block}.f p{margin:4px 0 0;color:var(--mut);font-size:14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:700}
+details p,details li{color:var(--mut);font-size:14px}
+code{background:var(--card2);padding:2px 6px;border-radius:6px;font-size:13px;word-break:break-all}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:40px 0 56px}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+  <img class="logo" src="icon-192.png" alt="">
+  <h1>메모 스티커</h1>
+  <p class="sub">바탕화면에 붙여 두는 메모와 달력. 컴퓨터, 휴대폰, 태블릿 어디서나 같은 구글 계정으로 똑같이 보여요.</p>
+</header>
+
+<section class="main" id="main" aria-live="polite">
+  <div class="for" id="for">기기를 확인하고 있어요…</div>
+  <a class="big" id="go" href="#all">내 기기에 맞는 버전 받기</a>
+  <div class="sm" id="meta"></div>
+  <div class="steps" id="steps" hidden></div>
+  <div class="alt" id="alt"></div>
+</section>
+
+<h2 id="all">다른 기기용</h2>
+<div class="grid">
+  <a class="opt" data-k="win" href="https://github.com/miamte/memosticker/releases/latest/download/MemoSticker-Setup.exe"><div class="ic">🪟</div><b>Windows PC</b><span>설치 파일 (.exe)</span></a>
+  <a class="opt" data-k="mac" href="https://github.com/miamte/memosticker/releases/latest/download/MemoSticker-mac-arm64.zip"><div class="ic">💻</div><b>Mac (Apple 칩)</b><span>M1·M2·M3·M4</span></a>
+  <a class="opt" data-k="macx" href="https://github.com/miamte/memosticker/releases/latest/download/MemoSticker-mac-intel.zip"><div class="ic">🖥️</div><b>Mac (인텔)</b><span>2020년 이전 맥</span></a>
+  <a class="opt" data-k="and" href="https://github.com/miamte/memosticker/releases/latest/download/MemoSticker-android.apk"><div class="ic">🤖</div><b>갤럭시·안드로이드</b><span>앱 설치 파일 (.apk)</span></a>
+  <a class="opt" data-k="ios" href="app/"><div class="ic">📱</div><b>아이폰·아이패드</b><span>홈 화면에 추가</span></a>
+  <a class="opt" data-k="web" href="app/"><div class="ic">🌐</div><b>웹에서 바로 쓰기</b><span>설치 없이</span></a>
+</div>
+
+<h2>이런 걸 할 수 있어요</h2>
+<div class="feat">
+  <div class="f"><b>📌 바탕화면 스티커</b><p>메모와 달력을 원하는 모니터, 원하는 자리에 붙여 둬요.</p></div>
+  <div class="f"><b>✍️ 한 줄로 일정 추가</b><p>"금요일 7시 저녁"처럼 쓰면 날짜와 시간을 알아서 넣어요.</p></div>
+  <div class="f"><b>👥 친구와 일정 공유</b><p>@친구이름 을 붙이면 친구 달력에도 같은 일정이 생겨요.</p></div>
+  <div class="f"><b>✨ AI로 정리</b><p>긴 공지를 붙여 넣으면 일정과 할 일로 나눠 줘요. (내 AI 키 사용)</p></div>
+</div>
+
+<h2>설치할 때 자주 묻는 것</h2>
+<details><summary>Windows: "Windows의 PC 보호" 파란 창이 떠요</summary>
+<p>아직 유료 인증서로 서명하지 않은 새 앱이라 나오는 안내예요. <b>추가 정보</b>를 누른 뒤 <b>실행</b>을 누르면 설치돼요. 설치하면 바탕화면과 시작 메뉴에 "메모 스티커"가 생겨요.</p></details>
+<details><summary>Mac: "열 수 없습니다" 또는 "손상되었습니다"라고 나와요</summary>
+<ol><li>받은 zip을 열면 나오는 <b>MemoSticker</b>를 <b>응용 프로그램</b> 폴더로 옮겨요.</li>
+<li>한 번 열어 보고 막히면 <b>시스템 설정 → 개인정보 보호 및 보안</b> 아래쪽의 <b>그래도 열기</b>를 눌러요.</li>
+<li>"손상되었습니다"라고 나오면 터미널에 아래 한 줄을 붙여 넣고 다시 열어요.<br><code>xattr -cr /Applications/MemoSticker.app</code></li></ol></details>
+<details><summary>갤럭시: "출처를 알 수 없는 앱" 안내가 나와요</summary>
+<p>Play 스토어 밖에서 받은 앱이라 나오는 안내예요. <b>설정</b>을 눌러 이 출처 허용을 켜고 돌아와 <b>설치</b>를 눌러요. Play 프로텍트 창이 뜨면 <b>무시하고 설치</b>를 누르면 돼요.</p></details>
+<details><summary>아이폰·아이패드는 앱스토어에 없나요?</summary>
+<p>지금은 웹앱으로 써요. Safari에서 열고 <b>공유</b> 버튼 → <b>홈 화면에 추가</b>를 누르면 앱처럼 아이콘이 생기고 전체 화면으로 열려요. 데이터는 다른 기기와 같은 구글 계정으로 맞춰져요.</p></details>
+<details><summary>여러 기기에서 똑같이 보려면요?</summary>
+<p>모든 기기에서 같은 구글 계정으로 로그인하면 돼요. 노션 연결과 AI 키는 선택이고, 키는 각 기기 안에만 저장돼요.</p></details>
+
+<footer>메모 스티커 · <a href="https://github.com/miamte/memosticker/releases">모든 버전 보기</a></footer>
+</div>
+
+<script>
+(function () {
+  var R = 'https://github.com/miamte/memosticker/releases/latest/download/';
+  var ua = navigator.userAgent, touch = navigator.maxTouchPoints > 1;
+  var isIPad = /iPad/.test(ua) || (/Macintosh/.test(ua) && touch);
+  var isIOS = /iPhone|iPod/.test(ua) || isIPad;
+  var isAnd = /Android/.test(ua);
+  var isWin = /Windows/.test(ua);
+  var isMac = !isIOS && /Macintosh|Mac OS X/.test(ua);
+  var standalone = window.navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+  function alt(list) { $('alt').innerHTML = ''; list.forEach(function (x) { var a = document.createElement('a'); a.href = x[1]; a.textContent = x[0]; $('alt').appendChild(a); }); }
+  function mark(k) { var e = document.querySelector('.opt[data-k="' + k + '"]'); if (e) e.classList.add('me'); }
+  function steps(html) { $('steps').innerHTML = html; $('steps').hidden = false; }
+  var go = $('go');
+  if (isIOS) {
+    var dev = isIPad ? '아이패드' : '아이폰';
+    $('for').textContent = dev + '를 쓰고 계시네요';
+    go.textContent = '📱 메모 스티커 열기'; go.href = 'app/';
+    $('meta').textContent = '설치 없이 바로 열리고, 홈 화면에 추가하면 앱처럼 써요.';
+    steps('<b>홈 화면에 추가하는 법</b><ol><li>Safari에서 위 버튼을 눌러 열어요.</li><li>아래(아이패드는 위) <b>공유</b> 버튼 <span aria-hidden="true">⬆️</span>을 눌러요.</li><li><b>홈 화면에 추가</b> → <b>추가</b>를 눌러요.</li></ol>');
+    mark('ios');
+  } else if (isAnd) {
+    $('for').textContent = '갤럭시·안드로이드 폰이네요';
+    go.textContent = '🤖 앱 받기 (.apk)'; go.href = R + 'MemoSticker-android.apk';
+    $('meta').textContent = '받은 파일을 누르면 설치돼요. 앱 위젯도 같이 생겨요.';
+    steps('<b>설치하는 법</b><ol><li>다운로드가 끝나면 알림이나 <b>내 파일 → 다운로드</b>에서 파일을 눌러요.</li><li>"출처를 알 수 없는 앱"이 나오면 <b>설정</b> → 허용을 켜고 돌아와요.</li><li><b>설치</b>를 눌러요.</li></ol>');
+    alt([['설치 없이 웹으로 쓰기', 'app/']]); mark('and');
+  } else if (isWin) {
+    $('for').textContent = 'Windows PC를 쓰고 계시네요';
+    go.textContent = '🪟 Windows용 받기'; go.href = R + 'MemoSticker-Setup.exe';
+    $('meta').textContent = '받은 파일을 한 번 누르면 설치되고 바로 실행돼요.';
+    steps('<b>파란 "PC 보호" 창이 뜨면</b><ol><li><b>추가 정보</b>를 눌러요.</li><li><b>실행</b>을 눌러요.</li></ol>');
+    mark('win');
+  } else if (isMac) {
+    $('for').textContent = 'Mac을 쓰고 계시네요';
+    go.textContent = '💻 Mac용 받기 (Apple 칩)'; go.href = R + 'MemoSticker-mac-arm64.zip';
+    $('meta').textContent = 'M1 이후 맥이에요. 2020년 이전 인텔 맥이면 아래 링크를 눌러 주세요.';
+    steps('<b>설치하는 법</b><ol><li>받은 zip을 열면 나오는 <b>MemoSticker</b>를 <b>응용 프로그램</b> 폴더로 옮겨요.</li><li>처음 열 때 막히면 <b>시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기</b>를 눌러요.</li></ol>');
+    alt([['인텔 맥용 받기', R + 'MemoSticker-mac-intel.zip']]); mark('mac');
+    try { var gl = document.createElement('canvas').getContext('webgl'); var d = gl && gl.getExtension('WEBGL_debug_renderer_info'); var r = d ? gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : ''; if (/Intel/i.test(r)) { go.textContent = '🖥️ Mac용 받기 (인텔)'; go.href = R + 'MemoSticker-mac-intel.zip'; $('meta').textContent = '인텔 맥으로 보여요.'; alt([['Apple 칩 맥용 받기', R + 'MemoSticker-mac-arm64.zip']]); document.querySelector('.opt.me').classList.remove('me'); mark('macx'); } } catch (e) { }
+  } else {
+    $('for').textContent = '아래에서 기기를 골라 주세요';
+    go.textContent = '🌐 웹에서 바로 쓰기'; go.href = 'app/';
+    mark('web');
+  }
+  if (standalone && isIOS) location.replace('app/');
+})();
+</script>
+</body>
+</html>
