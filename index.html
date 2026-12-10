@@ -31,14 +31,14 @@ h1{font-size:clamp(30px,6vw,44px);line-height:1.2;margin:18px 0 8px;letter-spaci
 .steps li{margin:4px 0}
 .steps b{color:var(--y)}
 h2{font-size:20px;margin:48px 0 14px;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
 .opt{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:96px}
 .opt:hover{border-color:var(--y)}
 .opt .ic{font-size:24px}
 .opt b{display:block;margin-top:4px}
 .opt span{font-size:13px;color:var(--mut)}
 .opt.me{border-color:var(--y);box-shadow:0 0 0 1px var(--y) inset}
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.feat{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:640px){.feat{grid-template-columns:repeat(2,1fr)}}
 .f{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 .f b{display:block}.f p{margin:4px 0 0;color:var(--mut);font-size:14px}
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:8px 0}
