@@ -162,6 +162,18 @@ h2.late{color:var(--late)}
 .trow{display:flex;gap:8px;margin:8px 0 18px}.trow button{flex:1;min-height:52px;border-radius:12px;border:2px solid var(--line);font-weight:700;color:var(--ink)}
 .trow button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
 .trow .t1{background:#16161c;color:#f3f3f5}.trow .t2{background:#fbf6e5;color:#2a2418}.trow .t3{background:#6b4210;color:#fff6e0;border-radius:0}
+.wk{display:flex;align-items:center;gap:2px;margin:2px 0 8px}
+.wk .ar{width:28px;min-height:56px;color:var(--sub);font-size:18px;flex:none}
+.wk .ds{flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.wk .dy{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 5px;border-radius:14px;color:var(--ink);min-height:62px}
+.wk .dy small{font-size:12px;color:var(--sub)}
+.wk .dy b{font-size:18px;font-variant-numeric:tabular-nums}
+.wk .dy i{width:5px;height:5px;border-radius:50%;background:var(--c,transparent)}
+.wk .dy.su b{color:var(--late)}.wk .dy.hol b{color:var(--late)}
+.wk .dy.tdy b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.wk .dy.on{background:var(--ink)}.wk .dy.on b,.wk .dy.on small{color:var(--bg)!important}
+.wk .dy.on i{background:var(--bg)}
+.back{margin-left:auto;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:700}
 </style>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("ms-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <script>
@@ -530,6 +542,22 @@ function subOf(ev, k) { return [ev.who ? (ev.from ? '👥 ' + ev.who + '님이 �
 function renderToday() {
   const v = $('v-today'); v.textContent = ''; const T = key(new Date());
   if (!lastOk && !$('msg').textContent) { v.append(el('div', 'empty', '노션에서 일정을 불러오고 있어요…')); return; }
+  if (!tday) tday = T;
+  { const w = el('div', 'wk'), ds = el('div', 'ds'), pv2 = el('button', 'ar', '‹'), nx = el('button', 'ar', '›'); pv2.setAttribute('aria-label', '지난주'); nx.setAttribute('aria-label', '다음 주');
+    const mon = addD(T, -((new Date(T + 'T00:00:00').getDay() + 6) % 7) + twk * 7);
+    for (let i = 0; i < 7; i++) { const k = addD(mon, i), d = new Date(k + 'T00:00:00'), b = el('button', 'dy' + (k === tday ? ' on' : '') + (k === T ? ' tdy' : '') + (d.getDay() === 0 ? ' su' : '') + (holi(k).some(x => x.off) ? ' hol' : ''));
+      b.append(el('small', null, DOW[d.getDay()]), el('b', null, d.getDate())); const has = events.find(e => on(e, k)) || memos.find(m => m.kind === '할 일' && m.date === k); const dot = el('i'); if (has) dot.style.setProperty('--c', has.k ? col(has) : '#ffd650'); b.append(dot);
+      b.setAttribute('aria-label', md(k)); b.onclick = () => { tday = k; render(); }; ds.append(b); }
+    pv2.onclick = () => { twk--; render(); }; nx.onclick = () => { twk++; render(); }; w.append(pv2, ds, nx); v.append(w); }
+  if (tday !== T) {
+    const k = tday, list = events.filter(e => on(e, k)).sort((a, b) => (a.t || '99').localeCompare(b.t || '99')), todos = memos.filter(m => m.kind === '할 일' && m.date === k), dm = memos.filter(m => m.kind === '메모' && m.date === k);
+    const dd = dday(k), h = el('h2', null, md(k)); h.append(el('span', 'c', dd > 0 ? 'D-' + dd : -dd + '일 전')); holi(k).forEach(x => h.append(el('span', 'holn' + (x.off ? '' : ' obs'), x.n)));
+    const bk = el('button', 'back', '오늘로'); bk.onclick = () => { tday = T; twk = 0; render(); }; h.append(bk); v.append(h);
+    if (!list.length && !todos.length && !dm.length) v.append(el('div', 'empty', '이 날은 일정이 없어요.'));
+    list.forEach(e => v.append(row(e, subOf(e, k)))); todos.forEach(m => v.append(todoRow(m))); dm.forEach(m => v.append(memoCard(m)));
+    const plus = el('button', 'add', '＋ 이 날에 일정 추가'); plus.style.marginTop = '12px'; plus.onclick = () => { const d = new Date(k + 'T00:00:00'); $('q').value = `${d.getMonth() + 1}/${d.getDate()} `; $('q').focus(); preview(); }; v.append(plus);
+    return;
+  }
   const late = events.filter(e => !e.bday && !e.done && (e.e || e.k) < T).sort((a, b) => (b.e || b.k).localeCompare(a.e || a.k)).slice(0, 10);
   if (late.length) { const h = el('h2', 'late', '⚠ 밀린 일'); h.append(el('span', 'c', late.length + '개')); const s = el('section', 'late'); s.append(h); late.forEach(e => s.append(row(e, `${md(e.e || e.k)} · ${-dday(e.e || e.k)}일 지남`))); v.append(s); }
   const big = events.filter(e => !e.bday && !e.done && e.k > T && dday(e.k) <= 30 && /시험|과제|공연|촬영|업로드/.test(e.type + e.title)).slice(0, 8);
@@ -627,7 +655,7 @@ function render() {
   ({ today: renderToday, cal: renderCal, memo: renderMemo })[view]();
 }
 /* 메모 편집 시트 */
-let editing = null, ecol = '노랑';
+let editing = null, ecol = '노랑', tday = '', twk = 0;
 function openSheet(m) {
   editing = m; ecol = m ? m.color : '노랑'; $('mt').value = m ? m.text : ''; const mf = $('mf'); mf.hidden = !CL() || !FOLDERS.length; mf.length = 1; FOLDERS.forEach(f => mf.append(new Option('📁 ' + f.name, f.id))); mf.value = m ? (m.folder || '') : curFolder; paintSw(); $('sheet').hidden = false; setTimeout(() => $('mt').focus(), 50);
 }
