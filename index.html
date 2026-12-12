@@ -8,6 +8,11 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1e1e20">
+<link rel="manifest" href="app.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="메모 스티커">
+<script>/* 이 페이지에서 홈 화면에 추가했어도 아이콘을 누르면 앱으로 바로 */
+if (window.navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) location.replace('app/');</script>
 <style>
 :root{--bg:#1e1e20;--card:#2a2a2d;--card2:#333337;--line:#3d3d42;--ink:#f4f1ea;--mut:#a9a59c;--y:#ffd650;--yk:#2b2410;--g:#7bd88f}
 *{box-sizing:border-box}
@@ -96,7 +101,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:40px 0 56px}
 <details><summary>갤럭시: "출처를 알 수 없는 앱" 안내가 나와요</summary>
 <p>Play 스토어 밖에서 받은 앱이라 나오는 안내예요. <b>설정</b>을 눌러 이 출처 허용을 켜고 돌아와 <b>설치</b>를 눌러요. Play 프로텍트 창이 뜨면 <b>무시하고 설치</b>를 누르면 돼요.</p></details>
 <details><summary>아이폰·아이패드는 앱스토어에 없나요?</summary>
-<p>지금은 웹앱으로 써요. Safari에서 열고 <b>공유</b> 버튼 → <b>홈 화면에 추가</b>를 누르면 앱처럼 아이콘이 생기고 전체 화면으로 열려요. 데이터는 다른 기기와 같은 구글 계정으로 맞춰져요.</p></details>
+<p>지금은 웹앱으로 써요. Safari에서 열고 <b>공유</b> 버튼 → <b>홈 화면에 추가</b>를 누를 때 <b>웹 앱으로 열기</b>를 켜 두면 앱처럼 아이콘이 생기고 전체 화면으로 열려요. 카카오톡 안 브라우저에서는 추가가 안 되니 Safari로 열어 주세요. 데이터는 다른 기기와 같은 구글 계정으로 맞춰져요.</p></details>
 <details><summary>새 버전은 어떻게 업데이트해요?</summary>
 <p>새로 받은 설치 파일을 그냥 실행하면 돼요. Windows는 쓰던 앱을 자동으로 닫고 덮어써요. 메모·일정·설정은 그대로 남아요. 갤럭시는 새 apk를 설치하면 업데이트돼요. 아이폰·웹은 다시 열면 자동으로 새 버전이 돼요.</p></details>
 <details><summary>여러 기기에서 똑같이 보려면요?</summary>
@@ -125,7 +130,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:40px 0 56px}
     $('for').textContent = dev + '를 쓰고 계시네요';
     go.textContent = '📱 메모 스티커 열기'; go.href = 'app/';
     $('meta').textContent = '설치 없이 바로 열리고, 홈 화면에 추가하면 앱처럼 써요.';
-    steps('<b>홈 화면에 추가하는 법</b><ol><li>Safari에서 위 버튼을 눌러 열어요.</li><li>아래(아이패드는 위) <b>공유</b> 버튼 <span aria-hidden="true">⬆️</span>을 눌러요.</li><li><b>홈 화면에 추가</b> → <b>추가</b>를 눌러요.</li></ol>');
+    steps('<b>홈 화면에 추가하는 법</b><ol><li><b>Safari</b>에서 위 버튼을 눌러 열어요. (카카오톡 안에서 열렸다면 ⋯ → <b>다른 브라우저로 열기</b>)</li><li>아래(아이패드는 위) <b>공유</b> 버튼 <span aria-hidden="true">⬆️</span>을 눌러요.</li><li><b>홈 화면에 추가</b>를 누르고, <b>웹 앱으로 열기</b>가 켜져 있는지 확인한 뒤 <b>추가</b>.</li></ol><p style="margin:6px 0 0;font-size:13px;color:var(--mut)">아이콘을 눌렀는데 Safari 탭으로 열리면: 아이콘을 지우고 위 순서로 다시 추가해 주세요.</p>');
     mark('ios');
   } else if (isAnd) {
     $('for').textContent = '갤럭시·안드로이드 폰이네요';

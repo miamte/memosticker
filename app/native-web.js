@@ -99,3 +99,24 @@
   }
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () { });
 })();
+
+/* 아이폰에서 Safari 탭으로 열려 있으면 "홈 화면에 앱으로 추가" 안내 */
+(function () {
+  var ua = navigator.userAgent, isIOS = /iPhone|iPod|iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var standalone = window.navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  if (!isIOS || standalone) return;
+  try { if (sessionStorage.getItem('ms.a2hs')) return; } catch (e) { }
+  var inApp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua);
+  var msg = inApp
+    ? '<b>Safari에서 열어 주세요</b><br>지금은 앱 안 브라우저라 홈 화면 앱이 안 만들어져요. 오른쪽 아래 <b>⋯</b> → <b>다른 브라우저로 열기</b>(Safari)를 눌러요.'
+    : '<b>앱처럼 쓰려면</b><br>아래 <b>공유</b> ⬆️ → <b>홈 화면에 추가</b> → <b>웹 앱으로 열기</b>가 켜진 채로 <b>추가</b>. 그 뒤엔 홈 화면 아이콘으로 열어요.';
+  function show() {
+    var d = document.createElement('div');
+    d.setAttribute('role', 'note');
+    d.style.cssText = 'position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:99999;background:#2a2a2d;color:#f4f1ea;border:1px solid #ffd650;border-radius:14px;padding:12px 40px 12px 14px;font:13.5px/1.5 -apple-system,"Apple SD Gothic Neo",sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.4)';
+    d.innerHTML = msg + '<button aria-label="닫기" style="position:absolute;top:6px;right:6px;width:30px;height:30px;border:0;background:none;color:#a9a59c;font-size:18px">✕</button>';
+    d.querySelector('button').onclick = function () { d.remove(); try { sessionStorage.setItem('ms.a2hs', '1'); } catch (e) { } };
+    document.body.appendChild(d);
+  }
+  if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
+})();
