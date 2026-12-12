@@ -125,17 +125,169 @@ h2.late{color:var(--late)}
 .tx .t{font-weight:600}
 .dd .k{box-shadow:none;background:var(--card2)}
 .qa .in{border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.3),0 0 0 1px var(--line)}
+
+/* v0.11 테마 · 공휴일 · 폴더 · 생일 */
+:root[data-theme=light]{--bg:#fbf6e5;--card:#fffcf0;--card2:#f3ecd8;--ink:#2a2418;--sub:#7a6f58;--line:#e3d8bc;--late:#c62828;--lateBg:#fdecec}
+:root[data-theme=light] .cell{border:1px solid #e3d8bc}
+:root[data-theme=light] .cell.today{border:3px solid #f5c518}
+:root[data-theme=light] .cell.today .n{background:#1d1d1f;color:#fff!important}
+:root[data-theme=pixel]{color-scheme:dark;--bg:#2d2116;--card:#6b4210;--card2:#8a5a1d;--ink:#fff6e0;--sub:#e8c890;--line:#1f1f1f;--acc:#5cb85c;--late:#ff8a8a;--lateBg:#4a1f1f}
+:root[data-theme=pixel] *{border-radius:0!important}
+:root[data-theme=pixel] .cell{border:3px solid #1f1f1f;box-shadow:inset 2px 2px 0 rgba(255,255,255,.18),inset -2px -2px 0 rgba(0,0,0,.3)}
+:root[data-theme=pixel] .cell.today{border-color:#5cb85c}
+:root[data-theme=pixel] .memo{border:3px solid #1f1f1f;color:#1e1a14}
+:root[data-theme=pixel] .sh .bt .pri,:root[data-theme=pixel] .cell.today .n{color:#10200f!important}
+.sh .p{max-height:92vh;overflow-y:auto;overscroll-behavior:contain}
+.cell .hd{font-size:9px;line-height:1.1;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--sub)}
+.cell.hol .n,.cell.hol .hd{color:var(--late)}
+.holn{font-size:13px;color:var(--late);font-weight:700;margin-left:8px}
+.holn.obs{color:var(--sub);font-weight:500}
+.fr{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin-bottom:4px}
+.ft{flex:0 0 auto;position:relative;width:78px;height:56px;margin-top:6px;text-align:left;padding:14px 8px 4px;border-radius:2px 8px 8px 8px;background:var(--fc);color:#1d1d1f;box-shadow:0 1px 0 rgba(0,0,0,.12)}
+.ft::before{content:"";position:absolute;left:0;top:-6px;width:34px;height:8px;border-radius:6px 6px 0 0;background:var(--fc)}
+.ft::after{content:"";position:absolute;left:6px;right:6px;top:4px;height:6px;background:rgba(255,255,255,.75);border-radius:2px}
+.ft .fn{display:block;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ft .fc{font-size:11px;opacity:.7}
+.ft.add2{background:none;border:2px dashed var(--line);color:var(--sub);--fc:transparent;padding-top:16px;text-align:center;font-weight:700}
+.ft.add2::after{display:none}.ft.add2::before{display:none}
+.fh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.fh button{min-height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--line);color:var(--ink)}
+.fh b{flex:1;font-size:17px}
+.fsw{display:flex;gap:8px;margin:0 0 10px}.fsw button{width:30px;height:30px;border-radius:50%;background:var(--fc);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}.fsw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.fin{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card2);padding:0 10px;font-size:16px;color:inherit;flex:1;min-width:120px}
+.memo.inf{border-left:6px solid var(--fc)}
+.bdr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.bdr select{width:auto!important;min-width:76px;margin-top:0!important}
+.bdr label{display:flex;align-items:center;gap:4px;font-size:14px}
+.trow{display:flex;gap:8px;margin:8px 0 18px}.trow button{flex:1;min-height:52px;border-radius:12px;border:2px solid var(--line);font-weight:700;color:var(--ink)}
+.trow button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.trow .t1{background:#16161c;color:#f3f3f5}.trow .t2{background:#fbf6e5;color:#2a2418}.trow .t3{background:#6b4210;color:#fff6e0;border-radius:0}
 </style>
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1e1e20">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="메모 스티커">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="icon-192.png">
-<style>.webapp .nt{display:none!important}</style>
-<script src="native-web.js"></script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("ms-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<script>
+/* 나라별 공휴일(off:true)과 챙기는 날(off:false). 인터넷 없이 계산한다.
+   음력 날짜는 브라우저 내장 달력(Intl dangi/chinese)으로 양력으로 바꾼다. */
+(function () {
+  const pad = n => String(n).padStart(2, '0');
+  const K = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const D = (y, m, d) => new Date(y, m - 1, d);
+  const add = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  // n번째 요일 (n<0 이면 끝에서) · wd: 0=일
+  function nth(y, m, wd, n) {
+    if (n > 0) { const f = D(y, m, 1); return add(f, (wd - f.getDay() + 7) % 7 + (n - 1) * 7); }
+    const l = D(y, m + 1, 0); return add(l, -((l.getDay() - wd + 7) % 7));
+  }
+  function easter(y) { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1; return D(y, mo, da); }
+  // 음력 → 양력 (해당 양력 연도 안에서 찾음)
+  const lunarCache = {};
+  function lunarMap(y, cal) {
+    const id = cal + y; if (lunarCache[id]) return lunarCache[id];
+    const m = {}; let f; try { f = new Intl.DateTimeFormat(cal === 'dangi' ? 'ko-KR-u-ca-dangi' : 'zh-CN-u-ca-chinese', { month: 'numeric', day: 'numeric' }); } catch (e) { return lunarCache[id] = m; }
+    for (let d = D(y, 1, 1); d.getFullYear() === y; d = add(d, 1)) {
+      const p = f.formatToParts(d); const mo = (p.find(x => x.type === 'month') || {}).value || '', da = (p.find(x => x.type === 'day') || {}).value || '';
+      if (/^\d+$/.test(mo) && /^\d+$/.test(da)) { const k = +mo + '-' + +da; if (!m[k]) m[k] = new Date(d); }
+    }
+    return lunarCache[id] = m;
+  }
+  const lunar = (y, mo, da, cal = 'dangi') => lunarMap(y, cal)[mo + '-' + da] || null;
+
+  function KR(y, out, obs) {
+    const h = (d, n, sub) => d && out.push({ d, n, off: true, sub });
+    h(D(y, 1, 1), '신정');
+    const s = lunar(y, 1, 1); if (s) { h(add(s, -1), '설날 연휴', 'lunar'); h(s, '설날', 'lunar'); h(add(s, 1), '설날 연휴', 'lunar'); }
+    h(D(y, 3, 1), '삼일절', 'wk');
+    if (y >= 2026) h(D(y, 5, 1), '노동절');
+    h(D(y, 5, 5), '어린이날', 'wk');
+    h(lunar(y, 4, 8), '부처님오신날', y >= 2023 ? 'wk' : null);
+    h(D(y, 6, 6), '현충일');
+    if (y >= 2026) h(D(y, 7, 17), '제헌절', 'wk');
+    h(D(y, 8, 15), '광복절', 'wk');
+    const c = lunar(y, 8, 15); if (c) { h(add(c, -1), '추석 연휴', 'lunar'); h(c, '추석', 'lunar'); h(add(c, 1), '추석 연휴', 'lunar'); }
+    h(D(y, 10, 3), '개천절', 'wk');
+    h(D(y, 10, 9), '한글날', 'wk');
+    h(D(y, 12, 25), '성탄절', y >= 2023 ? 'wk' : null);
+    const ele = { 2026: [6, 3, '지방선거'], 2028: [4, 12, '국회의원 선거'], 2030: [6, 12, '지방선거'] }[y]; if (ele) h(D(y, ele[0], ele[1]), ele[2]);
+    // 대체공휴일
+    const offKeys = new Set(out.map(x => K(x.d)));
+    const isOff = d => d.getDay() === 0 || d.getDay() === 6 || offKeys.has(K(d));
+    const extra = [];
+    const push = d => { offKeys.add(K(d)); extra.push({ d, n: '대체공휴일', off: true }); };
+    const nextFree = d => { let n = add(d, 1); while (isOff(n)) n = add(n, 1); return n; };
+    const done = new Set();
+    out.forEach(x => {
+      if (x.sub === 'wk' && !done.has(K(x.d))) { done.add(K(x.d)); const dup = out.filter(o => K(o.d) === K(x.d)).length > 1; if (x.d.getDay() === 0 || x.d.getDay() === 6 || dup) push(nextFree(x.d)); }
+    });
+    ['설날', '추석'].forEach(n => { const g = out.filter(x => x.n.startsWith(n)); if (g.some(x => x.d.getDay() === 0 || out.some(o => o !== x && !o.n.startsWith(n) && K(o.d) === K(x.d)))) { const last = g.reduce((a, b) => (a.d > b.d ? a : b)); push(nextFree(last.d)); } });
+    out.push(...extra);
+    if (obs) {
+      const o = (d, n) => d && out.push({ d, n, off: false });
+      o(D(y, 2, 14), '발렌타인데이'); o(D(y, 3, 14), '화이트데이'); o(D(y, 4, 5), '식목일'); o(D(y, 4, 14), '블랙데이');
+      o(D(y, 5, 8), '어버이날'); o(D(y, 5, 15), '스승의날'); o(nth(y, 5, 1, 3), '성년의날');
+      o(D(y, 10, 1), '국군의날'); o(D(y, 10, 31), '핼러윈'); o(D(y, 11, 11), '빼빼로데이'); o(D(y, 12, 24), '크리스마스이브'); o(D(y, 12, 31), '연말');
+      o(lunar(y, 1, 15), '정월대보름'); o(lunar(y, 5, 5), '단오'); o(lunar(y, 7, 7), '칠석');
+    }
+  }
+  function US(y, out, obs) {
+    const h = (d, n, fixed) => { out.push({ d, n, off: true }); if (fixed) { if (d.getDay() === 6) out.push({ d: add(d, -1), n: n + ' (대체)', off: true }); if (d.getDay() === 0) out.push({ d: add(d, 1), n: n + ' (대체)', off: true }); } };
+    h(D(y, 1, 1), '새해', 1); h(nth(y, 1, 1, 3), '마틴 루서 킹 데이'); h(nth(y, 2, 1, 3), '대통령의 날'); h(nth(y, 5, 1, -1), '현충일(메모리얼 데이)');
+    h(D(y, 6, 19), '준틴스', 1); h(D(y, 7, 4), '독립기념일', 1); h(nth(y, 9, 1, 1), '노동절'); h(nth(y, 10, 1, 2), '콜럼버스 데이');
+    h(D(y, 11, 11), '재향군인의 날', 1); h(nth(y, 11, 4, 4), '추수감사절'); h(D(y, 12, 25), '크리스마스', 1);
+    if (obs) { const o = (d, n) => out.push({ d, n, off: false }); o(D(y, 2, 14), '밸런타인데이'); o(D(y, 3, 17), '성 패트릭 데이'); o(easter(y), '부활절'); o(nth(y, 5, 0, 2), '어머니날'); o(nth(y, 6, 0, 3), '아버지날'); o(D(y, 10, 31), '핼러윈'); o(add(nth(y, 11, 4, 4), 1), '블랙프라이데이'); o(D(y, 12, 24), '크리스마스이브'); o(D(y, 12, 31), '새해 전야'); }
+  }
+  function JP(y, out, obs) {
+    const b = Math.floor((y - 1980) / 4), sp = Math.floor(20.8431 + 0.242194 * (y - 1980) - b), au = Math.floor(23.2488 + 0.242194 * (y - 1980) - b);
+    const list = [[D(y, 1, 1), '설날(간지쓰)'], [nth(y, 1, 1, 2), '성인의 날'], [D(y, 2, 11), '건국기념일'], [D(y, 2, 23), '천황탄생일'], [D(y, 3, sp), '춘분의 날'], [D(y, 4, 29), '쇼와의 날'], [D(y, 5, 3), '헌법기념일'], [D(y, 5, 4), '녹색의 날'], [D(y, 5, 5), '어린이날'], [nth(y, 7, 1, 3), '바다의 날'], [D(y, 8, 11), '산의 날'], [nth(y, 9, 1, 3), '경로의 날'], [D(y, 9, au), '추분의 날'], [nth(y, 10, 1, 2), '스포츠의 날'], [D(y, 11, 3), '문화의 날'], [D(y, 11, 23), '근로감사의 날']];
+    const keys = new Set(list.map(x => K(x[0])));
+    list.forEach(([d, n]) => out.push({ d, n, off: true }));
+    list.forEach(([d]) => { if (d.getDay() === 0) { let n = add(d, 1); while (keys.has(K(n))) n = add(n, 1); keys.add(K(n)); out.push({ d: n, n: '대체휴일', off: true }); } });
+    list.forEach(([d]) => { const m = add(d, 1), n2 = add(d, 2); if (keys.has(K(n2)) && !keys.has(K(m)) && m.getDay() !== 0) { keys.add(K(m)); out.push({ d: m, n: '국민의 휴일', off: true }); } });
+    if (obs) { const o = (d, n) => out.push({ d, n, off: false }); o(D(y, 2, 3), '세쓰분'); o(D(y, 2, 14), '밸런타인데이'); o(D(y, 3, 3), '히나마쓰리'); o(D(y, 3, 14), '화이트데이'); o(D(y, 7, 7), '다나바타'); o(D(y, 11, 15), '시치고산'); o(D(y, 12, 24), '크리스마스이브'); o(D(y, 12, 25), '크리스마스'); o(D(y, 12, 31), '오미소카'); }
+  }
+  function CN(y, out, obs) {
+    const h = (d, n) => d && out.push({ d, n, off: true });
+    h(D(y, 1, 1), '위안단(신정)');
+    const s = lunar(y, 1, 1, 'chinese'); if (s) { h(add(s, -1), '춘절 연휴'); for (let i = 0; i < 4; i++) h(add(s, i), i ? '춘절 연휴' : '춘절'); }
+    const qm = Math.floor((y % 100) * 0.2422 + 4.81) - Math.floor((y % 100) / 4); h(D(y, 4, qm), '청명절');
+    h(D(y, 5, 1), '노동절'); h(lunar(y, 5, 5, 'chinese'), '단오절'); h(lunar(y, 8, 15, 'chinese'), '중추절');
+    for (let i = 1; i <= 3; i++) h(D(y, 10, i), i === 1 ? '국경절' : '국경절 연휴');
+    if (obs) { const o = (d, n) => d && out.push({ d, n, off: false }); o(lunar(y, 1, 15, 'chinese'), '원소절'); o(D(y, 2, 14), '밸런타인데이'); o(D(y, 3, 8), '여성의 날'); o(lunar(y, 7, 7, 'chinese'), '칠석'); o(D(y, 11, 11), '광군제(쇼핑데이)'); o(D(y, 12, 25), '크리스마스'); }
+  }
+  function GB(y, out, obs) {
+    const h = (d, n) => out.push({ d, n, off: true });
+    const ny = D(y, 1, 1); h(ny, '새해'); if (ny.getDay() === 6) h(D(y, 1, 3), '새해 (대체)'); if (ny.getDay() === 0) h(D(y, 1, 2), '새해 (대체)');
+    const e = easter(y); h(add(e, -2), '성금요일'); h(add(e, 1), '부활절 월요일');
+    h(nth(y, 5, 1, 1), '5월 초 공휴일'); h(nth(y, 5, 1, -1), '봄 공휴일'); h(nth(y, 8, 1, -1), '여름 공휴일');
+    h(D(y, 12, 25), '크리스마스'); h(D(y, 12, 26), '박싱데이');
+    const x = D(y, 12, 25).getDay(); if (x === 6) { h(D(y, 12, 27), '크리스마스 (대체)'); h(D(y, 12, 28), '박싱데이 (대체)'); } if (x === 0) h(D(y, 12, 27), '크리스마스 (대체)'); if (x === 5) h(D(y, 12, 28), '박싱데이 (대체)');
+    if (obs) { const o = (d, n) => out.push({ d, n, off: false }); o(D(y, 2, 14), '밸런타인데이'); o(add(e, -47), '팬케이크 데이'); o(add(e, -21), '어머니날'); o(e, '부활절'); o(nth(y, 6, 0, 3), '아버지날'); o(D(y, 10, 31), '핼러윈'); o(D(y, 11, 5), '가이 포크스 나이트'); o(D(y, 12, 24), '크리스마스이브'); }
+  }
+  const FN = { KR, US, JP, CN, GB };
+  const cache = {};
+  // 반환: { 'YYYY-MM-DD': [{n, off}] }
+  function forYear(y, country, obs) {
+    const id = country + y + (obs ? 1 : 0); if (cache[id]) return cache[id];
+    const out = []; if (FN[country]) FN[country](y, out, obs);
+    const m = {}; out.forEach(x => { const k = K(x.d); (m[k] = m[k] || []); if (!m[k].some(o => o.n === x.n)) m[k].push({ n: x.n, off: x.off }); });
+    Object.values(m).forEach(a => a.sort((p, q) => q.off - p.off));
+    return cache[id] = m;
+  }
+  function get(dateKey, country, obs) { if (!country || country === 'none') return []; const y = +dateKey.slice(0, 4); return forYear(y, country, obs)[dateKey] || []; }
+  const root = typeof window !== 'undefined' ? window : globalThis;
+  root.Holidays = { get, forYear, lunar: (y, m, d) => lunar(y, m, d, 'dangi'), COUNTRIES: [['KR', '대한민국'], ['US', '미국'], ['JP', '일본'], ['CN', '중국'], ['GB', '영국'], ['none', '표시 안 함']] };
+  if (typeof module !== 'undefined') module.exports = root.Holidays;
+})();
+
+</script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1e1e20">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="메모 스티커">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" href="icon-192.png">
+  <style>.webapp .nt{display:none!important}</style>
+  <script src="native-web.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -157,10 +309,18 @@ h2.late{color:var(--late)}
 <div class="sh" id="set" hidden><div class="p">
   <b style="font-size:18px">내 계정</b>
   <div id="acc" style="margin:8px 0 18px"></div>
+  <b style="font-size:16px">🎨 디자인</b>
+  <div class="trow" id="thr"><button class="t1" data-t="dark">블랙</button><button class="t2" data-t="light">화이트</button><button class="t3" data-t="pixel">마크</button></div>
+  <b style="font-size:16px">🗓 나라 (공휴일 표시)</b>
+  <select id="cty" aria-label="나라"></select>
+  <label class="small" style="display:flex;align-items:center;gap:8px;margin:8px 0 18px"><input type="checkbox" id="obs" style="width:20px;height:20px"> 기념일도 표시 (빼빼로데이 등)</label>
   <div id="frs" hidden><b style="font-size:16px">👥 친구</b>
   <div style="display:flex;align-items:center;gap:10px;margin:8px 0"><div style="flex:1"><div class="small">내 친구 코드 (친구에게 알려 주세요)</div><b id="frc" style="font-size:24px;letter-spacing:4px">------</b></div><button id="frcp" style="min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:none;color:inherit">복사</button></div>
   <div style="display:flex;gap:8px"><input class="fi" id="fri" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="친구 코드 6자리" style="margin-top:0;flex:1;text-transform:uppercase"><button class="pri" id="fra" style="min-height:48px;padding:0 16px;border-radius:12px;background:var(--acc);color:#1d1d1f;font-weight:700">추가</button></div>
   <div class="small" id="frm" style="margin:6px 0"></div>
+  <div class="small" style="margin-top:10px">🎂 내 생일 (친구에게만 보여요)</div>
+  <div class="bdr"><select id="bdM" aria-label="월"></select><select id="bdD" aria-label="일"></select><label><input type="checkbox" id="bdL"> 음력</label><button id="bdS" style="min-height:44px;padding:0 14px;border-radius:10px;background:var(--acc);color:#1d1d1f;font-weight:700">저장</button></div>
+  <div class="small" id="bdH"></div>
   <div id="frl"></div>
   <div class="small" style="margin:4px 0 18px">일정을 넣을 때 <b>@친구이름</b>을 붙이면 친구 캘린더에도 같은 일정이 생겨요. 예) 금요일 7시 저녁 @민수</div></div>
   <b style="font-size:16px">✨ AI 비서 <span class="small">(선택 · 내 키 사용)</span></b>
@@ -169,12 +329,12 @@ h2.late{color:var(--late)}
   <input class="fi" id="aimd" type="text" autocomplete="off" placeholder="모델 (비워 두면 기본값)">
   <div class="bt" style="margin-top:8px"><button id="aikg">키 받으러 가기</button><button class="pri" id="aisv">저장하고 시험</button></div>
   <div class="small" id="aih" style="margin:6px 0 18px">키는 이 폰 안에만 저장되고 AI 회사로만 바로 보내요.</div>
-<div class="nt">
+  <div class="nt">
   <b style="font-size:16px">노션 연결 <span class="small">(선택)</span></b>
   <p class="small" style="margin:6px 0 10px">노션도 같이 쓰려면 연결 키(ntn_…)를 넣어요. 키는 이 폰 안에만 저장돼요.</p>
   <input id="tk" type="password" autocomplete="off" placeholder="ntn_..." style="width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card2);padding:0 12px;font-size:16px">
   <div class="small" id="tkm" style="color:var(--late)"></div>
-</div>
+  </div>
   <div class="bt" style="margin-top:12px"><button id="tkc">닫기</button><button class="pri nt" id="tks">저장하고 연결</button></div>
 </div></div>
 <div class="sh" id="aisheet" hidden><div class="p">
@@ -187,6 +347,7 @@ h2.late{color:var(--late)}
 <div class="sh" id="sheet" hidden><div class="p">
   <textarea id="mt" aria-label="메모 내용" placeholder="메모를 적어 주세요"></textarea>
   <div class="sw" id="sw"></div>
+  <select id="mf" aria-label="폴더" style="width:100%;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card2);padding:0 12px;font-size:16px;color:inherit;margin-bottom:12px"><option value="">폴더 없음</option></select>
   <div class="bt"><button id="mc">닫기</button><button class="pri" id="ms">저장</button></div>
   <div class="small">저장하면 컴퓨터·맥북의 메모 스티커에도 30초 안에 같이 보여요. 삭제는 컴퓨터 앱에서 할 수 있어요.</div>
 </div></div>
@@ -248,7 +409,7 @@ h2.late{color:var(--late)}
 <script>
 {
 const CAL = 'dd6e203e-f27b-4cfe-b8b3-dbdadff98995', MEMO = '42b3d2dc-4274-81b6-a58c-000b2817fb2f';
-const TC = { 수업: '#ffa94d', 시험: '#b99cff', 과제: '#6fb3ff', 촬영: '#ff7070', 업로드: '#6fb3ff', 합주: '#ff8ec7', 공연: '#c49a7a', 약속: '#ffd650', 개인: '#6fd58a', 기타: '#a9a9b2' };
+const TC = { 수업: '#ffa94d', 시험: '#b99cff', 과제: '#6fb3ff', 촬영: '#ff7070', 업로드: '#6fb3ff', 합주: '#ff8ec7', 공연: '#c49a7a', 약속: '#ffd650', 개인: '#6fd58a', 기타: '#a9a9b2', 생일: '#ff8fb1' };
 const MCOL = { 노랑: '#fff3b0', 초록: '#d8f3d2', 분홍: '#ffd9e8', 파랑: '#d6e8ff' };
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 const $ = id => document.getElementById(id);
@@ -268,32 +429,48 @@ function sb(method, path, body, prefer) { return new Promise((res, rej) => { con
 const CL = () => !!(NV && NV.signedIn && NV.signedIn());
 const NCOL = { n1: '노랑', n2: '초록', n3: '분홍', n4: '파랑' }, NREV = { 노랑: 'n1', 초록: 'n2', 분홍: 'n3', 파랑: 'n4' };
 const escH = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])).replace(/\n/g, '<br>');
-let FR = [], MYCODE = '', ME = '';
-const fname = id => { const f = FR.find(x => x.id === id); return f ? (f.name || f.email) : '친구'; };
+let FR = [], MYCODE = '', ME = '', MYBD = null, FOLDERS = [], curFolder = '';
+const FPAL = ['#f5c518', '#ff7a59', '#ef5d8a', '#a873f0', '#4f8df7', '#2bb3a3', '#5cb85c', '#8d6e63'];
+const CTRY = () => { try { return localStorage.getItem('ms-country') || 'KR'; } catch (e) { return 'KR'; } };
+const OBS = () => { try { return localStorage.getItem('ms-obs') !== '0'; } catch (e) { return true; } };
+const holi = k => { try { return Holidays.get(k, CTRY(), OBS()); } catch (e) { return []; } };
+const fname = id => { const f = FR.find(x => x.id === id); return f ? (f.alias || f.name || f.email) : '친구'; };
 function mentions(text, friends) {
   const ids = [], names = [], unknown = [];
   const rest = String(text || '').replace(/(^|\s)@([^\s@,]+)/g, (m, sp, tok) => {
     const t = tok.replace(/(이랑|랑|하고|와|과|이와|한테|에게)$/, '').toLowerCase();
-    const f = (friends || []).find(x => { const n = String(x.name || '').toLowerCase().replace(/\s+/g, ''), e = String(x.email || '').toLowerCase().split('@')[0]; return t && (n === t || n.includes(t) || (n && t.includes(n)) || e === t || e.startsWith(t)); });
-    if (f) { if (!ids.includes(f.id)) { ids.push(f.id); names.push(f.name || f.email); } } else unknown.push(tok);
+    const f = (friends || []).find(x => { const n = String(x.alias || x.name || '').toLowerCase().replace(/\s+/g, ''), e = String(x.email || '').toLowerCase().split('@')[0]; return t && (n === t || n.includes(t) || (n && t.includes(n)) || e === t || e.startsWith(t)); });
+    if (f) { if (!ids.includes(f.id)) { ids.push(f.id); names.push(f.alias || f.name || f.email); } } else unknown.push(tok);
     return ' ';
   }).replace(/\s{2,}/g, ' ').trim();
   return { text: rest, ids, names, unknown };
 }
 async function loadFriends() {
   try { ME = JSON.parse(NV.account()).id || ''; } catch (e) { }
-  const [ps, fs] = await Promise.all([sb('GET', '/profiles?select=id,name,email,code'), sb('GET', '/friendships?select=requester,addressee,status')]);
+  const [ps, fs, bs, as] = await Promise.all([sb('GET', '/profiles?select=id,name,email,code'), sb('GET', '/friendships?select=requester,addressee,status'), sb('GET', '/birthdays?select=user_id,month,day,lunar').catch(() => []), sb('GET', '/friend_aliases?select=friend,alias').catch(() => [])]);
+  const B = {}; (bs || []).forEach(b => B[b.user_id] = b); const A = {}; (as || []).forEach(a => A[a.friend] = a.alias); MYBD = B[ME] || null;
   const P = {}; (ps || []).forEach(p => P[p.id] = p); MYCODE = (P[ME] || {}).code || '';
-  FR = (fs || []).map(f => { const o = f.requester === ME ? f.addressee : f.requester, p = P[o] || {}; return { id: o, name: p.name || '', email: p.email || '', status: f.status === 'accepted' ? 'friend' : f.requester === ME ? 'sent' : 'incoming' }; });
+  FR = (fs || []).map(f => { const o = f.requester === ME ? f.addressee : f.requester, p = P[o] || {}; return { id: o, name: p.name || '', email: p.email || '', alias: A[o] || '', bday: B[o] || null, status: f.status === 'accepted' ? 'friend' : f.requester === ME ? 'sent' : 'incoming' }; });
 }
 async function loadCloud(from, to) {
   await loadFriends().catch(() => { });
-  const [a, b] = await Promise.all([
+  const [a, b, fo] = await Promise.all([
     sb('GET', `/events?select=*,event_shares(user_id,done)&deleted=eq.false&start_date=lt.${to}&or=(end_date.gte.${from},start_date.gte.${from})&order=start_date.asc&limit=2000`),
-    sb('GET', '/notes?select=*&deleted=eq.false&order=updated_at.desc&limit=1000')
+    sb('GET', '/notes?select=*&deleted=eq.false&order=updated_at.desc&limit=1000'),
+    sb('GET', '/folders?select=id,name,color,sort&deleted=eq.false&order=sort.asc').catch(() => [])
   ]);
   events = (a || []).map(r => { const mine = r.user_id === ME || !ME, sh = r.event_shares || [], my = sh.find(x => x.user_id === ME); const ev = { id: r.id, nid: mine ? r.notion_page_id || '' : '', title: r.title, k: r.start_date, t: r.start_time || '', e: r.end_date && r.end_date > r.start_date ? r.end_date : null, type: r.type || '', st: r.status || '', done: !!r.done, mine }; if (!mine) { ev.done = !!(my && my.done); ev.from = r.user_id; ev.who = fname(r.user_id); } else if (sh.length) ev.who = sh.map(x => fname(x.user_id)).join(', '); return ev; });
-  memos = (b || []).map(r => ({ id: r.id, key: r.key, kind: r.kind === 'todo' ? '할 일' : '메모', text: r.text || '', color: NCOL[r.color] || '노랑', pin: !!r.pinned, done: !!r.done, date: r.date || null, mod: r.updated_at || '' }));
+  memos = (b || []).map(r => ({ id: r.id, key: r.key, kind: r.kind === 'todo' ? '할 일' : '메모', text: r.text || '', color: NCOL[r.color] || '노랑', pin: !!r.pinned, done: !!r.done, date: r.date || null, mod: r.updated_at || '', folder: r.folder || '' }));
+  FOLDERS = (fo || []).map((f, i) => ({ id: f.id, name: f.name, color: f.color || FPAL[i % FPAL.length] }));
+  if (curFolder && !FOLDERS.some(f => f.id === curFolder)) curFolder = '';
+  bdays(from, to).forEach(x => events.push(x));
+}
+function bdays(from, to) {
+  const out = [], y0 = +from.slice(0, 4), y1 = +to.slice(0, 4);
+  FR.filter(f => f.status === 'friend' && f.bday).forEach(f => { for (let y = y0; y <= y1; y++) { let k; const b = f.bday;
+    if (b.lunar) { const d = Holidays.lunar(y, b.month, b.day); if (!d) continue; k = key(d); } else k = (b.month === 2 && b.day === 29 && new Date(y, 1, 29).getMonth() !== 1) ? y + '-02-28' : `${y}-${pad(b.month)}-${pad(b.day)}`;
+    if (k >= from && k < to) out.push({ id: '', title: `${f.alias || f.name || '친구'} 생일`, k, t: '', e: null, type: '생일', st: '', done: false, bday: true }); } });
+  return out;
 }
 async function queryAll(ds, body) { let out = [], cur; do { const j = await api('POST', `/data_sources/${ds}/query`, { ...body, page_size: 100, start_cursor: cur }); out = out.concat(j.results || []); cur = j.has_more ? j.next_cursor : undefined; } while (cur); return out; }
 const txt = a => (a || []).map(x => x.plain_text || '').join('');
@@ -328,6 +505,7 @@ const col = ev => TC[ev.type] || '#b99cff';
 const on = (ev, k) => ev.k <= k && (ev.e || ev.k) >= k;
 
 async function toggle(ev) {
+  if (ev.bday) return;
   ev.done = !ev.done; ev.st = ev.done ? '완료' : '할 일'; render();
   try {
     if (CL() && ev.from) await sb('PATCH', `/event_shares?event_id=eq.${ev.id}&user_id=eq.${ME}`, { done: ev.done }, 'return=minimal');
@@ -343,7 +521,7 @@ async function toggleTodo(m) {
 }
 function row(ev, sub) {
   const r = el('div', 'row' + (ev.done ? ' done' : '')); r.style.setProperty('--c', col(ev));
-  const ck = el('button', 'ck' + (ev.done ? ' on' : ''), '✓'); ck.setAttribute('aria-label', ev.done ? '완료 취소' : '완료 표시'); ck.onclick = () => toggle(ev);
+  const ck = el('button', 'ck' + (ev.done ? ' on' : ''), ev.bday ? '🎂' : '✓'); if (ev.bday) ck.style.cssText = 'background:none;border:0;font-size:18px;color:inherit'; ck.setAttribute('aria-label', ev.done ? '완료 취소' : '완료 표시'); ck.onclick = () => toggle(ev);
   const tx = el('div', 'tx'); tx.append(el('div', 't', ev.title)); if (sub) tx.append(el('div', 's', sub));
   r.append(ck, tx); if (ev.t) r.append(el('span', 'tm', ev.t)); return r;
 }
@@ -352,15 +530,15 @@ function subOf(ev, k) { return [ev.who ? (ev.from ? '👥 ' + ev.who + '님이 �
 function renderToday() {
   const v = $('v-today'); v.textContent = ''; const T = key(new Date());
   if (!lastOk && !$('msg').textContent) { v.append(el('div', 'empty', '노션에서 일정을 불러오고 있어요…')); return; }
-  const late = events.filter(e => !e.done && (e.e || e.k) < T).sort((a, b) => (b.e || b.k).localeCompare(a.e || a.k)).slice(0, 10);
+  const late = events.filter(e => !e.bday && !e.done && (e.e || e.k) < T).sort((a, b) => (b.e || b.k).localeCompare(a.e || a.k)).slice(0, 10);
   if (late.length) { const h = el('h2', 'late', '⚠ 밀린 일'); h.append(el('span', 'c', late.length + '개')); const s = el('section', 'late'); s.append(h); late.forEach(e => s.append(row(e, `${md(e.e || e.k)} · ${-dday(e.e || e.k)}일 지남`))); v.append(s); }
-  const big = events.filter(e => !e.done && e.k > T && dday(e.k) <= 30 && /시험|과제|공연|촬영|업로드/.test(e.type + e.title)).slice(0, 8);
+  const big = events.filter(e => !e.bday && !e.done && e.k > T && dday(e.k) <= 30 && /시험|과제|공연|촬영|업로드/.test(e.type + e.title)).slice(0, 8);
   if (big.length) { v.append(el('h2', null, '다가오는 중요한 날')); const g = el('div', 'dd'); big.forEach(b => { const c = el('div', 'k'); c.style.setProperty('--c', col(b)); c.append(el('div', 'n', 'D-' + dday(b.k)), el('div', 't', b.title)); g.append(c); }); v.append(g); }
   for (let i = 0; i <= 7; i++) {
     const k = addD(T, i), list = events.filter(e => i === 0 ? on(e, k) : e.k === k);
     const todos = memos.filter(m => m.kind === '할 일' && m.date === k);
-    if (i >= 2 && !list.length && !todos.length) continue;
-    const h = el('h2', null, i === 0 ? '오늘' : i === 1 ? '내일' : md(k)); if (i < 2) h.append(el('span', 'c', md(k))); v.append(h);
+    const hl = holi(k); if (i >= 2 && !list.length && !todos.length && !hl.length) continue;
+    const h = el('h2', null, i === 0 ? '오늘' : i === 1 ? '내일' : md(k)); if (i < 2) h.append(el('span', 'c', md(k))); hl.forEach(x => h.append(el('span', 'holn' + (x.off ? '' : ' obs'), x.n))); v.append(h);
     if (!list.length && !todos.length) v.append(el('div', 'empty', i === 0 ? '오늘은 비어 있어요. 아래 입력창에 한 줄로 넣어 보세요.' : '없음'));
     list.sort((a, b) => (a.t || '99').localeCompare(b.t || '99')).forEach(e => v.append(row(e, subOf(e, k))));
     todos.forEach(m => v.append(todoRow(m)));
@@ -387,6 +565,7 @@ function renderCal() {
     const d = new Date(start); d.setDate(start.getDate() + i); const k = key(d);
     const c = el('button', 'cell' + (d.getMonth() !== month.getMonth() ? ' out' : '') + (k === T ? ' today' : '') + (k === sel ? ' sel' : '') + (i % 7 === 0 ? ' su' : i % 7 === 6 ? ' sa' : ''));
     c.setAttribute('aria-label', md(k)); c.append(el('span', 'n', d.getDate()));
+    const hl = holi(k); if (hl.length) { if (hl.some(x => x.off)) c.classList.add('hol'); c.append(el('span', 'hd', hl[0].n)); }
     const day = events.filter(e => on(e, k));
     day.filter(e => e.e).slice(0, 2).forEach(e => { const b = el('i', 'bar' + (e.k === k || i % 7 === 0 ? ' s' : '') + (e.e === k || i % 7 === 6 ? ' e' : '')); b.style.setProperty('--c', col(e)); c.append(b); });
     const dots = el('span', 'dots'); day.filter(e => !e.e).slice(0, 4).forEach(e => { const x = el('i'); x.style.setProperty('--c', col(e)); dots.append(x); });
@@ -394,22 +573,51 @@ function renderCal() {
     c.append(dots); c.onclick = () => { sel = k; render(); }; g.append(c);
   }
   v.append(g);
-  const h = el('h2', null, md(sel)); const plus = el('button', null, '＋ 이 날에 추가'); plus.style.cssText = 'margin-left:auto;min-height:44px;color:var(--ink);font-weight:700';
+  const h = el('h2', null, md(sel)); holi(sel).forEach(x => h.append(el('span', 'holn' + (x.off ? '' : ' obs'), x.n))); const plus = el('button', null, '＋ 이 날에 추가'); plus.style.cssText = 'margin-left:auto;min-height:44px;color:var(--ink);font-weight:700';
   plus.onclick = () => { const d = new Date(sel + 'T00:00:00'); $('q').value = `${d.getMonth() + 1}/${d.getDate()} `; $('q').focus(); preview(); }; h.append(plus); v.append(h);
   const list = events.filter(e => on(e, sel)), dm = memos.filter(m => m.date === sel);
   if (!list.length && !dm.length) v.append(el('div', 'empty', '이 날은 비어 있어요.'));
   list.forEach(e => v.append(row(e, subOf(e, sel)))); dm.forEach(m => v.append(m.kind === '할 일' ? todoRow(m) : memoCard(m)));
 }
 function memoCard(m) {
-  const b = el('button', 'memo'); b.style.setProperty('--mc', MCOL[m.color] || MCOL.노랑);
+  const b = el('button', 'memo'); b.style.setProperty('--mc', MCOL[m.color] || MCOL.노랑); const fo = m.folder && FOLDERS.find(f => f.id === m.folder); if (fo) { b.classList.add('inf'); b.style.setProperty('--fc', fo.color); }
   const h = el('div', 'h'); h.append(el('span', null, m.pin ? '📌 고정' : ''), el('span', null, m.date ? md(m.date) : '')); b.append(h, document.createTextNode(m.text || '(빈 메모)'));
   b.onclick = () => openSheet(m); return b;
 }
 function renderMemo() {
   const v = $('v-memo'); v.textContent = '';
+  if (CL()) folderUI(v);
   const a = el('button', 'add', '＋ 새 메모'); a.onclick = () => openSheet(null); v.append(a);
-  const g = el('div', 'mg'); memos.filter(m => m.kind === '메모').sort((x, y) => (y.pin - x.pin) || y.mod.localeCompare(x.mod)).forEach(m => g.append(memoCard(m))); v.append(g);
-  const td = memos.filter(m => m.kind === '할 일'); if (td.length) { v.append(el('h2', null, '할 일')); td.forEach(m => v.append(todoRow(m))); }
+  const g = el('div', 'mg'); memos.filter(m => m.kind === '메모' && (!curFolder || m.folder === curFolder)).sort((x, y) => (y.pin - x.pin) || y.mod.localeCompare(x.mod)).forEach(m => g.append(memoCard(m))); v.append(g);
+  const td = curFolder ? [] : memos.filter(m => m.kind === '할 일'); if (td.length) { v.append(el('h2', null, '할 일')); td.forEach(m => v.append(todoRow(m))); }
+}
+
+/* 폴더 */
+function inlineIn(host, val, done) {
+  const w = el('div', 'fh'); const i = el('input', 'fin'); i.value = val || ''; i.maxLength = 40; i.placeholder = '폴더 이름';
+  const ok = el('button', null, '확인'), no = el('button', null, '취소'); w.append(i, ok, no); host.replaceWith(w); setTimeout(() => i.focus(), 30);
+  let fin = false; const go = v => { if (fin) return; fin = true; done(v); };
+  ok.onclick = () => go(i.value.trim()); no.onclick = () => go(null); i.onkeydown = e => { if (e.key === 'Enter') go(i.value.trim()); if (e.key === 'Escape') go(null); };
+}
+async function fsave(path, method, body) { try { await sb(method, path, body, 'return=minimal'); } catch (e) { flash('폴더를 저장하지 못했어요', true); } load(true); }
+function folderUI(v) {
+  if (curFolder) {
+    const f = FOLDERS.find(x => x.id === curFolder); if (!f) { curFolder = ''; return folderUI(v); }
+    const h = el('div', 'fh'); const back = el('button', null, '‹ 전체'), nm = el('b', null, '📁 ' + f.name), rn = el('button', null, '이름'), dl = el('button', null, '삭제');
+    back.onclick = () => { curFolder = ''; render(); };
+    rn.onclick = () => inlineIn(h, f.name, n => { if (n) { f.name = n; fsave('/folders?id=eq.' + f.id + '&user_id=eq.' + ME, 'PATCH', { name: n.slice(0, 40), updated_at: new Date().toISOString() }); } render(); });
+    let arm = 0; dl.onclick = async () => { if (!arm) { arm = 1; dl.textContent = '정말 삭제?'; setTimeout(() => { arm = 0; dl.textContent = '삭제'; }, 3000); return; }
+      const ms = memos.filter(m => m.folder === f.id); curFolder = ''; FOLDERS = FOLDERS.filter(x => x !== f); ms.forEach(m => m.folder = ''); render();
+      try { if (ms.length) await sb('PATCH', '/notes?folder=eq.' + f.id, { folder: null }, 'return=minimal'); } catch (e) { }
+      fsave('/folders?id=eq.' + f.id + '&user_id=eq.' + ME, 'PATCH', { deleted: true, updated_at: new Date().toISOString() }); };
+    h.append(back, nm, rn, dl); v.append(h);
+    const sw = el('div', 'fsw'); FPAL.forEach(c => { const b = el('button'); b.style.setProperty('--fc', c); b.setAttribute('aria-label', '폴더 색'); b.setAttribute('aria-pressed', c === f.color); b.onclick = () => { f.color = c; render(); fsave('/folders?id=eq.' + f.id + '&user_id=eq.' + ME, 'PATCH', { color: c, updated_at: new Date().toISOString() }); }; sw.append(b); }); v.append(sw);
+    return;
+  }
+  const r = el('div', 'fr');
+  FOLDERS.forEach(f => { const t = el('button', 'ft'); t.style.setProperty('--fc', f.color); t.append(el('span', 'fn', f.name), el('span', 'fc', memos.filter(m => m.folder === f.id && m.kind === '메모').length + '개')); t.onclick = () => { curFolder = f.id; render(); scrollTo(0, 0); }; r.append(t); });
+  const ad = el('button', 'ft add2', '＋ 폴더'); ad.onclick = () => inlineIn(r, '', n => { if (n) { const f = { id: 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: n.slice(0, 40), color: FPAL[FOLDERS.length % FPAL.length], sort: Date.now() }; FOLDERS.push(f); fsave('/folders?on_conflict=user_id,id', 'POST', { ...f, deleted: false, updated_at: new Date().toISOString() }); } render(); });
+  r.append(ad); v.append(r);
 }
 function render() {
   const d = new Date(); $('dt').textContent = `${d.getMonth() + 1}월 ${d.getDate()}일 ${DOW[d.getDay()]}요일`;
@@ -421,7 +629,7 @@ function render() {
 /* 메모 편집 시트 */
 let editing = null, ecol = '노랑';
 function openSheet(m) {
-  editing = m; ecol = m ? m.color : '노랑'; $('mt').value = m ? m.text : ''; paintSw(); $('sheet').hidden = false; setTimeout(() => $('mt').focus(), 50);
+  editing = m; ecol = m ? m.color : '노랑'; $('mt').value = m ? m.text : ''; const mf = $('mf'); mf.hidden = !CL() || !FOLDERS.length; mf.length = 1; FOLDERS.forEach(f => mf.append(new Option('📁 ' + f.name, f.id))); mf.value = m ? (m.folder || '') : curFolder; paintSw(); $('sheet').hidden = false; setTimeout(() => $('mt').focus(), 50);
 }
 function paintSw() { const s = $('sw'); s.textContent = ''; Object.entries(MCOL).forEach(([n, c]) => { const b = el('button'); b.style.setProperty('--mc', c); b.setAttribute('aria-label', n); b.setAttribute('aria-pressed', n === ecol); b.onclick = () => { ecol = n; paintSw(); }; s.append(b); }); $('mt').style.setProperty('--mc', MCOL[ecol]); }
 $('mc').onclick = () => { $('sheet').hidden = true; };
@@ -431,8 +639,8 @@ $('ms').onclick = async () => {
   $('ms').disabled = true;
   try {
     if (CL()) {
-      const row = { text, html: escH(text), color: NREV[ecol] || 'n1' };
-      if (editing) { await sb('PATCH', '/notes?id=eq.' + editing.id, row, 'return=minimal'); Object.assign(editing, { text, color: ecol }); }
+      const row = { text, html: escH(text), color: NREV[ecol] || 'n1', folder: $('mf').value || null };
+      if (editing) { await sb('PATCH', '/notes?id=eq.' + editing.id, row, 'return=minimal'); Object.assign(editing, { text, color: ecol, folder: row.folder || '' }); }
       else await sb('POST', '/notes', { ...row, key: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), kind: 'memo' }, 'return=minimal');
       $('sheet').hidden = true; flash('저장했어요'); load(); $('ms').disabled = false; return;
     }
@@ -499,15 +707,43 @@ function paintAcc() {
 }
 window.onLogin = err => { if (err) { $('set').hidden = false; paintAcc(); $('acc').append(el('div', 'small', '⚠ ' + err)); return; } $('set').hidden = true; $('msg').textContent = ''; lastOk = 0; flash('로그인됐어요! 불러오는 중…'); load(true); };
 function paintFR() {
-  $('frs').hidden = !CL(); if (!CL()) return; $('frc').textContent = MYCODE || '------';
+  $('frs').hidden = !CL(); if (!CL()) return; $('frc').textContent = MYCODE || '------'; paintBD();
   const L = $('frl'); L.textContent = '';
-  const item = (x, label, btns) => { const r = el('div'); r.style.cssText = 'display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)'; const w = el('div'); w.style.cssText = 'flex:1;min-width:0'; w.append(el('b', null, x.name || x.email), el('div', 'small', label)); r.append(w);
-    btns.forEach(([t, fn, pri]) => { const b = el('button', null, t); b.style.cssText = 'min-height:44px;padding:0 12px;border-radius:10px;' + (pri ? 'background:var(--acc);color:#1d1d1f;font-weight:700' : 'border:1px solid var(--line);background:none;color:inherit'); b.onclick = async () => { b.disabled = true; try { await fn(); } catch (e) { $('frm').textContent = '⚠ ' + e.message; } await loadFriends().catch(() => { }); paintFR(); load(true); }; r.append(b); }); L.append(r); };
+  const item = (x, label, btns) => { const r = el('div'); r.style.cssText = 'display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)'; const w = el('div'); w.style.cssText = 'flex:1;min-width:0'; w.append(el('b', null, (x.alias || x.name || x.email) + (x.alias && x.name ? ' (' + x.name + ')' : '')), el('div', 'small', label)); r.append(w);
+    btns.forEach(([t, fn, pri]) => { const b = el('button', null, t); if (!fn) { b.style.cssText = 'min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:none;color:inherit'; b.onclick = () => aliasEdit(r, x); r.append(b); return; } b.style.cssText = 'min-height:44px;padding:0 12px;border-radius:10px;' + (pri ? 'background:var(--acc);color:#1d1d1f;font-weight:700' : 'border:1px solid var(--line);background:none;color:inherit'); b.onclick = async () => { b.disabled = true; try { await fn(); } catch (e) { $('frm').textContent = '⚠ ' + e.message; } await loadFriends().catch(() => { }); paintFR(); load(true); }; r.append(b); }); L.append(r); };
   const del = id => sb('DELETE', `/friendships?or=(and(requester.eq.${ME},addressee.eq.${id}),and(requester.eq.${id},addressee.eq.${ME}))`, null, 'return=minimal');
   FR.filter(x => x.status === 'incoming').forEach(x => item(x, '친구 요청이 왔어요', [['수락', () => sb('PATCH', `/friendships?requester=eq.${x.id}&addressee=eq.${ME}`, { status: 'accepted' }, 'return=minimal'), 1], ['거절', () => del(x.id)]]));
-  FR.filter(x => x.status === 'friend').forEach(x => item(x, x.email, [['끊기', () => del(x.id)]]));
+  FR.filter(x => x.status === 'friend').forEach(x => item(x, x.email + (x.bday ? ` · 🎂 ${x.bday.lunar ? '음력 ' : ''}${x.bday.month}월 ${x.bday.day}일` : ''), [['별명', null], ['끊기', () => del(x.id)]]));
   FR.filter(x => x.status === 'sent').forEach(x => item(x, '수락 기다리는 중', [['취소', () => del(x.id)]]));
 }
+function aliasEdit(r, x) {
+  const w = el('div'); w.style.cssText = 'display:flex;gap:6px;padding:8px 0;border-top:1px solid var(--line)'; const i = el('input', 'fin'); i.maxLength = 30; i.value = x.alias || ''; i.placeholder = x.name || '별명';
+  const ok = el('button', null, '저장'); ok.style.cssText = 'min-height:40px;padding:0 12px;border-radius:10px;background:var(--acc);color:#1d1d1f;font-weight:700';
+  const no = el('button', null, '취소'); no.style.cssText = 'min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line)';
+  no.onclick = () => paintFR(); ok.onclick = async () => { ok.disabled = true; const a = i.value.trim().slice(0, 30);
+    try { if (a) await sb('POST', '/friend_aliases?on_conflict=owner,friend', { friend: x.id, alias: a }, 'resolution=merge-duplicates,return=minimal'); else await sb('DELETE', `/friend_aliases?owner=eq.${ME}&friend=eq.${x.id}`, null, 'return=minimal'); }
+    catch (e) { $('frm').textContent = '⚠ 별명을 저장하지 못했어요'; }
+    await loadFriends().catch(() => { }); paintFR(); load(true); };
+  w.append(i, ok, no); r.replaceWith(w); setTimeout(() => i.focus(), 30);
+}
+function paintBD() {
+  const M = $('bdM'), D = $('bdD'); if (!M.length) { M.append(new Option('월', '')); for (let i = 1; i <= 12; i++) M.append(new Option(i + '월', i)); D.append(new Option('일', '')); for (let i = 1; i <= 31; i++) D.append(new Option(i + '일', i)); }
+  M.value = MYBD ? MYBD.month : ''; D.value = MYBD ? MYBD.day : ''; $('bdL').checked = !!(MYBD && MYBD.lunar); $('bdH').textContent = MYBD ? '' : '비워 두고 저장하면 지워져요.';
+}
+$('bdS').onclick = async () => {
+  const m = +$('bdM').value, d = +$('bdD').value, l = $('bdL').checked; $('bdS').disabled = true;
+  try { if (m && d) await sb('POST', '/birthdays?on_conflict=user_id', { month: m, day: d, lunar: l, updated_at: new Date().toISOString() }, 'resolution=merge-duplicates,return=minimal'); else await sb('DELETE', '/birthdays?user_id=eq.' + ME, null, 'return=minimal');
+    MYBD = m && d ? { month: m, day: d, lunar: l } : null; $('bdH').textContent = MYBD ? '저장했어요. 친구 달력에 보여요 🎂' : '생일을 지웠어요.'; }
+  catch (e) { $('bdH').textContent = '⚠ 저장하지 못했어요'; }
+  $('bdS').disabled = false;
+};
+function paintLook() {
+  const t = document.documentElement.dataset.theme || 'dark'; document.querySelectorAll('#thr button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
+  const c = $('cty'); if (!c.length) Holidays.COUNTRIES.forEach(([v, n]) => c.append(new Option(n, v))); c.value = CTRY(); $('obs').checked = OBS();
+}
+document.querySelectorAll('#thr button').forEach(b => b.onclick = () => { document.documentElement.dataset.theme = b.dataset.t; try { localStorage.setItem('ms-theme', b.dataset.t); } catch (e) { } paintLook(); render(); });
+$('cty').onchange = () => { try { localStorage.setItem('ms-country', $('cty').value); } catch (e) { } render(); };
+$('obs').onchange = () => { try { localStorage.setItem('ms-obs', $('obs').checked ? '1' : '0'); } catch (e) { } render(); };
 $('frcp').onclick = () => { try { navigator.clipboard.writeText(MYCODE); } catch (e) { } $('frcp').textContent = '복사됨'; setTimeout(() => $('frcp').textContent = '복사', 1500); };
 $('fra').onclick = async () => {
   const c = $('fri').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.length !== 6) { $('frm').textContent = '친구 코드 6자리를 넣어 주세요'; return; }
@@ -523,7 +759,7 @@ $('fra').onclick = async () => {
   } catch (e) { $('frm').textContent = '⚠ ' + (/duplicate|23505/.test(e.message) ? '이미 요청을 보냈어요' : e.message); }
   $('fra').disabled = false; await loadFriends().catch(() => { }); paintFR();
 };
-function openSet() { $('tk').value = ''; paintAcc(); try { paintFR(); } catch (e) { } try { paintAIset(); } catch (e) { } $('set').hidden = false; }
+function openSet() { $('tk').value = ''; paintAcc(); try { paintLook(); } catch (e) { } try { paintFR(); } catch (e) { } try { paintAIset(); } catch (e) { } $('set').hidden = false; }
 $('setb').onclick = openSet; $('tkc').onclick = () => { $('set').hidden = true; };
 $('tks').onclick = () => { const v = $('tk').value.trim(); if (!/^(ntn_|secret_)/.test(v)) { $('tkm').textContent = 'ntn_ 또는 secret_ 으로 시작하는 키를 붙여 넣어 주세요.'; return; } NV.setToken(v); $('set').hidden = true; $('msg').textContent = ''; load(true); };
 if (!NV) { const n = el('div', 'note'); n.append(el('b', null, '앱 안에서만 동작해요')); $('msg').append(n); }
