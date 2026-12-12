@@ -865,7 +865,7 @@ function saveW() {
   try {
     const t = new Date(), x = {}, ev = {}, push = (o, k, v) => (o[k] = o[k] || []).push(v);
     for (let k = key(new Date(t.getFullYear(), t.getMonth() - 2, 1)), end = key(new Date(t.getFullYear(), t.getMonth() + 7, 1)); k < end; k = addD(k, 1)) holi(k).forEach(h => push(x, k, { t: h.n, c: h.off ? '#ff6b6b' : '#b0a890', h: h.off ? 1 : 0 }));
-    events.forEach(e => { if (e.bday) return push(x, e.k, { t: '🎂' + e.title.replace(/ 생일$/, ''), c: '#ffb020' }); for (let k = e.k, n = 0; k <= (e.e || e.k) && n < 62; k = addD(k, 1), n++) push(ev, k, { t: (n === 0 && e.t ? e.t + ' ' : '') + e.title, c: col(e) }); });
+    events.forEach(e => { if (e.bday) return push(x, e.k, { t: '🎂' + e.title.replace(/ 생일$/, ''), c: '#ff8fb1' }); for (let k = e.k, n = 0; k <= (e.e || e.k) && n < 62; k = addD(k, 1), n++) push(ev, k, { t: (n === 0 && e.t ? e.t + ' ' : '') + e.title, c: col(e) }); });
     memos.filter(m => m.date && m.kind === '할 일').forEach(m => push(ev, m.date, { t: m.text.split('\n')[0], c: '#ffd650', todo: 1 }));
     NV.saveWidget(JSON.stringify({ theme: document.documentElement.dataset.theme || 'dark', x, ev }));
   } catch (e) { }
