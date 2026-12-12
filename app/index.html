@@ -508,7 +508,7 @@ async function load(force) {
       return { id: plain(p.id), title: txt((P['일정명'] || {}).title) || '(제목 없음)', k: s.k, t: s.t, e: e && e.k > s.k ? e.k : null, type: ((P['유형'] || {}).select || {}).name || '', st, done: st === '완료' || st === '중단' }; }).filter(Boolean);
     memos = b.filter(p => !p.in_trash).map(p => { const P = p.properties; return { id: plain(p.id), kind: ((P['종류'] || {}).select || {}).name, text: txt((P['내용'] || {}).rich_text) || txt((P['제목'] || {}).title), color: ((P['색'] || {}).select || {}).name || '노랑', pin: !!(P['고정'] || {}).checkbox, done: !!(P['완료'] || {}).checkbox, date: (((P['날짜'] || {}).date || {}).start || '').slice(0, 10), mod: p.last_edited_time || '' }; });
     }
-    $('msg').textContent = ''; $('sync').classList.remove('bad'); lastOk = Date.now(); stamp(); try { NV.refreshWidget(); } catch (e) { }
+    $('msg').textContent = ''; $('sync').classList.remove('bad'); lastOk = Date.now(); stamp(); saveW();
   } catch (e) { fail(e); }
   busy = false; $('sync').classList.remove('busy'); render();
 }
@@ -769,9 +769,9 @@ function paintLook() {
   const t = document.documentElement.dataset.theme || 'dark'; document.querySelectorAll('#thr button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
   const c = $('cty'); if (!c.length) Holidays.COUNTRIES.forEach(([v, n]) => c.append(new Option(n, v))); c.value = CTRY(); $('obs').checked = OBS();
 }
-document.querySelectorAll('#thr button').forEach(b => b.onclick = () => { document.documentElement.dataset.theme = b.dataset.t; try { localStorage.setItem('ms-theme', b.dataset.t); } catch (e) { } paintLook(); render(); });
-$('cty').onchange = () => { try { localStorage.setItem('ms-country', $('cty').value); } catch (e) { } render(); };
-$('obs').onchange = () => { try { localStorage.setItem('ms-obs', $('obs').checked ? '1' : '0'); } catch (e) { } render(); };
+document.querySelectorAll('#thr button').forEach(b => b.onclick = () => { document.documentElement.dataset.theme = b.dataset.t; try { localStorage.setItem('ms-theme', b.dataset.t); } catch (e) { } paintLook(); render(); saveW(); });
+$('cty').onchange = () => { try { localStorage.setItem('ms-country', $('cty').value); } catch (e) { } render(); saveW(); };
+$('obs').onchange = () => { try { localStorage.setItem('ms-obs', $('obs').checked ? '1' : '0'); } catch (e) { } render(); saveW(); };
 $('frcp').onclick = () => { try { navigator.clipboard.writeText(MYCODE); } catch (e) { } $('frcp').textContent = '복사됨'; setTimeout(() => $('frcp').textContent = '복사', 1500); };
 $('fra').onclick = async () => {
   const c = $('fri').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.length !== 6) { $('frm').textContent = '친구 코드 6자리를 넣어 주세요'; return; }
@@ -857,6 +857,18 @@ async function aiAddOne(it) {
     return api('POST', '/pages', { parent: { type: 'data_source_id', data_source_id: CAL }, properties: { '일정명': { title: rt(it.title) }, '상태': { status: { name: '할 일' } }, '일시': { date: dt }, ...(it.type ? { '유형': { select: { name: it.type } } } : {}) } }); }
   const text = it.title + (it.note ? '\n' + it.note : '');
   return api('POST', '/pages', { parent: { type: 'data_source_id', data_source_id: MEMO }, properties: { '제목': { title: rt(it.title) }, '내용': { rich_text: rt(text) }, '종류': { select: { name: it.kind === 'todo' ? '할 일' : '메모' } } } });
+}
+window.openAI = () => { view = 'today'; render(); setTimeout(() => $('aib').click(), 120); };
+window.openDay = k => { view = 'cal'; try { localStorage.setItem('ms-view', view); } catch (e) { } if (k) { const d = new Date(k + 'T00:00:00'); month = new Date(d.getFullYear(), d.getMonth(), 1); sel = k; } else { const d = new Date(); month = new Date(d.getFullYear(), d.getMonth(), 1); sel = key(d); } render(); scrollTo(0, 0); };
+function saveW() {
+  if (!NV || typeof NV.saveWidget !== 'function') return;
+  try {
+    const t = new Date(), x = {}, ev = {}, push = (o, k, v) => (o[k] = o[k] || []).push(v);
+    for (let k = key(new Date(t.getFullYear(), t.getMonth() - 2, 1)), end = key(new Date(t.getFullYear(), t.getMonth() + 7, 1)); k < end; k = addD(k, 1)) holi(k).forEach(h => push(x, k, { t: h.n, c: h.off ? '#ff6b6b' : '#b0a890', h: h.off ? 1 : 0 }));
+    events.forEach(e => { if (e.bday) return push(x, e.k, { t: '🎂' + e.title.replace(/ 생일$/, ''), c: '#ffb020' }); for (let k = e.k, n = 0; k <= (e.e || e.k) && n < 62; k = addD(k, 1), n++) push(ev, k, { t: (n === 0 && e.t ? e.t + ' ' : '') + e.title, c: col(e) }); });
+    memos.filter(m => m.date && m.kind === '할 일').forEach(m => push(ev, m.date, { t: m.text.split('\n')[0], c: '#ffd650', todo: 1 }));
+    NV.saveWidget(JSON.stringify({ theme: document.documentElement.dataset.theme || 'dark', x, ev }));
+  } catch (e) { }
 }
 window.focusQuick = () => { view = 'today'; render(); setTimeout(() => $('q').focus(), 100); };
 
