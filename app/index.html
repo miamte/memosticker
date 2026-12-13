@@ -281,6 +281,144 @@ header .sync i{width:10px;height:10px}
 #frc{font-size:26px;letter-spacing:5px;flex:1}
 #tkc{display:none}
 
+/* ===== 메모장: 같은 크기 + 아래에 제목·작성 날짜 ===== */
+.mg{columns:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+.mw{display:flex;flex-direction:column;gap:6px;text-align:left;width:100%;color:var(--ink)}
+.mw .memo{margin:0;height:auto;aspect-ratio:1/1.05;min-height:0;max-height:none;position:relative;display:flex;flex-direction:column}
+.mw .memo .mtx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+.mw .memo.hp .mtx{padding-right:16px}
+.mw.inl .memo .mtx{-webkit-line-clamp:4}
+.mw .memo .pin{position:absolute;top:6px;right:8px;font-size:13px}
+.mcap{display:flex;flex-direction:column;padding:0 4px;line-height:1.3}
+.mcap b{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcap b.none{color:var(--sub);font-weight:500}
+.mcap small{font-size:12px;color:var(--sub)}
+.mw.inl{flex-direction:column-reverse;margin-bottom:8px}
+.mw.inl .memo{aspect-ratio:auto;min-height:64px;max-height:140px}
+.mw:active{transform:scale(.98)}
+#mtt{margin:0 0 8px;font-weight:700}
+
+/* ===== 마크 테마 = PC와 같은 인벤토리 화면 ===== */
+@font-face{font-family:"Galmuri11";src:url(fonts/Galmuri11.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Galmuri11";src:url(fonts/Galmuri11-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Galmuri14";src:url(fonts/Galmuri14.woff2) format("woff2");font-display:swap}
+:root[data-theme=pixel]{color-scheme:light;--bg:#c6c6c6;--card:#c6c6c6;--card2:#d8d8d8;--ink:#2b2b2b;--sub:#4a4a4a;--line:#8b8b8b;--acc:#3e8a2a;--late:#a3291f;--lateBg:#8f6a66;--px1:"Galmuri11","Galmuri14",sans-serif;--px2:"Galmuri14","Galmuri11",sans-serif;--slot:inset 2px 2px 0 #373737,inset -2px -2px 0 #fff;--mcb:0 0 0 2px #1a1a1a,inset 2px 2px 0 #a9a9a9,inset -2px -2px 0 #4c4c4c;--mcg:0 0 0 2px #10290a,inset 2px 2px 0 #66b84a,inset -2px -2px 0 #26591a;--panel:0 0 0 2px #1a1a1a,inset 2px 2px 0 #fff,inset -2px -2px 0 #555}
+:root[data-theme=pixel] body,:root[data-theme=pixel] button,:root[data-theme=pixel] input,:root[data-theme=pixel] select,:root[data-theme=pixel] textarea{font-family:var(--px2);letter-spacing:0}
+:root[data-theme=pixel] body{background:#c6c6c6;-webkit-font-smoothing:none}
+:root[data-theme=pixel] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;box-shadow:inset 0 0 0 2px #1a1a1a,inset 4px 4px 0 #fff,inset -4px -4px 0 #555}
+:root[data-theme=pixel] svg{shape-rendering:crispEdges}
+:root[data-theme=pixel] *{border-radius:0!important}
+/* 글자 */
+:root[data-theme=pixel] header h1{font-weight:400;font-size:28px;color:#3f3f3f;display:flex;align-items:center;gap:10px}
+:root[data-theme=pixel] header h1::before{content:"";width:22px;height:22px;background:url(chest.svg) center/contain no-repeat;image-rendering:pixelated;flex:none}
+:root[data-theme=pixel] header .d,:root[data-theme=pixel] h2,:root[data-theme=pixel] .small,:root[data-theme=pixel] .empty,:root[data-theme=pixel] .tx .s,:root[data-theme=pixel] .wkd,:root[data-theme=pixel] .pv,:root[data-theme=pixel] .chips .lb,:root[data-theme=pixel] .frow label,:root[data-theme=pixel] .syncl,:root[data-theme=pixel] .gr .w,:root[data-theme=pixel] .mcap small{font-family:var(--px1);font-size:12px;font-weight:400}
+:root[data-theme=pixel] h2{color:#3f3f3f;font-weight:700}
+:root[data-theme=pixel] h2 .c{color:#555}
+:root[data-theme=pixel] .holn{color:#a3291f}:root[data-theme=pixel] .holn.obs{color:#555}
+/* 버튼 = 마크 버튼 */
+:root[data-theme=pixel] :is(.mh button,.back,.x,.lnk,.syncl button,.irow button,.sh .bt button,.chips button,.fh button,#frcp,.ar){background:#7a7a7a!important;color:#fff!important;border:0!important;box-shadow:var(--mcb)!important;text-shadow:2px 2px 0 #383838;font-weight:400!important}
+:root[data-theme=pixel] .ar{min-height:40px!important;align-self:center}
+:root[data-theme=pixel] :is(.sh .bt .pri,#add .go,.irow .pri,.emp button,#bdS,.chips button[aria-pressed=true],.seg button[aria-pressed=true],#fab){background:#3e8a2a!important;color:#fff!important;border:0!important;box-shadow:var(--mcg)!important;text-shadow:2px 2px 0 #1d4313;font-weight:400!important}
+:root[data-theme=pixel] :is(.sh .bt .dang,.lnk.dang){background:#b33a2c!important;color:#fff!important;box-shadow:0 0 0 2px #3b0f0a,inset 2px 2px 0 #d9604f,inset -2px -2px 0 #7c1f18!important;text-shadow:2px 2px 0 #5a1610}
+:root[data-theme=pixel] .lnk[aria-pressed=true]{background:#3e8a2a!important;box-shadow:var(--mcg)!important}
+:root[data-theme=pixel] .chips.dim button{opacity:.55}
+:root[data-theme=pixel] #fab svg{filter:drop-shadow(2px 2px 0 #1d4313)}
+/* 칸 = 인벤토리 슬롯 */
+:root[data-theme=pixel] .row{background:#8b8b8b;box-shadow:var(--slot);margin-bottom:4px;color:#fff;text-shadow:2px 2px 0 #3f3f3f;padding:10px 12px}
+:root[data-theme=pixel] .row:active{background:#a2a2a2}
+:root[data-theme=pixel] .tx .t{font-weight:400}
+:root[data-theme=pixel] .tx .s,:root[data-theme=pixel] .tm{color:#eee;text-shadow:1px 1px 0 #3f3f3f}
+:root[data-theme=pixel] .tm{font-family:var(--px1);font-size:12px;font-weight:400}
+:root[data-theme=pixel] .late .row{background:#8f6a66}
+:root[data-theme=pixel] .late .s{color:#ffd0cb}
+:root[data-theme=pixel] .ck{width:22px;height:22px;border:0;background:#000;box-shadow:0 0 0 2px #a0a0a0;color:transparent;font-size:13px}
+:root[data-theme=pixel] .ck.on{background:#3e8a2a;color:#fff}
+:root[data-theme=pixel] .row.done .t{opacity:.7}
+:root[data-theme=pixel] .lateb{background:#b33a2c;color:#fff;box-shadow:0 0 0 2px #3b0f0a,inset 2px 2px 0 #d9604f,inset -2px -2px 0 #7c1f18;text-shadow:2px 2px 0 #5a1610;font-weight:400;font-family:var(--px2)}
+:root[data-theme=pixel] .dd .k{background:rgba(22,6,22,.94);box-shadow:inset 0 0 0 2px #3a1470;color:#fff}
+:root[data-theme=pixel] .dd .n{color:#ffe36b;font-family:var(--px1);font-weight:400}
+:root[data-theme=pixel] .dd .t{font-family:var(--px1);font-size:12px}
+:root[data-theme=pixel] .emp{background:#8b8b8b;box-shadow:var(--slot);color:#fff;text-shadow:1px 1px 0 #3f3f3f;font-family:var(--px1);font-size:12px}
+/* 주간 띠 = 핫바 */
+:root[data-theme=pixel] .wk .ds{gap:3px}
+:root[data-theme=pixel] .wk .dy{background:#8b8b8b;box-shadow:var(--slot);color:#fff}
+:root[data-theme=pixel] .wk .dy b{font-weight:400;font-family:var(--px2);text-shadow:2px 2px 0 #3f3f3f;text-decoration:none!important}
+:root[data-theme=pixel] .wk .dy small{color:#eee;font-family:var(--px1)}
+:root[data-theme=pixel] .wk .dy.su b,:root[data-theme=pixel] .wk .dy.hol b{color:#ffb0a8}
+:root[data-theme=pixel] .wk .dy.tdy b{color:#ffe36b}
+:root[data-theme=pixel] .wk .dy.on{background:#a8a8a8;box-shadow:0 0 0 2px #000,0 0 0 4px #fff,var(--slot);position:relative;z-index:1}
+:root[data-theme=pixel] .wk .dy.on b,:root[data-theme=pixel] .wk .dy.on small{color:#fff!important}
+:root[data-theme=pixel] .wk .dy.on.tdy b{color:#ffe36b!important}
+:root[data-theme=pixel] .wk .dy i{box-shadow:0 0 0 1px #000}
+/* 달력 */
+:root[data-theme=pixel] .mh b{font-weight:400;color:#3f3f3f;font-size:22px}
+:root[data-theme=pixel] .gr{gap:4px}
+:root[data-theme=pixel] .gr .w{color:#3f3f3f}
+:root[data-theme=pixel] .gr .w:first-child{color:#a3291f}:root[data-theme=pixel] .gr .w:last-child{color:#1f4c85}
+:root[data-theme=pixel] .cell,:root[data-theme=pixel] .cell.su,:root[data-theme=pixel] .cell.sa{background:#8b8b8b;border:0!important;box-shadow:var(--slot)!important;transform:none!important}
+:root[data-theme=pixel] .cell .n{font-weight:400;color:#fff!important;text-shadow:2px 2px 0 #3f3f3f;font-family:var(--px2)}
+:root[data-theme=pixel] .gr .su .n,:root[data-theme=pixel] .cell.hol .n{color:#ffb0a8!important}
+:root[data-theme=pixel] .gr .sa .n{color:#b8d4ff!important}
+:root[data-theme=pixel] .cell.out{opacity:1;background:#9a9a9a}
+:root[data-theme=pixel] .cell.out .n{color:#cfcfcf!important;text-shadow:none}
+:root[data-theme=pixel] .cell .hd{color:#e6e6e6;font-family:var(--px1);text-shadow:1px 1px 0 #555}
+:root[data-theme=pixel] .cell.hol .hd{color:#ffd0cb}
+:root[data-theme=pixel] .cell.today{background:#a8a8a8;box-shadow:0 0 0 2px #000,0 0 0 4px #fff,var(--slot)!important;z-index:1;position:relative}
+:root[data-theme=pixel] .cell.today .n{background:none!important;color:#ffe36b!important;text-shadow:2px 2px 0 #3f2f00}
+:root[data-theme=pixel] .cell.sel{box-shadow:0 0 0 2px #000,0 0 0 4px #ffe36b,var(--slot)!important;z-index:2;position:relative}
+:root[data-theme=pixel] .cell .ch{background:color-mix(in srgb,var(--c) 55%,#1a1a1a);color:#fff;font-family:var(--px1);font-weight:400;text-shadow:1px 1px 0 #000}
+:root[data-theme=pixel] .cell .more{color:#fff;font-family:var(--px1);text-shadow:1px 1px 0 #3f3f3f}
+/* 하단 탭 = 핫바 */
+:root[data-theme=pixel] nav{background:#c6c6c6;backdrop-filter:none;border-top:0;box-shadow:0 -2px 0 #1a1a1a,inset 0 2px 0 #fff}
+:root[data-theme=pixel] nav button{color:#3f3f3f;font-family:var(--px1)}
+:root[data-theme=pixel] nav button[aria-current=page]{color:#26591a;font-weight:700}
+:root[data-theme=pixel] nav button[aria-current=page] svg{color:#3e8a2a}
+:root[data-theme=pixel] header .sync i{border-radius:0;box-shadow:0 0 0 1px #000}
+:root[data-theme=pixel] .ib{color:#3f3f3f}
+/* 창 = GUI 패널 */
+:root[data-theme=pixel] .sh .p{background:#c6c6c6;box-shadow:var(--panel)}
+:root[data-theme=pixel] .settop{background:#c6c6c6}
+:root[data-theme=pixel] .sh:not(#set) .p::before{background:#555}
+:root[data-theme=pixel] .shh>b{font-weight:400;color:#2b2b2b}
+:root[data-theme=pixel] .grp{background:#d8d8d8;box-shadow:0 0 0 2px #555,inset 2px 2px 0 #fff,inset -2px -2px 0 #9a9a9a}
+:root[data-theme=pixel] .grp>b:first-child{font-weight:400}
+:root[data-theme=pixel] .seg{background:#8b8b8b;box-shadow:var(--slot);padding:4px;gap:4px}
+:root[data-theme=pixel] .seg button{color:#fff;text-shadow:2px 2px 0 #3f3f3f;font-weight:400}
+:root[data-theme=pixel] :is(.fi,select,.srch input,#add form,.sh select,.fin){background:#000!important;color:#fff!important;border:2px solid #a0a0a0!important;color-scheme:dark}
+:root[data-theme=pixel] :is(.fi,select,.srch input,.fin):focus,:root[data-theme=pixel] #add form:focus-within{border-color:#fff!important;outline:0}
+:root[data-theme=pixel] #q{color:#fff}
+:root[data-theme=pixel] :is(.fi,#q,.srch input)::placeholder{color:#8b8b8b}
+:root[data-theme=pixel] .pv b{color:#2b2b2b}
+:root[data-theme=pixel] .pv .cp,:root[data-theme=pixel] .pv .tag{background:#373737;color:#fff}
+:root[data-theme=pixel] .aiopen{background:rgba(22,6,22,.94);color:#fff;box-shadow:inset 0 0 0 2px #3a1470}
+:root[data-theme=pixel] #toast{background:rgba(22,6,22,.96);color:#fff;box-shadow:inset 0 0 0 2px #3a1470;font-family:var(--px1);font-weight:400}
+:root[data-theme=pixel] #toast.bad{background:#7c1f18;box-shadow:inset 0 0 0 2px #3b0f0a}
+:root[data-theme=pixel] #toast button{color:#ffe36b}
+:root[data-theme=pixel] .note{background:#d8d8d8;box-shadow:var(--panel)}
+:root[data-theme=pixel] .ft{box-shadow:0 0 0 2px #1a1a1a}
+:root[data-theme=pixel] .ft::before{box-shadow:0 0 0 2px #1a1a1a}
+:root[data-theme=pixel] .ft.add2{border:2px dashed #555}
+:root[data-theme=pixel] .donet,:root[data-theme=pixel] .more2{color:#3f3f3f;font-family:var(--px1);font-size:12px}
+:root[data-theme=pixel] #evty button{border-color:#1a1a1a!important}
+/* 메모장 = PC 마크 메모장 (가죽 표지 + 양피지) */
+:root[data-theme=pixel] .memo,:root[data-theme=pixel] #mt{border:6px solid transparent!important;background:linear-gradient(color-mix(in srgb,var(--mc) 32%,#f3e9cc),color-mix(in srgb,var(--mc) 32%,#f3e9cc)) padding-box,url(leather.svg) 0 0/24px border-box!important;box-shadow:0 0 0 2px #2b170a,inset 0 0 0 2px #fffaf0,inset 0 -6px 0 #e4d5ad!important;color:#2b1d0e!important;image-rendering:pixelated;font-family:var(--px2);line-height:24px}
+:root[data-theme=pixel] .memo{padding:10px 12px 10px 22px}
+:root[data-theme=pixel] .mw .memo .mtx{-webkit-line-clamp:5}
+:root[data-theme=pixel] .memo::before{content:"";position:absolute;left:6px;top:12px;bottom:12px;width:5px;background:repeating-linear-gradient(to bottom,#2b170a 0 2px,#b33a2c 2px 6px,#7c1f18 6px 8px,transparent 8px 16px)}
+:root[data-theme=pixel] .memo::after{content:"";position:absolute;right:0;bottom:0;width:14px;height:14px;background:linear-gradient(135deg,transparent 50%,#d8c89c 50% 64%,#7a4526 64%)}
+:root[data-theme=pixel] .memo.inf{border-left-width:6px}
+:root[data-theme=pixel] .memo.inf::before{background:repeating-linear-gradient(to bottom,#2b170a 0 2px,var(--fc) 2px 6px,#2b170a 6px 8px,transparent 8px 16px)}
+:root[data-theme=pixel] .mw .memo{overflow:hidden}
+:root[data-theme=pixel] #mt{padding:12px 14px 12px 18px;min-height:200px}
+:root[data-theme=pixel] .mcap b{font-weight:400;color:#2b2b2b;font-family:var(--px2)}
+:root[data-theme=pixel] .mcap b.none{color:#555}
+:root[data-theme=pixel] .mcap small{color:#4a4a4a}
+:root[data-theme=pixel] .sw button{box-shadow:0 0 0 2px #1a1a1a}
+:root[data-theme=pixel] .sw button[aria-pressed=true]{box-shadow:0 0 0 2px #000,0 0 0 4px #fff}
+:root[data-theme=pixel] .trow button{border:0!important;box-shadow:0 0 0 2px #1a1a1a}
+:root[data-theme=pixel] .trow button[aria-pressed=true]{box-shadow:0 0 0 2px #000,0 0 0 4px #fff}
+:root[data-theme=pixel] .trow .t3{background:#c6c6c6;color:#2b2b2b;box-shadow:0 0 0 2px #1a1a1a,inset 2px 2px 0 #fff,inset -2px -2px 0 #555}
+
 /* ===== 손맛 · 여백 다듬기 ===== */
 :root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1)}
 body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -534,6 +672,7 @@ h2{margin:24px 6px 8px}
 </div></div>
 <div class="sh" id="sheet" hidden><div class="p">
   <div class="shh"><button class="lnk" id="mpin" aria-pressed="false">📌 고정</button><span style="flex:1"></span><button class="lnk dang" id="mdel" style="color:var(--late)">삭제</button><button class="x" id="mx" aria-label="닫기">✕</button></div>
+  <input class="fi" id="mtt" maxlength="60" autocomplete="off" placeholder="제목 (메모 아래에 보여요)" aria-label="메모 제목">
   <textarea id="mt" aria-label="메모 내용" placeholder="메모를 적어 주세요"></textarea>
   <div class="sw" id="sw"></div>
   <select id="mf" aria-label="폴더" style="width:100%;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card2);padding:0 12px;font-size:16px;color:inherit;margin-bottom:12px"><option value="">폴더 없음</option></select>
@@ -648,7 +787,7 @@ async function loadCloud(from, to) {
     sb('GET', '/folders?select=id,name,color,sort&deleted=eq.false&order=sort.asc').catch(() => [])
   ]);
   events = (a || []).map(r => { const mine = r.user_id === ME || !ME, sh = r.event_shares || [], my = sh.find(x => x.user_id === ME); const ev = { id: r.id, nid: mine ? r.notion_page_id || '' : '', title: r.title, k: r.start_date, t: r.start_time || '', e: r.end_date && r.end_date > r.start_date ? r.end_date : null, type: r.type || '', st: r.status || '', done: !!r.done, mine }; if (!mine) { ev.done = !!(my && my.done); ev.from = r.user_id; ev.who = fname(r.user_id); } else if (sh.length) ev.who = sh.map(x => fname(x.user_id)).join(', '); return ev; });
-  memos = (b || []).map(r => ({ id: r.id, key: r.key, kind: r.kind === 'todo' ? '할 일' : '메모', text: r.text || '', color: NCOL[r.color] || '노랑', pin: !!r.pinned, done: !!r.done, date: r.date || null, mod: r.updated_at || '', folder: r.folder || '' }));
+  memos = (b || []).map(r => ({ id: r.id, key: r.key, kind: r.kind === 'todo' ? '할 일' : '메모', text: r.text || '', color: NCOL[r.color] || '노랑', pin: !!r.pinned, done: !!r.done, date: r.date || null, mod: r.updated_at || '', folder: r.folder || '', title: r.title || '', made: r.created_at || r.updated_at || '' }));
   FOLDERS = (fo || []).map((f, i) => ({ id: f.id, name: f.name, color: f.color || FPAL[i % FPAL.length] }));
   if (curFolder && !FOLDERS.some(f => f.id === curFolder)) curFolder = '';
   bdays(from, to).forEach(x => events.push(x));
@@ -733,7 +872,7 @@ function renderToday() {
     const dd = dday(k), h = el('h2', null, md(k)); h.append(el('span', 'c', dd > 0 ? 'D-' + dd : -dd + '일 전')); holi(k).forEach(x => h.append(el('span', 'holn' + (x.off ? '' : ' obs'), x.n)));
     const bk = el('button', 'back', '오늘로'); bk.onclick = () => { tday = T; twk = 0; render(); }; h.append(bk); v.append(h);
     if (!list.length && !todos.length && !dm.length) v.append(emp('이 날은 비어 있어요.', ['＋ 이 날에 추가', () => openAdd(k)]));
-    list.forEach(e => v.append(row(e, subOf(e, k)))); todos.forEach(m => v.append(todoRow(m))); dm.forEach(m => v.append(memoCard(m)));
+    list.forEach(e => v.append(row(e, subOf(e, k)))); todos.forEach(m => v.append(todoRow(m))); dm.forEach(m => v.append(memoCard(m, true)));
     return;
   }
   const late = events.filter(e => !e.bday && !e.done && (e.e || e.k) < T).sort((a, b) => (b.e || b.k).localeCompare(a.e || a.k)).slice(0, 20);
@@ -800,12 +939,14 @@ function renderCal() {
   h.querySelector('.c').style.marginLeft = '8px'; const plus = el('button', 'back', '＋ 추가'); plus.onclick = () => openAdd(sel); h.append(plus); v.append(h);
   const list = events.filter(e => on(e, sel)).sort(byT), dm = memos.filter(m => m.date === sel);
   if (!list.length && !dm.length) v.append(el('div', 'empty', '이 날은 비어 있어요.'));
-  list.forEach(e => v.append(row(e, subOf(e, sel)))); dm.forEach(m => v.append(m.kind === '할 일' ? todoRow(m) : memoCard(m)));
+  list.forEach(e => v.append(row(e, subOf(e, sel)))); dm.forEach(m => v.append(m.kind === '할 일' ? todoRow(m) : memoCard(m, true)));
 }
-function memoCard(m) {
-  const b = el('button', 'memo'); b.style.setProperty('--mc', MCOL[m.color] || MCOL.노랑); const fo = m.folder && FOLDERS.find(f => f.id === m.folder); if (fo) { b.classList.add('inf'); b.style.setProperty('--fc', fo.color); }
-  const h = el('div', 'h'); h.append(el('span', null, m.pin ? '📌' : (fo && !curFolder ? fo.name : '')), el('span', null, m.date ? md(m.date) : '')); b.append(h, document.createTextNode(m.text || '(빈 메모)'));
-  b.onclick = () => openSheet(m); return b;
+const madeTx = m => { if (!m.made) return ''; const d = new Date(m.made); if (isNaN(d)) return ''; return (d.getFullYear() !== new Date().getFullYear() ? d.getFullYear() + '. ' : '') + `${d.getMonth() + 1}월 ${d.getDate()}일 작성`; };
+function memoCard(m, inl) {
+  const w = el('button', 'mw' + (inl ? ' inl' : '')); const b = el('div', 'memo'); b.style.setProperty('--mc', MCOL[m.color] || MCOL.노랑); const fo = m.folder && FOLDERS.find(f => f.id === m.folder); if (fo) { b.classList.add('inf'); b.style.setProperty('--fc', fo.color); }
+  b.append(el('div', 'mtx', m.text || '(빈 메모)')); if (m.pin) { b.classList.add('hp'); b.append(el('span', 'pin', '📌')); }
+  const cap = el('div', 'mcap'); cap.append(el('b', m.title ? null : 'none', m.title || '제목 없음'), el('small', null, [fo && !curFolder ? '📁 ' + fo.name : '', madeTx(m)].filter(Boolean).join(' · ')));
+  w.append(b, cap); w.setAttribute('aria-label', (m.title || '제목 없는 메모') + ' 열기'); w.onclick = () => openSheet(m); return w;
 }
 let msub = 'memo', mq = '', doneOpen = false;
 function renderMemo() {
@@ -817,7 +958,7 @@ function renderMemo() {
   const sr = el('div', 'srch'), si = el('input'); si.type = 'search'; si.placeholder = msub === 'td' ? '할 일 검색' : '메모 검색'; si.value = mq; si.setAttribute('aria-label', si.placeholder); sr.append(si); v.append(sr);
   const box = el('div'); v.append(box);
   const draw = () => {
-    box.textContent = ''; const q = mq.trim().toLowerCase(), hit = m => !q || m.text.toLowerCase().includes(q);
+    box.textContent = ''; const q = mq.trim().toLowerCase(), hit = m => !q || (m.text + ' ' + (m.title || '')).toLowerCase().includes(q);
     if (msub === 'memo') {
       const list = memos.filter(m => m.kind === '메모' && (!curFolder || m.folder === curFolder) && hit(m)).sort((x, y) => (y.pin - x.pin) || y.mod.localeCompare(x.mod));
       if (!list.length) box.append(emp(q ? '찾는 메모가 없어요.' : '메모가 없어요.', q ? null : ['＋ 새 메모', () => openSheet(null)]));
@@ -870,7 +1011,7 @@ function render() {
 let editing = null, ecol = '노랑', tday = '', twk = 0;
 let mpinOn = false;
 function openSheet(m, pre) {
-  editing = m; ecol = m ? m.color : '노랑'; $('mt').value = m ? m.text : (pre || ''); mpinOn = !!(m && m.pin); $('mpin').setAttribute('aria-pressed', mpinOn); $('mpin').hidden = !CL(); $('mdel').hidden = !m || !CL() || !m.id; const mf = $('mf'); mf.hidden = !CL() || !FOLDERS.length; mf.length = 1; FOLDERS.forEach(f => mf.append(new Option('📁 ' + f.name, f.id))); mf.value = m ? (m.folder || '') : curFolder; paintSw(); $('sheet').hidden = false; setTimeout(() => $('mt').focus(), 50);
+  editing = m; ecol = m ? m.color : '노랑'; $('mt').value = m ? m.text : (pre || ''); $('mtt').value = m ? (m.title || '') : ''; $('mtt').hidden = !CL(); mpinOn = !!(m && m.pin); $('mpin').setAttribute('aria-pressed', mpinOn); $('mpin').hidden = !CL(); $('mdel').hidden = !m || !CL() || !m.id; const mf = $('mf'); mf.hidden = !CL() || !FOLDERS.length; mf.length = 1; FOLDERS.forEach(f => mf.append(new Option('📁 ' + f.name, f.id))); mf.value = m ? (m.folder || '') : curFolder; paintSw(); $('sheet').hidden = false; setTimeout(() => (m || !CL() ? $('mt') : $('mtt')).focus(), 50);
 }
 function paintSw() { const s = $('sw'); s.textContent = ''; Object.entries(MCOL).forEach(([n, c]) => { const b = el('button'); b.style.setProperty('--mc', c); b.setAttribute('aria-label', n); b.setAttribute('aria-pressed', n === ecol); b.onclick = () => { ecol = n; paintSw(); }; s.append(b); }); $('mt').style.setProperty('--mc', MCOL[ecol]); }
 $('mc').onclick = $('mx').onclick = () => { $('sheet').hidden = true; };
@@ -887,8 +1028,8 @@ $('ms').onclick = async () => {
   $('ms').disabled = true;
   try {
     if (CL()) {
-      const row = { text, html: escH(text), color: NREV[ecol] || 'n1', folder: $('mf').value || null, pinned: mpinOn };
-      if (editing) { await sb('PATCH', '/notes?id=eq.' + editing.id, row, 'return=minimal'); Object.assign(editing, { text, color: ecol, folder: row.folder || '', pin: mpinOn }); }
+      const row = { text, html: escH(text), color: NREV[ecol] || 'n1', folder: $('mf').value || null, pinned: mpinOn, title: $('mtt').value.trim().slice(0, 60) };
+      if (editing) { await sb('PATCH', '/notes?id=eq.' + editing.id, row, 'return=minimal'); Object.assign(editing, { text, color: ecol, folder: row.folder || '', pin: mpinOn, title: row.title }); }
       else await sb('POST', '/notes', { ...row, key: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), kind: 'memo' }, 'return=minimal');
       $('sheet').hidden = true; flash('저장했어요'); load(); $('ms').disabled = false; return;
     }
