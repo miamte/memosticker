@@ -3,95 +3,185 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>데이링크 다운로드</title>
-<meta name="description" content="바탕화면에 붙이는 메모와 달력. Windows, Mac, 갤럭시, 아이폰, 아이패드 어디서나 같은 구글 계정으로.">
+<title>데이링크 — 일정과 메모를 모든 기기에서</title>
+<meta name="description" content="일정과 메모를 PC, 맥, 갤럭시, 아이폰 어디서나 같은 구글 계정으로. Claude·ChatGPT 같은 AI와도 연결돼요.">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#1e1e20">
+<meta name="theme-color" content="#f2f4f6">
 <link rel="manifest" href="app.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="데이링크">
 <script>/* 이 페이지에서 홈 화면에 추가했어도 아이콘을 누르면 앱으로 바로 */
 if (window.navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) location.replace('app/');</script>
 <style>
-:root{--bg:#1e1e20;--card:#2a2a2d;--card2:#333337;--line:#3d3d42;--ink:#f4f1ea;--mut:#a9a59c;--y:#ffd650;--yk:#2b2410;--g:#7bd88f}
+:root{--bg:#f2f4f6;--card:#fff;--fill:#f2f4f6;--line:#e5e8eb;--ink:#191f28;--ink2:#4e5968;--sub:#8b95a1;--acc:#3182f6;--accD:#1b64da;--accL:#e8f3ff}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
 a{color:inherit}
-.w{max-width:880px;margin:0 auto;padding:0 20px}
-header{padding:56px 0 24px;text-align:center}
-.logo{width:84px;height:84px;border-radius:22px;box-shadow:0 10px 30px rgba(255,214,80,.18)}
-h1{font-size:clamp(30px,6vw,44px);line-height:1.2;margin:18px 0 8px;letter-spacing:-.02em}
-.sub{color:var(--mut);margin:0 auto;max-width:520px}
-.main{margin:32px auto 8px;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;text-align:center}
-.main .for{font-size:14px;color:var(--mut)}
-.big{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 6px;width:100%;min-height:58px;border-radius:14px;background:var(--y);color:var(--yk);font-weight:800;font-size:18px;text-decoration:none;border:0;cursor:pointer}
-.big:hover{filter:brightness(1.05)}
-.big:focus-visible,.opt:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.sm{font-size:13px;color:var(--mut)}
-.alt{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-.alt a{font-size:14px;color:var(--mut)}
-.steps{text-align:left;margin:16px 0 0;padding:14px 16px;background:var(--card2);border-radius:12px;font-size:14px}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+nav.top{display:flex;align-items:center;gap:10px;padding:18px 0}
+nav.top img{width:32px;height:32px}
+nav.top b{font-size:18px;letter-spacing:-.02em}
+nav.top .sp{flex:1}
+nav.top a.ln{font-size:14px;color:var(--ink2);text-decoration:none;padding:8px 12px;border-radius:10px}
+nav.top a.ln:hover{background:#e5e8eb}
+nav.top a.ln{white-space:nowrap}@media(max-width:520px){nav.top a.ln[href="#all"]{display:none}}
+
+.hero{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;padding:28px 0 8px}
+@media(min-width:860px){.hero{grid-template-columns:1.05fr .95fr;gap:40px;padding:48px 0 24px}}
+h1{font-size:clamp(34px,6.4vw,56px);line-height:1.16;letter-spacing:-.035em;margin:0 0 14px;font-weight:800}
+.lead{color:var(--ink2);font-size:clamp(16px,2.2vw,19px);margin:0 0 26px;max-width:30em}
+
+.main{background:var(--card);border-radius:24px;padding:22px;max-width:460px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.main .for{font-size:14px;color:var(--sub)}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 8px;width:100%;min-height:56px;border-radius:16px;background:var(--acc);color:#fff;font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;transition:background .15s ease-out,transform .1s ease-out}
+.big:hover{background:var(--accD)}
+.big:active{transform:scale(.98)}
+.big:focus-visible,.opt:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.sm{font-size:14px;color:var(--sub)}
+.alt{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.alt a{font-size:14px;color:var(--acc);text-decoration:none;font-weight:600}
+.steps{margin:14px 0 0;padding:14px 16px;background:var(--fill);border-radius:14px;font-size:14px;color:var(--ink2)}
 .steps ol{margin:6px 0 0;padding-left:20px}
 .steps li{margin:4px 0}
-.steps b{color:var(--y)}
-h2{font-size:20px;margin:48px 0 14px;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
-.opt{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:96px}
-.opt:hover{border-color:var(--y)}
-.opt .ic{font-size:24px}
-.opt b{display:block;margin-top:4px}
-.opt span{font-size:13px;color:var(--mut)}
-.opt.me{border-color:var(--y);box-shadow:0 0 0 1px var(--y) inset}
-.feat{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:640px){.feat{grid-template-columns:repeat(2,1fr)}}
-.f{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.f b{display:block}.f p{margin:4px 0 0;color:var(--mut);font-size:14px}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:8px 0}
-summary{cursor:pointer;font-weight:700}
-details p,details li{color:var(--mut);font-size:14px}
-code{background:var(--card2);padding:2px 6px;border-radius:6px;font-size:13px;word-break:break-all}
-footer{color:var(--mut);font-size:13px;text-align:center;padding:40px 0 56px}
+.steps b{color:var(--ink)}
+
+.phones{position:relative;height:440px;max-width:460px;margin:0 auto;width:100%}
+@media(min-width:860px){.phones{height:560px}}
+.ph{position:absolute;width:56%;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(25,31,40,.16),0 0 0 6px #fff}
+.ph img{display:block;width:100%;height:auto}
+.ph.a{left:2%;top:0;z-index:2}
+.ph.b{right:2%;top:56px}
+@media (prefers-reduced-motion:no-preference){
+  .ph{animation:up .3s ease-out both}.ph.b{animation-delay:.1s}
+  @keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+
+section{padding:56px 0 0}
+h2{font-size:clamp(24px,3.6vw,32px);letter-spacing:-.03em;margin:0 0 8px;line-height:1.3}
+.sec-sub{color:var(--ink2);margin:0 0 22px}
+
+.pillars{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.pillars{grid-template-columns:repeat(3,1fr)}}
+.pl{background:var(--card);border-radius:22px;padding:24px}
+.pl .i{width:44px;height:44px;border-radius:14px;background:var(--accL);color:var(--acc);display:grid;place-items:center;margin-bottom:14px}
+.pl .i svg{width:24px;height:24px}
+.pl b{display:block;font-size:18px;letter-spacing:-.02em}
+.pl p{margin:6px 0 0;color:var(--ink2);font-size:15px}
+.ai{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.ai span{font-size:12px;font-weight:600;color:var(--ink2);background:var(--fill);padding:4px 10px;border-radius:999px}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}
+.opt{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--card);border-radius:18px;padding:18px;min-height:112px;border:2px solid transparent;transition:border-color .15s ease-out}
+.opt:hover{border-color:var(--line)}
+.opt svg{width:26px;height:26px;color:var(--ink);margin-bottom:8px}
+.opt b{font-size:16px}
+.opt span{font-size:13px;color:var(--sub)}
+.opt.me{border-color:var(--acc)}
+.opt.me svg{color:var(--acc)}
+
+.feat{display:grid;grid-template-columns:1fr;gap:0;background:var(--card);border-radius:22px;padding:6px 22px}
+@media(min-width:760px){.feat{grid-template-columns:1fr 1fr;column-gap:40px}}
+.f{padding:16px 0;border-bottom:1px solid var(--line)}
+.f b{display:block;font-size:16px}
+.f p{margin:2px 0 0;color:var(--sub);font-size:14px}
+@media(min-width:760px){.f:nth-last-child(-n+2){border-bottom:0}}
+@media(max-width:759px){.f:last-child{border-bottom:0}}
+
+.faq{background:var(--card);border-radius:22px;padding:4px 22px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+details:last-child{border-bottom:0}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg);margin-top:6px;flex:none;transition:transform .15s ease-out}
+details[open] summary::after{transform:rotate(-135deg);margin-top:10px}
+details p,details li{color:var(--ink2);font-size:15px}
+code{background:var(--fill);padding:2px 6px;border-radius:6px;font-size:13px;word-break:break-all}
+footer{color:var(--sub);font-size:13px;text-align:center;padding:48px 0 56px}
+footer a{color:var(--ink2)}
 </style>
 </head>
 <body>
-<div class="w">
-<header>
-  <img class="logo" src="icon-192.png" alt="">
-  <h1>데이링크</h1>
-  <p class="sub">바탕화면에 붙여 두는 메모와 달력. 컴퓨터, 휴대폰, 태블릿 어디서나 같은 구글 계정으로 똑같이 보여요.</p>
-</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.5 10.5 4.4v7.1H3zm0 13 7.5 1.1v-7H3zm8.5 1.3L21 21v-8.4h-9.5zm0-15.6v7.3H21V3z"/></symbol>
+  <symbol id="lap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5V16H4zM2 19h20"/></symbol>
+  <symbol id="mon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3.5 5.5A1.5 1.5 0 0 1 5 4h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 16H5a1.5 1.5 0 0 1-1.5-1.5zM9 20h6M12 16v4"/></symbol>
+  <symbol id="and" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5zM10.5 17.5h3"/></symbol>
+  <symbol id="ios" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 2.5h8a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2zM10.5 5h3"/></symbol>
+  <symbol id="web" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></g></symbol>
+  <symbol id="sync" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16m0 4v-4h-4"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5c.5 4.6 2.4 6.9 7 7.5-4.6.6-6.5 2.9-7 7.5-.5-4.6-2.4-6.9-7-7.5 4.6-.6 6.5-2.9 7-7.5zM19 15c.2 1.8 1 2.8 2.8 3-1.8.2-2.6 1.2-2.8 3-.2-1.8-1-2.8-2.8-3 1.8-.2 2.6-1.2 2.8-3z"/></symbol>
+  <symbol id="type" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h10M4 17h7M17 14v6M14 17h6"/></symbol>
+</svg>
 
-<section class="main" id="main" aria-live="polite">
-  <div class="for" id="for">기기를 확인하고 있어요…</div>
-  <a class="big" id="go" href="#all">내 기기에 맞는 버전 받기</a>
-  <div class="sm" id="meta"></div>
-  <div class="steps" id="steps" hidden></div>
-  <div class="alt" id="alt"></div>
+<div class="w">
+<nav class="top">
+  <img src="icon-192.png" alt="">
+  <b>데이링크</b>
+  <span class="sp"></span>
+  <a class="ln" href="#all">기기별 다운로드</a>
+  <a class="ln" href="app/">웹에서 열기</a>
+</nav>
+
+<div class="hero">
+  <div>
+    <h1>일정과 메모를<br>모든 기기에서 하나로</h1>
+    <p class="lead">PC 바탕화면, 맥, 갤럭시, 아이폰까지. 같은 구글 계정으로 로그인하면 어디서 적어도 바로 똑같이 보여요. Claude나 ChatGPT에게 "다음 주 일정 정리해 줘"라고 맡길 수도 있어요.</p>
+    <section class="main" id="main" aria-live="polite" style="padding:22px">
+      <div class="for" id="for">기기를 확인하고 있어요…</div>
+      <a class="big" id="go" href="#all">내 기기에 맞는 버전 받기</a>
+      <div class="sm" id="meta"></div>
+      <div class="steps" id="steps" hidden></div>
+      <div class="alt" id="alt"></div>
+    </section>
+  </div>
+  <div class="phones" aria-hidden="true">
+    <div class="ph a"><img src="img/home.jpg" alt="" width="540" height="1169"></div>
+    <div class="ph b"><img src="img/cal.jpg" alt="" width="540" height="1169"></div>
+  </div>
+</div>
+
+<section>
+  <h2>데이링크가 다른 점</h2>
+  <p class="sec-sub">메모 앱과 달력 앱을 따로 열 필요가 없어요.</p>
+  <div class="pillars">
+    <div class="pl"><div class="i"><svg><use href="#sync"/></svg></div><b>모든 기기에서 같은 화면</b><p>컴퓨터에서 적은 할 일이 폰에 바로 떠요. 윈도우, 맥, 갤럭시, 아이폰, 웹 모두 지원해요.</p></div>
+    <div class="pl"><div class="i"><svg><use href="#spark"/></svg></div><b>AI가 직접 일정을 넣어요</b><p>MCP로 AI와 연결하면 대화하면서 일정과 메모를 추가하고 정리해요. 지울 때는 내가 먼저 허락해요.</p><div class="ai"><span>Claude</span><span>ChatGPT</span><span>Gemini CLI</span><span>Cursor</span></div></div>
+    <div class="pl"><div class="i"><svg><use href="#type"/></svg></div><b>한 줄이면 일정이 돼요</b><p>"금요일 7시 저녁"처럼 쓰면 날짜와 시간을 알아서 넣어요. 시간이 없으면 할 일로 들어가요.</p></div>
+  </div>
 </section>
 
-<h2 id="all">다른 기기용</h2>
-<div class="grid">
-  <a class="opt" data-k="win" href="https://github.com/miamte/memosticker/releases/latest/download/MemoSticker-Setup.exe"><div class="ic">🪟</div><b>Windows PC</b><span>설치 파일 (.exe)</span></a>
-  <a class="opt" data-k="mac" href="https://github.com/miamte/memosticker/releases/latest/download/MemoSticker-mac-arm64.zip"><div class="ic">💻</div><b>Mac (Apple 칩)</b><span>M1·M2·M3·M4</span></a>
-  <a class="opt" data-k="macx" href="https://github.com/miamte/memosticker/releases/latest/download/MemoSticker-mac-intel.zip"><div class="ic">🖥️</div><b>Mac (인텔)</b><span>2020년 이전 맥</span></a>
-  <a class="opt" data-k="and" href="https://github.com/miamte/memosticker/releases/latest/download/MemoSticker-android.apk"><div class="ic">🤖</div><b>갤럭시·안드로이드</b><span>앱 설치 파일 (.apk)</span></a>
-  <a class="opt" data-k="ios" href="app/"><div class="ic">📱</div><b>아이폰·아이패드</b><span>홈 화면에 추가</span></a>
-  <a class="opt" data-k="web" href="app/"><div class="ic">🌐</div><b>웹에서 바로 쓰기</b><span>설치 없이</span></a>
-</div>
+<section id="all">
+  <h2>기기별 다운로드</h2>
+  <p class="sec-sub">모두 무료예요. 같은 구글 계정으로 로그인하면 서로 이어져요.</p>
+  <div class="grid">
+    <a class="opt" data-k="win" href="https://github.com/miamte/memosticker/releases/latest/download/MemoSticker-Setup.exe"><svg><use href="#win"/></svg><b>Windows PC</b><span>설치 파일 (.exe)</span></a>
+    <a class="opt" data-k="mac" href="https://github.com/miamte/memosticker/releases/latest/download/MemoSticker-mac-arm64.zip"><svg><use href="#lap"/></svg><b>Mac (Apple 칩)</b><span>M1·M2·M3·M4</span></a>
+    <a class="opt" data-k="macx" href="https://github.com/miamte/memosticker/releases/latest/download/MemoSticker-mac-intel.zip"><svg><use href="#mon"/></svg><b>Mac (인텔)</b><span>2020년 이전 맥</span></a>
+    <a class="opt" data-k="and" href="https://github.com/miamte/memosticker/releases/latest/download/MemoSticker-android.apk"><svg><use href="#and"/></svg><b>갤럭시·안드로이드</b><span>앱 설치 파일 (.apk)</span></a>
+    <a class="opt" data-k="ios" href="app/"><svg><use href="#ios"/></svg><b>아이폰·아이패드</b><span>홈 화면에 추가</span></a>
+    <a class="opt" data-k="web" href="app/"><svg><use href="#web"/></svg><b>웹에서 바로 쓰기</b><span>설치 없이</span></a>
+  </div>
+</section>
 
-<h2>이런 걸 할 수 있어요</h2>
-<div class="feat">
-  <div class="f"><b>📌 바탕화면 스티커</b><p>메모와 달력을 원하는 모니터, 원하는 자리에 붙여 둬요.</p></div>
-  <div class="f"><b>✍️ 한 줄로 일정 추가</b><p>"금요일 7시 저녁"처럼 쓰면 날짜와 시간을 알아서 넣어요.</p></div>
-  <div class="f"><b>👥 친구와 일정 공유</b><p>@친구이름 을 붙이면 친구 달력에도 같은 일정이 생겨요.</p></div>
-  <div class="f"><b>✨ AI로 정리</b><p>긴 공지를 붙여 넣으면 일정과 할 일로 나눠 줘요. (내 AI 키 사용)</p></div>
-  <div class="f"><b>🎨 디자인 3가지</b><p>블랙, 화이트(종이 스티커), 마크 감성 중에서 골라요.</p></div>
-  <div class="f"><b>🗓 나라별 공휴일</b><p>한국·미국·일본·중국·영국 공휴일과 빼빼로데이 같은 기념일이 달력에 보여요.</p></div>
-  <div class="f"><b>🎂 친구 생일</b><p>내 생일을 등록하면 친구 달력에 떠요. 친구 별명도 내 마음대로 바꿔요.</p></div>
-  <div class="f"><b>📁 메모 폴더</b><p>비슷한 메모끼리 색깔 폴더에 모아 둬요.</p></div>
-</div>
+<section>
+  <h2>이런 것도 돼요</h2>
+  <div class="feat">
+    <div class="f"><b>바탕화면 스티커</b><p>PC에서는 메모와 달력을 원하는 모니터, 원하는 자리에 붙여 둬요.</p></div>
+    <div class="f"><b>홈 화면 하나로 오늘 정리</b><p>오늘 할 일, 밀린 일, D-day, 이번 주 일정을 한 화면에서 봐요.</p></div>
+    <div class="f"><b>친구와 일정 공유</b><p>@친구이름 을 붙이면 친구 달력에도 같은 일정이 생겨요.</p></div>
+    <div class="f"><b>긴 공지를 AI로 정리</b><p>붙여 넣으면 일정과 할 일로 나눠 줘요. 내 AI 키를 써요.</p></div>
+    <div class="f"><b>테마 4가지</b><p>기본, 블랙, 크림, 픽셀 중에서 골라요.</p></div>
+    <div class="f"><b>나라별 공휴일과 기념일</b><p>한국·미국·일본·중국·영국 공휴일이 달력에 보여요.</p></div>
+    <div class="f"><b>친구 생일</b><p>내 생일을 등록하면 친구 달력에 떠요.</p></div>
+    <div class="f"><b>메모 폴더</b><p>비슷한 메모끼리 색깔 폴더에 모으고, 꾹 눌러 옮겨요.</p></div>
+  </div>
+</section>
 
-<h2>설치할 때 자주 묻는 것</h2>
+<section>
+  <h2>설치할 때 자주 묻는 것</h2>
+  <div class="faq">
 <details><summary>Windows: "Windows의 PC 보호" 파란 창이 떠요</summary>
 <p>아직 유료 인증서로 서명하지 않은 새 앱이라 나오는 안내예요. <b>추가 정보</b>를 누른 뒤 <b>실행</b>을 누르면 설치돼요. 설치하면 바탕화면과 시작 메뉴에 "데이링크"가 생겨요.</p></details>
 <details><summary>Mac: "열 수 없습니다" 또는 "손상되었습니다"라고 나와요</summary>
@@ -101,13 +191,17 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:40px 0 56px}
 <details><summary>갤럭시: "출처를 알 수 없는 앱" 안내가 나와요</summary>
 <p>Play 스토어 밖에서 받은 앱이라 나오는 안내예요. <b>설정</b>을 눌러 이 출처 허용을 켜고 돌아와 <b>설치</b>를 눌러요. Play 프로텍트 창이 뜨면 <b>무시하고 설치</b>를 누르면 돼요.</p></details>
 <details><summary>아이폰·아이패드는 앱스토어에 없나요?</summary>
-<p>지금은 웹앱으로 써요. Safari에서 열고 <b>공유</b> 버튼 → <b>홈 화면에 추가</b>를 누를 때 <b>웹 앱으로 열기</b>를 켜 두면 앱처럼 아이콘이 생기고 전체 화면으로 열려요. 카카오톡 안 브라우저에서는 추가가 안 되니 Safari로 열어 주세요. 데이터는 다른 기기와 같은 구글 계정으로 맞춰져요.</p></details>
+<p>지금은 웹앱으로 써요. Safari에서 열고 <b>공유</b> 버튼 → <b>홈 화면에 추가</b>를 누를 때 <b>웹 앱으로 열기</b>를 켜 두면 앱처럼 아이콘이 생기고 전체 화면으로 열려요. 카카오톡 안 브라우저에서는 추가가 안 되니 Safari로 열어 주세요.</p></details>
+<details><summary>메모 스티커를 쓰고 있었어요. 데이터는요?</summary>
+<p>메모 스티커가 데이링크로 이름만 바뀌었어요. 새 버전을 설치해도 메모·일정·로그인은 그대로예요.</p></details>
 <details><summary>새 버전은 어떻게 업데이트해요?</summary>
-<p>새로 받은 설치 파일을 그냥 실행하면 돼요. Windows는 쓰던 앱을 자동으로 닫고 덮어써요. 메모·일정·설정은 그대로 남아요. 갤럭시는 새 apk를 설치하면 업데이트돼요. 아이폰·웹은 다시 열면 자동으로 새 버전이 돼요.</p></details>
-<details><summary>여러 기기에서 똑같이 보려면요?</summary>
-<p>모든 기기에서 같은 구글 계정으로 로그인하면 돼요. 노션 연결과 AI 키는 선택이고, 키는 각 기기 안에만 저장돼요.</p></details>
+<p>새로 받은 설치 파일을 그냥 실행하면 돼요. Windows는 쓰던 앱을 자동으로 닫고 덮어써요. 갤럭시는 새 apk를 설치하면 업데이트돼요. 아이폰·웹은 다시 열면 자동으로 새 버전이 돼요.</p></details>
+<details><summary>AI 연결(MCP)은 어떻게 켜요?</summary>
+<p>PC 앱의 <b>설정 → 외부 AI 연결</b>에서 쓰는 AI를 고르면 순서대로 안내해요. 일정 삭제처럼 되돌리기 어려운 일은 데이링크 화면에서 내가 허락해야 실행돼요.</p></details>
+  </div>
+</section>
 
-<footer>데이링크 · <a href="https://github.com/miamte/memosticker/releases">모든 버전 보기</a></footer>
+<footer>데이링크 · <a href="https://github.com/miamte/memosticker/releases">모든 버전 보기</a> · <a href="privacy/">개인정보처리방침</a><br>베타 버전이라 데이터가 사라질 수 있어요</footer>
 </div>
 
 <script>
@@ -128,37 +222,36 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:40px 0 56px}
   if (isIOS) {
     var dev = isIPad ? '아이패드' : '아이폰';
     $('for').textContent = dev + '를 쓰고 계시네요';
-    go.textContent = '📱 데이링크 열기'; go.href = 'app/';
+    go.textContent = '데이링크 열기'; go.href = 'app/';
     $('meta').textContent = '설치 없이 바로 열리고, 홈 화면에 추가하면 앱처럼 써요.';
-    steps('<b>홈 화면에 추가하는 법</b><ol><li><b>Safari</b>에서 위 버튼을 눌러 열어요. (카카오톡 안에서 열렸다면 ⋯ → <b>다른 브라우저로 열기</b>)</li><li>아래(아이패드는 위) <b>공유</b> 버튼 <span aria-hidden="true">⬆️</span>을 눌러요.</li><li><b>홈 화면에 추가</b>를 누르고, <b>웹 앱으로 열기</b>가 켜져 있는지 확인한 뒤 <b>추가</b>.</li></ol><p style="margin:6px 0 0;font-size:13px;color:var(--mut)">아이콘을 눌렀는데 Safari 탭으로 열리면: 아이콘을 지우고 위 순서로 다시 추가해 주세요.</p>');
+    steps('<b>홈 화면에 추가하는 법</b><ol><li><b>Safari</b>에서 위 버튼을 눌러 열어요. (카카오톡 안에서 열렸다면 ⋯ → <b>다른 브라우저로 열기</b>)</li><li>아래(아이패드는 위) <b>공유</b> 버튼을 눌러요.</li><li><b>홈 화면에 추가</b>를 누르고, <b>웹 앱으로 열기</b>가 켜져 있는지 확인한 뒤 <b>추가</b>.</li></ol><p style="margin:6px 0 0;font-size:13px">아이콘을 눌렀는데 Safari 탭으로 열리면 아이콘을 지우고 위 순서로 다시 추가해 주세요.</p>');
     mark('ios');
   } else if (isAnd) {
     $('for').textContent = '갤럭시·안드로이드 폰이네요';
-    go.textContent = '🤖 앱 받기 (.apk)'; go.href = R + 'MemoSticker-android.apk';
-    $('meta').textContent = '받은 파일을 누르면 설치돼요. 앱 위젯도 같이 생겨요.';
+    go.textContent = '앱 받기 (.apk)'; go.href = R + 'MemoSticker-android.apk';
+    $('meta').textContent = '받은 파일을 누르면 설치돼요. 홈 화면 위젯도 같이 생겨요.';
     steps('<b>설치하는 법</b><ol><li>다운로드가 끝나면 알림이나 <b>내 파일 → 다운로드</b>에서 파일을 눌러요.</li><li>"출처를 알 수 없는 앱"이 나오면 <b>설정</b> → 허용을 켜고 돌아와요.</li><li><b>설치</b>를 눌러요.</li></ol>');
     alt([['설치 없이 웹으로 쓰기', 'app/']]); mark('and');
   } else if (isWin) {
     $('for').textContent = 'Windows PC를 쓰고 계시네요';
-    go.textContent = '🪟 Windows용 받기'; go.href = R + 'MemoSticker-Setup.exe';
+    go.textContent = 'Windows용 받기'; go.href = R + 'MemoSticker-Setup.exe';
     $('meta').textContent = '받은 파일을 한 번 누르면 설치되고 바로 실행돼요.';
     steps('<b>파란 "PC 보호" 창이 뜨면</b><ol><li><b>추가 정보</b>를 눌러요.</li><li><b>실행</b>을 눌러요.</li></ol>');
     mark('win');
   } else if (isMac) {
     $('for').textContent = 'Mac을 쓰고 계시네요';
-    go.textContent = '💻 Mac용 받기 (Apple 칩)'; go.href = R + 'MemoSticker-mac-arm64.zip';
+    go.textContent = 'Mac용 받기 (Apple 칩)'; go.href = R + 'MemoSticker-mac-arm64.zip';
     $('meta').textContent = 'M1 이후 맥이에요. 2020년 이전 인텔 맥이면 아래 링크를 눌러 주세요.';
     steps('<b>설치하는 법</b><ol><li>받은 zip을 열면 나오는 <b>MemoSticker</b>를 <b>응용 프로그램</b> 폴더로 옮겨요.</li><li>처음 열 때 막히면 <b>시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기</b>를 눌러요.</li></ol>');
     alt([['인텔 맥용 받기', R + 'MemoSticker-mac-intel.zip']]); mark('mac');
-    try { var gl = document.createElement('canvas').getContext('webgl'); var d = gl && gl.getExtension('WEBGL_debug_renderer_info'); var r = d ? gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : ''; if (/Intel/i.test(r)) { go.textContent = '🖥️ Mac용 받기 (인텔)'; go.href = R + 'MemoSticker-mac-intel.zip'; $('meta').textContent = '인텔 맥으로 보여요.'; alt([['Apple 칩 맥용 받기', R + 'MemoSticker-mac-arm64.zip']]); document.querySelector('.opt.me').classList.remove('me'); mark('macx'); } } catch (e) { }
+    try { var gl = document.createElement('canvas').getContext('webgl'); var d = gl && gl.getExtension('WEBGL_debug_renderer_info'); var r = d ? gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : ''; if (/Intel/i.test(r)) { go.textContent = 'Mac용 받기 (인텔)'; go.href = R + 'MemoSticker-mac-intel.zip'; $('meta').textContent = '인텔 맥으로 보여요.'; alt([['Apple 칩 맥용 받기', R + 'MemoSticker-mac-arm64.zip']]); document.querySelector('.opt.me').classList.remove('me'); mark('macx'); } } catch (e) { }
   } else {
     $('for').textContent = '아래에서 기기를 골라 주세요';
-    go.textContent = '🌐 웹에서 바로 쓰기'; go.href = 'app/';
+    go.textContent = '웹에서 바로 쓰기'; go.href = 'app/';
     mark('web');
   }
   if (standalone && isIOS) location.replace('app/');
 })();
 </script>
-<p style="text-align:center;font-size:13px;opacity:.7;margin:24px 0"><a href="privacy/">개인정보처리방침</a> · 베타 버전이라 데이터가 사라질 수 있어요</p>
 </body>
 </html>
