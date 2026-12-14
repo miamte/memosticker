@@ -81,6 +81,34 @@
     },
     openUrl: function (u) { if (/^https:\/\//.test(u)) window.open(u, '_blank', 'noopener'); },
     refreshWidget: function () { },
+    // 웹 푸시 알림 (아이폰은 홈 화면 앱에서만)
+    pushState: function () {
+      var ios = /iPhone|iPod|iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+      var sa = window.navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+      if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return ios && !sa ? 'need-install' : 'unsupported';
+      if (Notification.permission === 'denied') return 'denied';
+      return get('push') && Notification.permission === 'granted' ? 'granted' : 'default';
+    },
+    pushEnable: async function (id) {
+      try {
+        if (!this.signedIn()) throw new Error('먼저 로그인해 주세요');
+        var p = await Notification.requestPermission(); if (p !== 'granted') throw new Error(p === 'denied' ? '알림이 차단돼 있어요. 설정에서 허용해 주세요' : '알림을 허용해 주세요');
+        var reg = await navigator.serviceWorker.ready;
+        var key = 'BNNYZN4jD2cTHWLjhw57Nmh8iAGHKauAQZ4R50wyXKclWCSHB28H9Oyx2wi3F9Pt4aX9f3I-p7iu2JS69ztMBRk', pad = '='.repeat((4 - key.length % 4) % 4), raw = atob((key + pad).replace(/-/g, '+').replace(/_/g, '/')), arr = new Uint8Array(raw.length);
+        for (var i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
+        var sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: arr });
+        var j = sub.toJSON();
+        if (Date.now() > (get('s') || {}).exp) await refresh();
+        var r = await raw('POST', BASE + '/rest/v1/push_subs?on_conflict=endpoint', JSON.stringify({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, ua: navigator.userAgent.slice(0, 160) }), (get('s') || {}).access, 'resolution=merge-duplicates,return=minimal');
+        if (r[0] >= 300) throw new Error('알림 등록 실패 (' + r[0] + ')');
+        set('push', 1); reply(id, 200, '{"ok":true}');
+      } catch (e) { reply(id, 0, JSON.stringify({ status: 0, message: String(e.message || e) }), true); }
+    },
+    pushTest: async function (id) {
+      if (Date.now() > (get('s') || {}).exp) await refresh();
+      var r = await raw('POST', BASE + '/functions/v1/push-tick', '{"test":true}', (get('s') || {}).access);
+      reply(id, r[0], r[1]);
+    },
     exit: function () { }
   };
 
