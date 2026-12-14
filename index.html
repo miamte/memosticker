@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>메모 스티커 다운로드</title>
+<title>데이링크 다운로드</title>
 <meta name="description" content="바탕화면에 붙이는 메모와 달력. Windows, Mac, 갤럭시, 아이폰, 아이패드 어디서나 같은 구글 계정으로.">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1e1e20">
 <link rel="manifest" href="app.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="메모 스티커">
+<meta name="apple-mobile-web-app-title" content="데이링크">
 <script>/* 이 페이지에서 홈 화면에 추가했어도 아이콘을 누르면 앱으로 바로 */
 if (window.navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) location.replace('app/');</script>
 <style>
@@ -57,7 +57,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:40px 0 56px}
 <div class="w">
 <header>
   <img class="logo" src="icon-192.png" alt="">
-  <h1>메모 스티커</h1>
+  <h1>데이링크</h1>
   <p class="sub">바탕화면에 붙여 두는 메모와 달력. 컴퓨터, 휴대폰, 태블릿 어디서나 같은 구글 계정으로 똑같이 보여요.</p>
 </header>
 
@@ -93,7 +93,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:40px 0 56px}
 
 <h2>설치할 때 자주 묻는 것</h2>
 <details><summary>Windows: "Windows의 PC 보호" 파란 창이 떠요</summary>
-<p>아직 유료 인증서로 서명하지 않은 새 앱이라 나오는 안내예요. <b>추가 정보</b>를 누른 뒤 <b>실행</b>을 누르면 설치돼요. 설치하면 바탕화면과 시작 메뉴에 "메모 스티커"가 생겨요.</p></details>
+<p>아직 유료 인증서로 서명하지 않은 새 앱이라 나오는 안내예요. <b>추가 정보</b>를 누른 뒤 <b>실행</b>을 누르면 설치돼요. 설치하면 바탕화면과 시작 메뉴에 "데이링크"가 생겨요.</p></details>
 <details><summary>Mac: "열 수 없습니다" 또는 "손상되었습니다"라고 나와요</summary>
 <ol><li>받은 zip을 열면 나오는 <b>MemoSticker</b>를 <b>응용 프로그램</b> 폴더로 옮겨요.</li>
 <li>한 번 열어 보고 막히면 <b>시스템 설정 → 개인정보 보호 및 보안</b> 아래쪽의 <b>그래도 열기</b>를 눌러요.</li>
@@ -107,7 +107,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:40px 0 56px}
 <details><summary>여러 기기에서 똑같이 보려면요?</summary>
 <p>모든 기기에서 같은 구글 계정으로 로그인하면 돼요. 노션 연결과 AI 키는 선택이고, 키는 각 기기 안에만 저장돼요.</p></details>
 
-<footer>메모 스티커 · <a href="https://github.com/miamte/memosticker/releases">모든 버전 보기</a></footer>
+<footer>데이링크 · <a href="https://github.com/miamte/memosticker/releases">모든 버전 보기</a></footer>
 </div>
 
 <script>
@@ -128,7 +128,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:40px 0 56px}
   if (isIOS) {
     var dev = isIPad ? '아이패드' : '아이폰';
     $('for').textContent = dev + '를 쓰고 계시네요';
-    go.textContent = '📱 메모 스티커 열기'; go.href = 'app/';
+    go.textContent = '📱 데이링크 열기'; go.href = 'app/';
     $('meta').textContent = '설치 없이 바로 열리고, 홈 화면에 추가하면 앱처럼 써요.';
     steps('<b>홈 화면에 추가하는 법</b><ol><li><b>Safari</b>에서 위 버튼을 눌러 열어요. (카카오톡 안에서 열렸다면 ⋯ → <b>다른 브라우저로 열기</b>)</li><li>아래(아이패드는 위) <b>공유</b> 버튼 <span aria-hidden="true">⬆️</span>을 눌러요.</li><li><b>홈 화면에 추가</b>를 누르고, <b>웹 앱으로 열기</b>가 켜져 있는지 확인한 뒤 <b>추가</b>.</li></ol><p style="margin:6px 0 0;font-size:13px;color:var(--mut)">아이콘을 눌렀는데 Safari 탭으로 열리면: 아이콘을 지우고 위 순서로 다시 추가해 주세요.</p>');
     mark('ios');
