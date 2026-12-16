@@ -762,6 +762,44 @@ header.hd .sync{min-height:44px}
 :root:root .sh .p{border-radius:28px 28px 0 0}
 #add .seg{flex:1}
 @media (prefers-reduced-motion:reduce){.ckb.jd,.it,.cd,.mw.nm{animation:none!important;transition:none!important}}
+
+/* 0.14.1 */
+:root:root header.hd .hdt{white-space:nowrap;flex:none}
+:root:root header.hd .hdt.yr{flex-direction:column;align-items:flex-start;gap:0}
+:root:root header.hd .hdt.yr small{font-size:13px;font-weight:600;color:var(--sub);letter-spacing:0;line-height:1.2}
+.hb.tx{white-space:nowrap;flex:none}
+.hx{min-width:0}
+.cd .hn,.cd .ce{text-overflow:ellipsis}
+.cd .hn{text-overflow:clip;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+#daysh .shh small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.hols{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.hol{font-size:13px;font-weight:600;color:var(--late);background:color-mix(in srgb,var(--late) 12%,var(--card));padding:5px 10px;border-radius:999px}
+.hol.obs{color:var(--sub);background:var(--card2)}
+#pick{z-index:60}
+#pick .p{max-height:70vh;display:flex;flex-direction:column}
+#pick .pks{font-size:13px;color:var(--sub);margin:-4px 0 8px}
+#pick .pkl{overflow-y:auto;margin:0 -8px}
+.pko{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0 12px;border-radius:14px;font-size:16px;text-align:left;color:var(--ink);transition:background .1s ease-out}
+.pko:active{background:var(--card2)}
+.pko span{flex:1}
+.pko[aria-selected=true]{color:var(--acc);font-weight:700}
+.pko .ic{width:20px;height:20px;stroke:var(--acc);stroke-width:2.4;fill:none}
+.psel{display:flex;align-items:center;width:100%;min-height:48px;margin-top:8px;padding:0 14px;border-radius:12px;background:var(--card2);color:var(--ink);font-size:16px;text-align:left}
+.psel span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.psel .ic{width:18px;height:18px;stroke:var(--sub);fill:none;stroke-width:2}
+.psel:active{transform:scale(.99)}
+.psel:disabled{opacity:.5}
+.rmsel .psel{margin-top:0}
+.bdr .psel{width:auto;flex:1;margin-top:0}
+#evrm,#evrp{display:block;margin:6px 0 0}
+.prow{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 14px;border-radius:14px;background:var(--card2);color:var(--ink);font-size:16px;text-align:left;margin-top:8px}
+.prow .ic{width:20px;height:20px;stroke:var(--sub);fill:none;stroke-width:2}
+.prow .pl{font-weight:600}
+.prow .pv2{flex:1;text-align:right;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow:disabled{opacity:.6}
+.prow:active{transform:scale(.99)}
+.pv .rmc{cursor:pointer;color:var(--ink)}
+.pv .rmc:active{transform:scale(.96)}
 </style>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("ms-theme")||"clean"}catch(e){document.documentElement.dataset.theme="clean"}</script>
 <script>
@@ -891,6 +929,8 @@ header.hd .sync{min-height:44px}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 11V9.5A3.5 3.5 0 0 1 7.5 6H19m-3-3 3 3-3 3M20 13v1.5a3.5 3.5 0 0 1-3.5 3.5H5m3 3-3-3 3-3"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.5H9v5.5H5.5A1.5 1.5 0 0 1 4 19z"/></symbol>
 <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r=".6" fill="currentColor"/><circle cx="12" cy="14.5" r=".6" fill="currentColor"/></symbol>
 <symbol id="i-memo" viewBox="0 0 24 24"><path d="M6 3.5h12A1.5 1.5 0 0 1 19.5 5v10l-5.5 5.5H6A1.5 1.5 0 0 1 4.5 19V5A1.5 1.5 0 0 1 6 3.5z"/><path d="M14 20.5V15h5.5M8.5 8.5h7M8.5 12h4"/></symbol>
@@ -919,8 +959,7 @@ header.hd .sync{min-height:44px}
 </div></nav><button id="fab" aria-label="추가"><svg class="ic"><use href="#i-plus"/></svg></button></div>
 <div class="sh" id="set" hidden><div class="p">
   <div class="settop"><div class="shh"><button class="x bk" id="setx" aria-label="뒤로"><svg class="ic"><use href="#i-left"/></svg></button><b>설정</b></div>
-  <div class="seg" id="stabs"><button data-s="look">🎨 화면</button><button data-s="fr">👥 친구</button><button data-s="ai">✨ AI</button><button data-s="link">🔗 연동</button></div></div>
-  <div class="grp"><div id="acc"></div><div class="syncl"><span id="syt">연결 중</span><button id="syn2">지금 동기화</button></div></div>
+  <div class="seg" id="stabs"><button data-s="look">🎨 화면</button><button data-s="fr">👥 친구</button><button data-s="ai">✨ AI</button><button data-s="link">🔗 계정</button></div></div>
   <div class="stab" data-s="look">
   <div class="grp" id="ntg"><b>🔔 알림</b>
   <div class="rmsel"><label for="rmT">시간 있는 일정</label><select id="rmT"><option value="-1">알림 없음</option><option value="0">정시에</option><option value="5">5분 전</option><option value="10">10분 전</option><option value="30">30분 전</option><option value="60">1시간 전</option></select>
@@ -957,6 +996,7 @@ header.hd .sync{min-height:44px}
   <div class="small" id="aih" style="margin:8px 0 0">키는 이 기기 안에만 저장되고 AI 회사로만 바로 보내요.</div></div>
   </div>
   <div class="stab" data-s="link">
+  <div class="grp"><div id="acc"></div><div class="syncl"><span id="syt">연결 중</span><button id="syn2">지금 동기화</button></div></div>
   <div class="grp"><b>ChatGPT·Claude에서 쓰기</b>
   <div class="small" style="margin:0">AI 앱의 커넥터(MCP) 설정에 아래 주소를 넣고 구글로 로그인하면, AI에게 말로 일정을 넣을 수 있어요.</div>
   <div class="irow"><input class="fi" id="mcpu" readonly value="https://diuoixzaufnqqdkuygtz.supabase.co/functions/v1/mcp" aria-label="서버 주소" style="font-size:13px"><button id="mcpc">복사</button></div></div>
@@ -1006,6 +1046,11 @@ header.hd .sync{min-height:44px}
 <div class="sh" id="daysh" hidden><div class="p">
   <div class="shh"><b id="dayt"></b><small id="days"></small><button class="x" id="dayx" aria-label="닫기">✕</button></div>
   <div id="dayl"></div>
+</div></div>
+<div class="sh" id="pick" hidden><div class="p">
+  <div class="shh"><b id="pkt"></b><button class="x" id="pkx" aria-label="닫기">✕</button></div>
+  <div class="pks" id="pks"></div>
+  <div class="pkl" id="pkl" role="listbox"></div>
 </div></div>
 <div class="sh" id="srsh" hidden><div class="p">
   <div class="shh"><b>찾기</b><button class="x" id="srx" aria-label="닫기">✕</button></div>
@@ -1536,10 +1581,12 @@ function preview() {
   if (amode === 'ev' && r.type) { const t = el('span', 'tag', r.type); t.style.setProperty('--c', TC[r.type]); pv.append(t); }
   const date = amode === 'td' && !r.hasDate ? '날짜 없음' : md(r.start) + (r.end ? ' ~ ' + md(r.end) : '') + (r.hasDate ? '' : ' (오늘)');
   pv.append(el('span', 'cp', '📅 ' + date)); if (amode === 'ev' && r.time) pv.append(el('span', 'cp', '🕒 ' + hm(r.time) + (r.endTime ? ' ~ ' + hm(r.endTime) : '')));
+  if (amode === 'ev') { const tm = !!r.time, o = rmOpts(tm).find(x => x[1] === addRm) || rmOpts(tm)[0], c = el('button', 'cp rmc', '🔔 ' + o[0].replace('기본 · ', '')); c.type = 'button'; c.onclick = () => pick('알림', rmOpts(tm), addRm, v => { addRm = v; preview(); }, tm ? '시간 있는 일정' : '종일 일정'); pv.append(c); }
   if (mt.names.length) pv.append(el('span', 'cp', '👥 ' + mt.names.join(', '))); if (mt.unknown.length) { const u = el('span', 'cp', '⚠ @' + mt.unknown[0] + ' 친구 없음'); u.style.color = 'var(--late)'; pv.append(u); }
 }
+let addRm = null;
 function openAdd(k, mode) {
-  amode = mode && CL() ? mode : 'ev'; dateOv = k || null; paintMode(); $('add').hidden = false; preview(); setTimeout(() => $('q').focus(), 80);
+  addRm = null; amode = mode && CL() ? mode : 'ev'; dateOv = k || null; paintMode(); $('add').hidden = false; preview(); setTimeout(() => $('q').focus(), 80);
 }
 document.querySelectorAll('#amode button').forEach(b => b.onclick = () => { if (b.dataset.m === 'memo') { const t = $('q').value.trim(); $('add').hidden = true; $('q').value = ''; openSheet(null, t); return; } amode = b.dataset.m; paintMode(); preview(); $('q').focus(); });
 $('addx').onclick = () => { $('add').hidden = true; };
@@ -1571,10 +1618,10 @@ $('qf').addEventListener('submit', async ev => {
   try {
     if (CL()) {
       let nid = null; if (NV.getToken()) { try { const j = await api('POST', '/pages', { parent: { type: 'data_source_id', data_source_id: CAL }, properties: p }); nid = plain(j.id); } catch (e) { } }
-      const made = await sb('POST', '/events', { title: r.title, start_date: r.start, end_date: r.end || null, start_time: r.time || '', end_time: r.endTime || '', type: r.type || '', status: '할 일', done: false, color: TC[r.type] || '', notion_page_id: nid, source: nid ? 'notion' : 'app', repeat: rp0 ? rp0.rp : null }, 'return=representation');
+      const made = await sb('POST', '/events', { title: r.title, start_date: r.start, end_date: r.end || null, start_time: r.time || '', end_time: r.endTime || '', type: r.type || '', status: '할 일', done: false, color: TC[r.type] || '', notion_page_id: nid, source: nid ? 'notion' : 'app', repeat: rp0 ? rp0.rp : null, remind: addRm }, 'return=representation');
       if (mt.ids.length) await sb('POST', '/event_shares', mt.ids.map(u => ({ event_id: (made[0] || made).id, user_id: u })), 'return=minimal');
     } else await api('POST', '/pages', { parent: { type: 'data_source_id', data_source_id: CAL }, properties: p });
-    events.push({ id: '', title: r.title, k: r.start, t: r.time, e: r.end, type: r.type, st: '할 일', done: false });
+    events.push({ id: '', title: r.title, k: r.start, t: r.time, e: r.end, type: r.type, st: '할 일', done: false, rm: addRm }); addRm = null;
     done(`✓ ${md(r.start)}${rp0 ? ' · 🔁 ' + RPN[rp0.rp] : ''} "${r.title}" 넣었어요` + (mt.names.length ? ` · 👥 ${mt.names.join(', ')}님에게도` : ''));
   } catch (e) { flash('넣지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.', true); }
   $('go').disabled = false;
@@ -1629,13 +1676,13 @@ $('evdel1').onclick = async () => {
   flash(`${md(x.occ)} "${x.title}"만 뺐어요`, false, ['되돌리기', async () => { const s2 = sk.filter(k => k !== x.occ); try { await sb('PATCH', '/events?id=eq.' + x.id, { repeat_skip: s2 }, 'return=minimal'); events.filter(e => e.id === x.id).forEach(e => e.sk = s2); x.sk = s2; events.push(x); render(); saveW(); flash('되돌렸어요'); } catch (e) { flash('되돌리지 못했어요', true); } }]);
 };
 let evRp = '';
-function paintRp(ro) { const w = $('evrp'); w.textContent = ''; w.append(el('span', 'lb', '🔁 반복'));
-  [['', '안 함'], ['day', '매일'], ['week', '매주'], ['month', '매달'], ['year', '매년']].forEach(([v, n]) => { const b = el('button', null, n); b.type = 'button'; b.setAttribute('aria-pressed', evRp === v); b.disabled = !!ro; b.onclick = () => { evRp = v; paintRp(); }; w.append(b); });
+function paintRp(ro) { const w = $('evrp'); w.textContent = ''; const RP = [['안 함', ''], ['매일', 'day'], ['매주', 'week'], ['매달', 'month'], ['매년', 'year']];
+  w.append(prow('repeat', '반복', (RP.find(x => x[1] === evRp) || RP[0])[0], ro ? null : () => pick('반복', RP, evRp, v => { evRp = v; paintRp(); })));
   $('evrurow').hidden = !evRp || $('evrp').hidden; }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => { view = b.dataset.v; try { localStorage.setItem('ms-view', view); } catch (e) { } render(); scrollTo(0, 0); });
 $('sync').onclick = () => load(true);
 try { view = localStorage.getItem('ms-view') || 'today'; } catch (e) { }
-render();
+setTimeout(() => { try { render(); } catch (e) { view = 'today'; try { render(); } catch (e2) { } } }, 0);
 function paintAcc() {
   const a = $('acc'); a.textContent = '';
   if (CL()) { let u = {}; try { u = JSON.parse(NV.account()); } catch (e) { }
@@ -1711,14 +1758,14 @@ document.querySelectorAll('#stabs button').forEach(b => b.onclick = () => setSta
 $('setx').onclick = () => { $('set').hidden = true; };
 $('syn2').onclick = () => load(true);
 $('mcpc').onclick = () => { try { navigator.clipboard.writeText($('mcpu').value); } catch (e) { $('mcpu').select(); } $('mcpc').textContent = '복사됨'; setTimeout(() => $('mcpc').textContent = '복사', 1500); };
-function openSet() { let st = 'look'; try { st = localStorage.getItem('ms-settab') || 'look'; } catch (e) { } setStab(st); $('frno').hidden = CL(); stamp(); openSet0(); paintNt(); }
+function openSet() { let st = 'look'; try { st = localStorage.getItem('ms-settab') || 'look'; } catch (e) { } if (NV && !CL() && !(NV.getToken && NV.getToken())) st = 'link'; setStab(st); $('frno').hidden = CL(); stamp(); openSet0(); paintNt(); }
 function openSet0() { $('tk').value = ''; try { $('nlg').hidden = !(NV && NV.getToken && NV.getToken()); } catch (e) { } $('delacc').hidden = !CL(); $('delbox').hidden = true; paintAcc(); try { paintLook(); } catch (e) { } try { paintFR(); } catch (e) { } try { paintAIset(); } catch (e) { } $('set').hidden = false; }
 $('setb').onclick = openSet; $('tkc').onclick = () => { $('set').hidden = true; };
 $('tks').onclick = () => { const v = $('tk').value.trim(); if (!/^(ntn_|secret_)/.test(v)) { $('tkm').textContent = 'ntn_ 또는 secret_ 으로 시작하는 키를 붙여 넣어 주세요.'; return; } NV.setToken(v); $('set').hidden = true; $('msg').textContent = ''; load(true); };
 if (!NV) { const n = el('div', 'note'); n.append(el('b', null, '앱 안에서만 동작해요')); $('msg').append(n); }
 function start() { $('msg').textContent = ''; if (NV && !CL() && !NV.getToken()) { const n = el('div', 'note'); n.append(el('b', null, '구글 계정으로 로그인해 주세요'), document.createTextNode('PC·맥북의 데이링크와 같은 구글 계정으로 로그인하면 메모와 일정이 똑같이 보여요.')); const b = el('button', null, 'Google로 로그인'); b.onclick = () => NV.login(); n.append(b); $('msg').append(n); $('syt').textContent = '연결 전'; } }
 if (NV) start();
-load(); setInterval(() => { if (!document.hidden) load(); }, 30000); setInterval(stamp, 20000);
+setTimeout(() => load(), 0); setInterval(() => { if (!document.hidden) load(); }, 30000); setInterval(stamp, 20000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 /* AI로 정리 (내 키) */
 function aiCall(url, headers, body) { return new Promise((res, rej) => { const id = 'a' + (++cbn); cbs[id] = (e, j) => e ? rej(e) : res(j); NV.ai(id, url, JSON.stringify(headers), body); }); }
@@ -1799,8 +1846,8 @@ function saveW() {
 
 /* 일정 알림 */
 let PREFS = { remind_timed: 10, remind_allday: 0 };
-const RM_T = [['기본', null], ['없음', -1], ['정시', 0], ['10분 전', 10], ['30분 전', 30], ['1시간 전', 60], ['하루 전', 1440]];
-const RM_A = [['기본', null], ['없음', -1], ['당일 9시', 0], ['당일 8시', 60], ['전날 저녁 8시', 780]];
+const RM_T = [['기본', null], ['알림 없음', -1], ['정시에', 0], ['5분 전', 5], ['10분 전', 10], ['30분 전', 30], ['1시간 전', 60], ['2시간 전', 120], ['하루 전', 1440]];
+const RM_A = [['기본', null], ['알림 없음', -1], ['당일 아침 9시', 0], ['당일 아침 8시', 60], ['전날 저녁 8시', 780]];
 const rmName = (v, timed) => { const L = timed ? RM_T : RM_A, f = L.find(x => x[1] === v); return f ? f[0] : v + '분 전'; };
 function fireOf(k, t, rm, timed) {
   const r = rm == null ? (timed ? PREFS.remind_timed : PREFS.remind_allday) : rm; if (r == null || r < 0) return null;
@@ -1853,17 +1900,17 @@ $('ntTest').onclick = () => {
   if (typeof NV.testAlarm === 'function') return NV.testAlarm();
   const id = 'pt' + (++cbn); cbs[id] = (e, j) => flash(e ? (e.message || '보내지 못했어요') : j && j.ok ? '시험 알림을 보냈어요. 몇 초 안에 와요' : (j && j.error) || '보내지 못했어요', !!e || !(j && j.ok)); NV.pushTest(id);
 };
+function rmOpts(timed) { return (timed ? RM_T : RM_A).map(([n, v]) => [v === null ? `기본 · ${rmName(timed ? PREFS.remind_timed : PREFS.remind_allday, timed)}` : n, v]); }
 function paintRm() {
-  const W = $('evrm'), timed = !!$('evtm').value, ro = evKind === 'ev' && evCur && !!evCur.from; W.textContent = ''; W.hidden = evKind !== 'ev';
-  W.append(el('span', 'lb', '🔔 알림'));
-  (timed ? RM_T : RM_A).forEach(([n, v]) => { const b = el('button', null, v === null ? `기본 (${rmName(timed ? PREFS.remind_timed : PREFS.remind_allday, timed)})` : n); b.type = 'button'; b.setAttribute('aria-pressed', evRm === v); b.onclick = () => { evRm = v; paintRm(); }; W.append(b); });
+  const W = $('evrm'), timed = !!$('evtm').value; W.textContent = ''; W.hidden = evKind !== 'ev';
+  const cur = rmOpts(timed).find(o => o[1] === evRm); W.append(prow('bell', '알림', cur ? cur[0] : rmName(evRm, timed), () => pick('알림', rmOpts(timed), evRm, v => { evRm = v; paintRm(); }, timed ? '시간 있는 일정' : '종일 일정')));
 }
 let evRm = null;
 $('evtm').addEventListener('input', () => { if (evRm != null && !(($('evtm').value ? RM_T : RM_A).some(x => x[1] === evRm))) evRm = null; paintRm(); });
 if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.openDay != null) window.openDay(e.data.openDay); });
 if (/^#d=\d{4}-\d{2}-\d{2}$/.test(location.hash)) { const k = location.hash.slice(3); history.replaceState(null, '', location.pathname + location.search); setTimeout(() => window.openDay(k), 300); }
 
-const APPV = '0.14.0';
+const APPV = '0.14.2';
 const openU = u => { try { if (NV && NV.openUrl) return NV.openUrl(u); } catch (e) { } window.open(u, '_blank'); };
 function fnCall(path, body) { return new Promise((res, rej) => { const id = 'f' + (++cbn); cbs[id] = (e, j) => e ? rej(e) : res(j); NV.cloud(id, 'POST', '/functions/v1/' + path, JSON.stringify(body || {}), ''); }); }
 $('pvl').onclick = e => { e.preventDefault(); openU('https://miamte.github.io/memosticker/privacy/'); };
@@ -1988,8 +2035,8 @@ function renderCal() {
 }
 function fillDay(k) {
   const d = new Date(k + 'T00:00:00'), dd = dday(k); $('dayt').textContent = mdl(k);
-  $('days').textContent = DOW[d.getDay()] + '요일 · ' + (dd === 0 ? '오늘' : dd > 0 ? 'D-' + dd : -dd + '일 전') + holi(k).map(x => ' · ' + x.n).join('');
-  const L = $('dayl'); L.textContent = ''; const go = f => () => { $('daysh').hidden = true; setTimeout(f, 160); };
+  $('days').textContent = DOW[d.getDay()] + '요일 · ' + (dd === 0 ? '오늘' : dd > 0 ? 'D-' + dd : -dd + '일 전');
+  const L = $('dayl'); L.textContent = ''; const hs = holi(k); if (hs.length) { const hw = el('div', 'hols'); hs.forEach(x => hw.append(el('span', 'hol' + (x.off === false ? ' obs' : ''), x.n))); L.append(hw); } const go = f => () => { $('daysh').hidden = true; setTimeout(f, 160); };
   const list = events.filter(e => on(e, k)).sort(byT), tds = memos.filter(m => m.kind === '할 일' && m.date === k), dm = memos.filter(m => m.kind === '메모' && m.date === k);
   list.forEach(e => L.append(itEv(e, k, null, go(() => openEv(e, 'ev'))))); tds.forEach(m => L.append(itTd(m, false, go(() => openEv(m, 'td')))));
   dm.forEach(m => { const r = el('div', 'it mm'); r.append(el('span', 'ckb mmi'), el('div', 'tx')); r.lastChild.append(el('div', 'tt', m.title || (m.text || '').split('\n')[0]), el('div', 'ts', '메모')); r.onclick = go(() => openSheet(m)); L.append(r); });
@@ -2030,7 +2077,7 @@ function renderMemo() {
 function paintHead() {
   const t = $('ttl'), hx = $('hx'); t.textContent = ''; hx.textContent = ''; t.onclick = null;
   if (view === 'today') { t.append(el('i', 'logo'), '데이링크'); t.className = 'hdt brand'; }
-  else if (view === 'cal') { const y = month.getFullYear(); t.className = 'hdt'; t.append((y !== new Date().getFullYear() ? y + '년 ' : '') + (month.getMonth() + 1) + '월');
+  else if (view === 'cal') { const y = month.getFullYear(); t.className = 'hdt'; if (y !== new Date().getFullYear()) { t.classList.add('yr'); t.append(el('small', null, y + '년')); } t.append(el('span', null, (month.getMonth() + 1) + '월'));
     const go = d => { month = new Date(month.getFullYear(), month.getMonth() + d, 1); render(); };
     const p = el('button', 'hb'), n = el('button', 'hb'), td = el('button', 'hb tx', '오늘'); p.append(SVG('left')); n.append(SVG('chev')); p.setAttribute('aria-label', '이전 달'); n.setAttribute('aria-label', '다음 달');
     p.onclick = () => go(-1); n.onclick = () => go(1); td.onclick = () => { const d = new Date(); month = new Date(d.getFullYear(), d.getMonth(), 1); sel = key(d); render(); };
@@ -2055,6 +2102,31 @@ function paintSr() {
 $('sri').addEventListener('input', paintSr);
 setTimeout(() => { JUST = ''; }, 0);
 document.addEventListener('animationend', e => { if (e.target.classList && e.target.classList.contains('jd')) { e.target.classList.remove('jd'); JUST = ''; } });
+
+
+/* 통일된 선택 창 */
+let pkCb = null;
+function pick(title, opts, cur, cb, sub) {
+  $('pkt').textContent = title; $('pks').textContent = sub || ''; $('pks').hidden = !sub; const L = $('pkl'); L.textContent = ''; pkCb = cb;
+  opts.forEach(([n, v]) => { const b = el('button', 'pko'); b.type = 'button'; b.setAttribute('role', 'option'); b.setAttribute('aria-selected', v === cur); b.append(el('span', null, n)); if (v === cur) b.append(SVG('check')); b.onclick = () => { $('pick').hidden = true; const f = pkCb; pkCb = null; if (f) setTimeout(() => f(v), 60); try { navigator.vibrate && navigator.vibrate(8); } catch (e) { } }; L.append(b); });
+  $('pick').hidden = false; const on = L.querySelector('[aria-selected=true]'); if (on) setTimeout(() => on.scrollIntoView({ block: 'center' }), 30);
+}
+$('pkx').onclick = () => { $('pick').hidden = true; };
+function prow(ic, label, val, onclick) {
+  const r = el('button', 'prow'); r.type = 'button'; r.append(SVG(ic), el('span', 'pl', label), el('span', 'pv2', val)); if (onclick) { r.append(SVG('chev')); r.onclick = onclick; } else r.disabled = true; return r;
+}
+function wrapSel(sel) {
+  if (!sel || sel.dataset.pk) return; sel.dataset.pk = 1; const b = el('button', 'psel'); b.type = 'button'; b.append(el('span'), SVG('down')); sel.after(b); sel.hidden = true; sel.tabIndex = -1;
+  const lab = () => { const o = sel.options[sel.selectedIndex]; b.firstChild.textContent = o ? o.textContent : '선택'; b.disabled = sel.disabled; };
+  const pd = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value'), pi = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'selectedIndex');
+  Object.defineProperty(sel, 'value', { get() { return pd.get.call(this); }, set(v) { pd.set.call(this, v); lab(); } });
+  Object.defineProperty(sel, 'selectedIndex', { get() { return pi.get.call(this); }, set(v) { pi.set.call(this, v); lab(); } });
+  new MutationObserver(lab).observe(sel, { childList: true, attributes: true, attributeFilter: ['disabled'] });
+  const L = document.querySelector('label[for="' + sel.id + '"]'), title = (L && L.textContent.trim()) || sel.getAttribute('aria-label') || '선택';
+  b.setAttribute('aria-label', title); b.onclick = () => pick(title, [...sel.options].map(o => [o.textContent, o.value]), sel.value, v => { sel.value = v; sel.dispatchEvent(new Event('change', { bubbles: true })); sel.dispatchEvent(new Event('input', { bubbles: true })); });
+  lab();
+}
+document.querySelectorAll('#set select').forEach(wrapSel);
 
 window.focusQuick = () => { view = 'today'; render(); openAdd(null); };
 window.newMemo = () => { view = 'memo'; msub = 'memo'; render(); openSheet(null); };
