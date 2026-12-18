@@ -2,7 +2,7 @@
 (function () {
   if (window.Native) return;
   document.documentElement.classList.add('webapp');
-  var BASE = 'https://diuoixzaufnqqdkuygtz.supabase.co', KEY = 'sb_publishable_zZ51bjkI6anXUehVvK_Ffw_K7ZuFpRG';
+  var BASE = 'https://cthsoqrgiyejcauducpn.supabase.co', KEY = 'sb_publishable_CsyQG8JJroNsGjTVoXvnpg_dvbzLYGF';
   var HERE = location.origin + location.pathname;
   var LS = window.localStorage;
   function get(k) { try { return JSON.parse(LS.getItem('ms.' + k)); } catch (e) { return null; } }
