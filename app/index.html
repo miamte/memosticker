@@ -1166,7 +1166,7 @@ function mentions(text, friends) {
 }
 async function loadFriends() {
   try { ME = JSON.parse(NV.account()).id || ''; } catch (e) { }
-  const [ps, fs, bs, as] = await Promise.all([sb('GET', '/profiles?select=id,name,email,code'), sb('GET', '/friendships?select=requester,addressee,status'), sb('GET', '/birthdays?select=user_id,month,day,lunar').catch(() => []), sb('GET', '/friend_aliases?select=friend,alias').catch(() => [])]);
+  const [ps, fs, bs, as] = await Promise.all([sb('GET', '/profiles?select=id,name,code'), sb('GET', '/friendships?select=requester,addressee,status'), sb('GET', '/birthdays?select=user_id,month,day,lunar').catch(() => []), sb('GET', '/friend_aliases?select=friend,alias').catch(() => [])]);
   const B = {}; (bs || []).forEach(b => B[b.user_id] = b); const A = {}; (as || []).forEach(a => A[a.friend] = a.alias); MYBD = B[ME] || null;
   const P = {}; (ps || []).forEach(p => P[p.id] = p); MYCODE = (P[ME] || {}).code || '';
   FR = (fs || []).map(f => { const o = f.requester === ME ? f.addressee : f.requester, p = P[o] || {}; return { id: o, name: p.name || '', email: p.email || '', alias: A[o] || '', bday: B[o] || null, status: f.status === 'accepted' ? 'friend' : f.requester === ME ? 'sent' : 'incoming' }; });
@@ -1569,7 +1569,7 @@ function paintChips(typed) {
   D.classList.toggle('dim', !!typed); D.append(el('span', 'lb', '날짜'));
   opts.forEach(([n, k]) => { const b = el('button', null, n); b.type = 'button'; b.setAttribute('aria-pressed', !typed && dateOv === k); b.onclick = () => { dateOv = dateOv === k ? null : k; preview(); $('q').focus(); }; D.append(b); });
   const fr = FR.filter(f => f.status === 'friend'); F.hidden = amode !== 'ev' || !fr.length;
-  if (!F.hidden) { F.append(el('span', 'lb', '함께')); fr.forEach(f => { const nm = String(f.alias || f.name || f.email.split('@')[0]).replace(/\s+/g, ''), b = el('button', null, '@' + nm); b.type = 'button'; b.onclick = () => { const q = $('q'); if (!q.value.includes('@' + nm)) q.value = (q.value.trim() + ' @' + nm).trim() + ' '; preview(); q.focus(); }; F.append(b); }); }
+  if (!F.hidden) { F.append(el('span', 'lb', '함께')); fr.forEach(f => { const nm = String(f.alias || f.name || (f.email || '').split('@')[0]).replace(/\s+/g, ''), b = el('button', null, '@' + nm); b.type = 'button'; b.onclick = () => { const q = $('q'); if (!q.value.includes('@' + nm)) q.value = (q.value.trim() + ' @' + nm).trim() + ' '; preview(); q.focus(); }; F.append(b); }); }
 }
 function preview() {
   const v = $('q').value.trim(); pv.className = 'pv'; pv.textContent = '';
@@ -1707,7 +1707,7 @@ function paintFR() {
     btns.forEach(([t, fn, pri]) => { const b = el('button', null, t); if (!fn) { b.style.cssText = 'min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:none;color:inherit'; b.onclick = () => aliasEdit(r, x); r.append(b); return; } b.style.cssText = 'min-height:44px;padding:0 12px;border-radius:10px;' + (pri ? 'background:var(--acc);color:#1d1d1f;font-weight:700' : 'border:1px solid var(--line);background:none;color:inherit'); b.onclick = async () => { b.disabled = true; try { await fn(); } catch (e) { $('frm').textContent = '⚠ ' + e.message; } await loadFriends().catch(() => { }); paintFR(); load(true); }; r.append(b); }); L.append(r); };
   const del = id => sb('DELETE', `/friendships?or=(and(requester.eq.${ME},addressee.eq.${id}),and(requester.eq.${id},addressee.eq.${ME}))`, null, 'return=minimal');
   FR.filter(x => x.status === 'incoming').forEach(x => item(x, '친구 요청이 왔어요', [['수락', () => sb('PATCH', `/friendships?requester=eq.${x.id}&addressee=eq.${ME}`, { status: 'accepted' }, 'return=minimal'), 1], ['거절', () => del(x.id)]]));
-  FR.filter(x => x.status === 'friend').forEach(x => item(x, x.email + (x.bday ? ` · 🎂 ${x.bday.lunar ? '음력 ' : ''}${x.bday.month}월 ${x.bday.day}일` : ''), [['별명', null], ['끊기', () => del(x.id)]]));
+  FR.filter(x => x.status === 'friend').forEach(x => item(x, x.bday ? `🎂 ${x.bday.lunar ? '음력 ' : ''}${x.bday.month}월 ${x.bday.day}일` : '친구', [['별명', null], ['끊기', () => del(x.id)]]));
   FR.filter(x => x.status === 'sent').forEach(x => item(x, '수락 기다리는 중', [['취소', () => del(x.id)]]));
 }
 function aliasEdit(r, x) {
