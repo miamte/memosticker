@@ -975,6 +975,14 @@ html{scrollbar-width:thin}
 .cd .mo{font-size:10.5px;line-height:14px}
 @media (prefers-reduced-motion:reduce){.sh input[type=checkbox],.sh input[type=checkbox]::after{transition:none}}
 </style>
+<style>
+#add .mic{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;color:var(--sub);background:none;margin-right:4px;transition:background .15s,color .15s}
+#add .mic[hidden]{display:none}
+#add .mic:active{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+#add .mic.on{color:#fff;background:#f04452}
+:root[data-theme=pixel] #add .mic{color:#fff}
+@media (prefers-reduced-motion:reduce){#add .mic{transition:none}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1059,6 +1067,10 @@ html{scrollbar-width:thin}
   <textarea class="fi" id="fbt" rows="3" maxlength="2000" placeholder="예: 반복 일정이 달력에 안 보여요" aria-label="제보 내용"></textarea>
   <div class="bt" style="margin-top:8px"><button class="pri" id="fbs">보내기</button></div>
     </div>
+  <div class="grp nt"><b>측면 버튼으로 바로 입력</b>
+  <div class="small" style="margin:0 0 4px">휴대폰 옆 버튼을 두 번 누르면 데이링크 입력창이 바로 뜨게 할 수 있어요.</div>
+  <ol class="steps"><li><b>휴대폰 설정 → 유용한 기능 → 측면 버튼으로 가요.</b></li><li><b>"두 번 누르기"를 켜고 "앱 열기"를 골라요.</b></li><li><b>"데이링크 빠른 입력"이나 "말로 일정 추가"를 골라요.</b><span>말로 일정 추가를 고르면 버튼만 두 번 눌러서 바로 말로 넣을 수 있어요.</span></li></ol>
+  <div class="small" style="margin:10px 0 0">앱 아이콘을 꾹 눌러도 일정 추가, 말로 일정 추가, 메모 쓰기가 나와요. 알림창을 내려 연필(편집) 버튼을 누르면 "말로 일정 추가" 타일도 넣을 수 있어요.</div></div>
   <div class="grp"><div class="sinfo"><a href="#" id="pvl">개인정보처리방침</a><span class="small" id="appv"></span></div></div>
   </div>
   <div class="stab" data-s="link">
@@ -1081,7 +1093,7 @@ html{scrollbar-width:thin}
 </div></div>
 <div class="sh" id="add" hidden><div class="p">
   <div class="shh"><div class="seg" id="amode"><button data-m="ev">일정</button><button data-m="td">할 일</button><button data-m="memo">메모</button></div><button class="x" id="addx" aria-label="닫기">✕</button></div>
-  <form id="qf"><input id="q" placeholder="내일 오후 3시 합주" autocomplete="off" enterkeyhint="done" aria-label="한 줄로 입력"><button class="go" id="go" type="submit">추가</button></form>
+  <form id="qf"><input id="q" placeholder="내일 오후 3시 합주" autocomplete="off" enterkeyhint="done" aria-label="한 줄로 입력"><button class="mic" id="mic" type="button" hidden aria-label="말로 입력"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5.3-3a5.3 5.3 0 0 1-10.6 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-1.7z"/></svg></button><button class="go" id="go" type="submit">추가</button></form>
   <div class="pv" id="pv"></div>
   <div class="chips" id="dchips"></div>
   <div class="chips" id="fchips"></div>
@@ -1675,6 +1687,8 @@ $('fab').onclick = () => { const T = key(new Date()); if (view === 'memo') retur
 document.querySelectorAll('.sh').forEach(x => x.addEventListener('click', e => { if (e.target === x) x.hidden = true; }));
 function done(msg) { $('q').value = ''; dateOv = null; $('add').hidden = true; flash(msg); try { NV.refreshWidget(); } catch (e) { } render(); setTimeout(load, 1500); }
 $('q').addEventListener('input', preview);
+try { if (NV && NV.canVoice && NV.canVoice()) { $('mic').hidden = false; $('mic').onclick = () => { $('mic').classList.add('on'); NV.voice(); }; } } catch (e) { }
+window.voiceQuick = (t, err) => { $('mic').classList.remove('on'); if (err) { try { flash(err); } catch (e) { } return; } if (!t) return; if ($('add').hidden) window.focusQuick(); const q = $('q'); q.value = (q.value.trim() ? q.value.trim() + ' ' : '') + t; q.dispatchEvent(new Event('input')); };
 $('qf').addEventListener('submit', async ev => {
   ev.preventDefault(); const v = $('q').value.trim(); if (!v || !NV) return; if (!CL() && !NV.getToken()) { $('add').hidden = true; return openSet(); }
   if (amode === 'td') {
@@ -1997,7 +2011,7 @@ $('evtm').addEventListener('input', () => { if (evRm != null && !(($('evtm').val
 if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.openDay != null) window.openDay(e.data.openDay); });
 if (/^#d=\d{4}-\d{2}-\d{2}$/.test(location.hash)) { const k = location.hash.slice(3); history.replaceState(null, '', location.pathname + location.search); setTimeout(() => window.openDay(k), 300); }
 
-const APPV = '0.14.5'; try { $('appv').textContent = '데이링크 ' + APPV; } catch (e) { }
+const APPV = '0.14.6'; try { $('appv').textContent = '데이링크 ' + APPV; } catch (e) { }
 const openU = u => { try { if (NV && NV.openUrl) return NV.openUrl(u); } catch (e) { } window.open(u, '_blank'); };
 function fnCall(path, body) { return new Promise((res, rej) => { const id = 'f' + (++cbn); cbs[id] = (e, j) => e ? rej(e) : res(j); NV.cloud(id, 'POST', '/functions/v1/' + path, JSON.stringify(body || {}), ''); }); }
 $('pvl').onclick = e => { e.preventDefault(); openU('https://miamte.github.io/memosticker/privacy/'); };
