@@ -926,6 +926,55 @@ header.hd .sync{min-height:44px}
   <link rel="icon" href="icon-192.png">
   <style>.webapp .nt,.webapp #nlg{display:none!important}</style>
   <script src="native-web.js"></script>
+<style>
+/* 설정 목록 (갤럭시 설정처럼) */
+.slist{background:var(--card2);border-radius:18px;overflow:hidden;margin:0 0 12px}
+:root[data-theme=clean] .slist{background:var(--card)}
+.srow{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 14px 10px 16px;text-align:left;color:var(--ink);background:none;border:0;position:relative}
+.srow+.srow::before{content:"";position:absolute;left:64px;right:16px;top:0;border-top:1px solid var(--line)}
+.srow:active{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.sic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;flex:none}
+.stx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.stx b{font-size:16px;font-weight:600}
+.stx small{font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .sch{width:18px;height:18px;color:var(--sub);opacity:.7;flex:none}
+.sinfo{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sinfo a{color:var(--ink);font-weight:600;text-decoration:none}
+#delg .linkdang{margin-top:2px}
+:root[data-theme=pixel] .slist{background:#d8d8d8;box-shadow:0 0 0 2px #555}
+:root[data-theme=pixel] .srow{color:#1e1a14}
+/* AI 앱 연결 단계 */
+.steps{list-style:none;counter-reset:st;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.steps li{counter-increment:st;display:grid;grid-template-columns:26px 1fr;column-gap:10px;row-gap:2px;align-items:start}
+.steps li::before{content:counter(st);grid-row:span 2;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#1d1d1f;font-weight:700;font-size:13px;display:grid;place-items:center}
+.steps li b{font-size:14px;font-weight:600;line-height:1.45;padding-top:3px}
+.steps li span{font-size:13px;color:var(--sub);line-height:1.45}
+/* 체크박스 */
+.sh input[type=checkbox]{-webkit-appearance:none;appearance:none;width:22px;height:22px;flex:none;margin:0;border-radius:7px;border:2px solid color-mix(in srgb,var(--sub) 55%,transparent);background:var(--card);display:inline-grid;place-content:center;cursor:pointer;transition:background .15s,border-color .15s}
+.sh input[type=checkbox]::after{content:"";width:10px;height:6px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:translateY(-1px) rotate(-45deg) scale(0);transition:transform .15s}
+.sh input[type=checkbox]:checked{background:var(--chk,#3182f6);border-color:var(--chk,#3182f6)}
+.sh input[type=checkbox]:checked::after{transform:translateY(-1px) rotate(-45deg) scale(1)}
+.sh input[type=checkbox]:focus-visible{outline:2px solid var(--chk,#3182f6);outline-offset:2px}
+:root[data-theme=pixel] .sh input[type=checkbox]{border-radius:0;border-color:#1f1f1f}
+.ckl{font-size:15px;color:var(--ink);gap:10px;min-height:44px;margin-top:6px}
+/* 스크롤바: 얇고 조용하게 */
+.sh .p{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--sub) 35%,transparent) transparent}
+.sh .p::-webkit-scrollbar{width:4px}
+.sh .p::-webkit-scrollbar-track{background:transparent;margin:24px 0}
+.sh .p::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--sub) 35%,transparent);border-radius:4px}
+html{scrollbar-width:thin}
+::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--sub) 35%,transparent);border-radius:4px}::-webkit-scrollbar-track{background:transparent}
+/* 달력 가독성 */
+.cg{padding:6px 2px}
+.cd{padding:4px 0;gap:2px}
+.cd .n{font-size:14px;width:27px;height:27px}
+.cd .ce{font-size:11px;font-weight:600;letter-spacing:-.3px;line-height:18px;height:18px;padding:0 3px;border-radius:4px;text-overflow:clip;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);background:color-mix(in srgb,var(--c) 24%,var(--card));color:color-mix(in srgb,var(--c) 42%,var(--ink))}
+.cd .ce.m{-webkit-mask-image:none;mask-image:none}
+.cd .ce.hl{--c:#f04452}
+.cd .ce.hl.obs{opacity:.65}
+.cd .mo{font-size:10.5px;line-height:14px}
+@media (prefers-reduced-motion:reduce){.sh input[type=checkbox],.sh input[type=checkbox]::after{transition:none}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -958,21 +1007,25 @@ header.hd .sync{min-height:44px}
   <button data-v="memo" aria-label="메모"><svg class="ic"><use href="#i-memo"/></svg></button>
 </div></nav><button id="fab" aria-label="추가"><svg class="ic"><use href="#i-plus"/></svg></button></div>
 <div class="sh" id="set" hidden><div class="p">
-  <div class="settop"><div class="shh"><button class="x bk" id="setx" aria-label="뒤로"><svg class="ic"><use href="#i-left"/></svg></button><b>설정</b></div>
-  <div class="seg" id="stabs"><button data-s="look">🎨 화면</button><button data-s="fr">👥 친구</button><button data-s="ai">✨ AI</button><button data-s="link">🔗 계정</button></div></div>
-  <div class="stab" data-s="look">
-  <div class="grp" id="ntg"><b>🔔 알림</b>
+  <div class="settop"><div class="shh"><button class="x bk" id="setx" aria-label="뒤로"><svg class="ic"><use href="#i-left"/></svg></button><b id="sett">설정</b></div></div>
+  <div class="stab on" data-s="menu"><div class="slist"><button class="srow" data-go="noti"><span class="sic" style="background:#ff9f43">🔔</span><span class="stx"><b>알림</b><small id=sdn>일정 알림 시간</small></span><svg class="ic sch"><use href="#i-chev"/></svg></button><button class="srow" data-go="look"><span class="sic" style="background:#a873f0">🎨</span><span class="stx"><b>화면</b><small id=sdl>디자인 테마</small></span><svg class="ic sch"><use href="#i-chev"/></svg></button><button class="srow" data-go="cal"><span class="sic" style="background:#4f8df7">📅</span><span class="stx"><b>달력</b><small id=sdc>공휴일 나라, 기념일</small></span><svg class="ic sch"><use href="#i-chev"/></svg></button></div><div class="slist"><button class="srow" data-go="fr"><span class="sic" style="background:#2bb3a3">👥</span><span class="stx"><b>친구</b><small>친구 코드, 생일, 친구 목록</small></span><svg class="ic sch"><use href="#i-chev"/></svg></button><button class="srow" data-go="ai"><span class="sic" style="background:#f5b70a">✨</span><span class="stx"><b>AI 정리</b><small>긴 글을 일정으로 나눠 주는 AI 키</small></span><svg class="ic sch"><use href="#i-chev"/></svg></button><button class="srow" data-go="link"><span class="sic" style="background:#5c7cfa">🔗</span><span class="stx"><b>연결</b><small>Claude·ChatGPT 연결, 노션</small></span><svg class="ic sch"><use href="#i-chev"/></svg></button></div><div class="slist"><button class="srow" data-go="acc"><span class="sic" style="background:#8d99ae">👤</span><span class="stx"><b>계정</b><small id=sda>로그인, 동기화, 탈퇴</small></span><svg class="ic sch"><use href="#i-chev"/></svg></button><button class="srow" data-go="help"><span class="sic" style="background:#5cb85c">💬</span><span class="stx"><b>도움말</b><small>버그 제보·문의, 개인정보처리방침</small></span><svg class="ic sch"><use href="#i-chev"/></svg></button></div></div>
+  <div class="stab" data-s="noti">
+  <div class="grp" id="ntg"><b>알림 시간</b>
   <div class="rmsel"><label for="rmT">시간 있는 일정</label><select id="rmT"><option value="-1">알림 없음</option><option value="0">정시에</option><option value="5">5분 전</option><option value="10">10분 전</option><option value="30">30분 전</option><option value="60">1시간 전</option></select>
   <label for="rmA">종일 일정·할 일</label><select id="rmA"><option value="-1">알림 없음</option><option value="0">당일 아침 9시</option><option value="60">당일 아침 8시</option><option value="780">전날 저녁 8시</option></select></div>
   <div class="ntrow"><span id="ntSt">이 기기 알림 확인 중…</span><button id="ntOn" class="pri" hidden>알림 켜기</button><button id="ntTest" hidden>시험 알림</button></div>
   </div>
+    </div>
+  <div class="stab" data-s="look">
   <div class="grp"><b>디자인</b>
   <div class="trow" id="thr"><button class="t0" data-t="clean">기본</button><button class="t1" data-t="dark">블랙</button><button class="t2" data-t="light">크림</button><button class="t3" data-t="pixel">픽셀 모험</button></div></div>
+    </div>
+  <div class="stab" data-s="cal">
   <div class="grp"><b>공휴일 나라</b>
   <select id="cty" aria-label="나라"></select>
   <label class="ckl"><input type="checkbox" id="obs"> 기념일도 표시 (빼빼로데이 등)</label></div>
   </div>
-  <div class="stab" data-s="fr">
+<div class="stab" data-s="fr">
   <div class="grp" id="frno"><b>친구</b><div class="small" style="margin:0">구글로 로그인하면 친구를 추가하고 일정을 같이 넣을 수 있어요.</div></div>
   <div id="frs" hidden>
   <div class="grp"><b>내 친구 코드</b>
@@ -995,17 +1048,27 @@ header.hd .sync{min-height:44px}
   <div class="bt" style="margin-top:8px"><button id="aikg">키 받으러 가기</button><button class="pri" id="aisv">저장하고 시험</button></div>
   <div class="small" id="aih" style="margin:8px 0 0">키는 이 기기 안에만 저장되고 AI 회사로만 바로 보내요.</div></div>
   </div>
-  <div class="stab" data-s="link">
+  <div class="stab" data-s="acc">
   <div class="grp"><div id="acc"></div><div class="syncl"><span id="syt">연결 중</span><button id="syn2">지금 동기화</button></div></div>
-  <div class="grp"><b>ChatGPT·Claude에서 쓰기</b>
-  <div class="small" style="margin:0">AI 앱의 커넥터(MCP) 설정에 아래 주소를 넣고 구글로 로그인하면, AI에게 말로 일정을 넣을 수 있어요.</div>
-  <div class="irow"><input class="fi" id="mcpu" readonly value="https://cthsoqrgiyejcauducpn.supabase.co/functions/v1/mcp" aria-label="서버 주소" style="font-size:13px"><button id="mcpc">복사</button></div></div>
+  <div class="grp" id="delg"><b>계정 탈퇴</b><div class="small" style="margin:2px 0 8px">계정과 모든 일정, 메모, 친구 정보를 지워요.</div><button id="delacc" class="linkdang">계정 탈퇴하기</button>
+  <div id="delbox" hidden style="margin-top:8px;padding:12px;border-radius:12px;border:1px solid var(--late)"><b style="color:var(--late)">계정을 탈퇴할까요?</b><div class="small" style="margin:4px 0 8px">메모, 일정, 친구, 생일, 알림 등록이 모두 지워지고 되돌릴 수 없어요. 정말 지우려면 아래에 <b>탈퇴</b>라고 적어 주세요.</div><input class="fi" id="delin" autocomplete="off" placeholder="탈퇴" aria-label="확인 글자"><div class="bt" style="margin-top:8px"><button id="delno">취소</button><button class="dang" id="delgo">영구 삭제</button></div></div></div>
+  </div>
+  <div class="stab" data-s="help">
   <div class="grp" id="betag"><b>버그 제보·문의</b>
   <div class="small" style="margin:2px 0 8px">이상한 점이나 바라는 점을 적어 주세요. 앱 종류와 버전이 같이 보내져요.</div>
   <textarea class="fi" id="fbt" rows="3" maxlength="2000" placeholder="예: 반복 일정이 달력에 안 보여요" aria-label="제보 내용"></textarea>
   <div class="bt" style="margin-top:8px"><button class="pri" id="fbs">보내기</button></div>
-  <div class="small" style="margin-top:14px;display:flex;gap:14px;flex-wrap:wrap;align-items:center"><a href="#" id="pvl">개인정보처리방침</a><button id="delacc" class="linkdang">계정 탈퇴</button></div>
-  <div id="delbox" hidden style="margin-top:8px;padding:12px;border-radius:12px;border:1px solid var(--late)"><b style="color:var(--late)">계정을 탈퇴할까요?</b><div class="small" style="margin:4px 0 8px">메모, 일정, 친구, 생일, 알림 등록이 모두 지워지고 되돌릴 수 없어요. 정말 지우려면 아래에 <b>탈퇴</b>라고 적어 주세요.</div><input class="fi" id="delin" autocomplete="off" placeholder="탈퇴" aria-label="확인 글자"><div class="bt" style="margin-top:8px"><button id="delno">취소</button><button class="dang" id="delgo">영구 삭제</button></div></div></div>
+    </div>
+  <div class="grp"><div class="sinfo"><a href="#" id="pvl">개인정보처리방침</a><span class="small" id="appv"></span></div></div>
+  </div>
+  <div class="stab" data-s="link">
+  <div class="grp"><b>AI 앱에서 데이링크 쓰기</b>
+  <div class="small" style="margin:0 0 10px">Claude나 ChatGPT에 연결하면 "내일 3시 회의 넣어 줘"처럼 말로 일정을 넣고 볼 수 있어요.</div>
+  <div class="irow"><input class="fi" id="mcpu" readonly value="https://cthsoqrgiyejcauducpn.supabase.co/functions/v1/mcp" aria-label="연결 주소" style="font-size:13px"><button id="mcpc">주소 복사</button></div>
+  <div class="seg" id="mcpt" style="margin-top:14px"><button data-a="claude" aria-pressed="true">Claude</button><button data-a="gpt">ChatGPT</button></div>
+  <ol class="steps" data-a="claude"><li><b>위의 "주소 복사"를 눌러요.</b></li><li><b>claude.ai에 들어가 설정 → 커넥터로 가요.</b><span>PC에서는 왼쪽 아래 내 이름 → 설정이에요.</span></li><li><b>"커스텀 커넥터 추가"를 누르고 주소를 붙여 넣어요.</b><span>이름은 "데이링크"로 적으면 돼요.</span></li><li><b>"연결"을 누르고 구글로 로그인해요.</b><span>이 앱과 같은 구글 계정으로 해야 내 일정이 보여요.</span></li><li><b>대화창에서 말해 보세요.</b><span>"이번 주 일정 알려 줘", "금요일 7시 저녁 약속 넣어 줘"</span></li></ol>
+  <ol class="steps" data-a="gpt" hidden><li><b>위의 "주소 복사"를 눌러요.</b></li><li><b>chatgpt.com에서 설정 → 앱과 커넥터로 가요.</b><span>커스텀 연결을 쓰려면 "고급 설정"에서 개발자 모드를 켜야 할 수 있어요.</span></li><li><b>"만들기"(커넥터 추가)를 누르고 주소를 붙여 넣어요.</b><span>인증 방식은 OAuth를 고르면 돼요.</span></li><li><b>구글로 로그인해서 연결을 마쳐요.</b><span>이 앱과 같은 구글 계정으로 해야 내 일정이 보여요.</span></li><li><b>새 대화에서 데이링크를 켜고 말해 보세요.</b><span>"다음 주 일정 정리해 줘"</span></li></ol>
+  <div class="small" style="margin:10px 0 0">연결이 안 되면 도움말 → 버그 제보로 알려 주세요.</div></div>
   <div class="grp" id="nlg">
   <div class="nt">
   <b style="font-size:16px">노션 연결 <span class="small">(선택)</span></b>
@@ -1080,22 +1143,40 @@ header.hd .sync{min-height:44px}
   const WD = { 일: 0, 월: 1, 화: 2, 수: 3, 목: 4, 금: 5, 토: 6 };
   const TYPE_HINT = { 시험: ['시험', '중간고사', '기말고사', '퀴즈', '테스트'], 과제: ['과제', '레포트', '리포트', '제출', '숙제'], 약속: ['약속', '만남', '저녁', '점심', '모임', '미팅', '회의'], 수업: ['수업', '강의'], 촬영: ['촬영'], 업로드: ['업로드'], 합주: ['합주'], 공연: ['공연', '콘서트'] };
   function yearFix(d, now) { return d < add(day0(now), -60) ? new Date(d.getFullYear() + 1, d.getMonth(), d.getDate()) : d; }
+  const KDAY = { 하루: 1, 이틀: 2, 사흘: 3, 나흘: 4, 닷새: 5, 엿새: 6, 이레: 7, 열흘: 10, 보름: 15 };
+  const NUMW = { 한: 1, 두: 2, 세: 3, 네: 4, 다섯: 5, 여섯: 6, 일곱: 7, 여덟: 8, 아홉: 9, 열: 10 };
+  const ORD = { 첫: 1, 첫째: 1, 첫번째: 1, 둘째: 2, 두번째: 2, 셋째: 3, 세번째: 3, 넷째: 4, 네번째: 4, 다섯째: 5, 다섯번째: 5 };
+  const numOf = x => /^\d+$/.test(x) ? +x : (NUMW[x] || 0);
+  const addMon = (d, n, day) => { const y = d.getFullYear(), m = d.getMonth() + n, last = new Date(y, m + 1, 0).getDate(); return new Date(y, m, Math.min(day, last)); };
+  const monOff = w => { w = (w || '').replace(/\s/g, ''); return /다다음/.test(w) ? 2 : /다음|담/.test(w) ? 1 : /지난|저번/.test(w) ? -1 : 0; };
+  const MON = '(이번\\s*달|다음\\s*달|담달|다다음\\s*달)';
   const DATE_RULES = [
     [/(\d{4})[./-](\d{1,2})[./-](\d{1,2})/, m => new Date(+m[1], +m[2] - 1, +m[3])],
     [/(\d{1,2})\s*월\s*(\d{1,2})\s*일?/, (m, now) => yearFix(new Date(now.getFullYear(), +m[1] - 1, +m[2]), now)],
     [/(?<![\d:])(\d{1,2})[/.](\d{1,2})(?![\d:])/, (m, now) => yearFix(new Date(now.getFullYear(), +m[1] - 1, +m[2]), now)],
     [/오늘/, (m, now) => day0(now)], [/내일|낼/, (m, now) => add(day0(now), 1)], [/모레/, (m, now) => add(day0(now), 2)], [/글피/, (m, now) => add(day0(now), 3)],
-    [/(\d{1,3})\s*일\s*(뒤|후)/, (m, now) => add(day0(now), +m[1])],
+    [/(하루|이틀|사흘|나흘|닷새|엿새|이레|열흘|보름)\s*(뒤|후|있다가|지나서)/, (m, now) => add(day0(now), KDAY[m[1]])],
+    [/일\s*주일\s*(뒤|후)/, (m, now) => add(day0(now), 7)],
+    [/(\d{1,3}|한|두|세|네|다섯|여섯|일곱|여덟|아홉|열)\s*(일|주일|주|달|개월)\s*(뒤|후)/, (m, now) => { const n = numOf(m[1]), u = m[2]; if (u === '일') return add(day0(now), n); if (u === '주' || u === '주일') return add(day0(now), n * 7); return addMon(day0(now), n, now.getDate()); }],
+    [new RegExp(MON + '\\s*(첫\\s*째|첫\\s*번째|첫|둘\\s*째|두\\s*번째|셋\\s*째|세\\s*번째|넷\\s*째|네\\s*번째|다섯\\s*째|다섯\\s*번째|마지막)?\\s*(?:주\\s*)?([월화수목금토일])(?:요일)?(?![가-힣])'), (m, now) => {
+      const f = addMon(day0(now), monOff(m[1]), 1), w = WD[m[3]], o = (m[2] || '').replace(/\s/g, '');
+      if (o === '마지막') { const l = new Date(f.getFullYear(), f.getMonth() + 1, 0); return add(l, -((l.getDay() - w + 7) % 7)); }
+      return add(f, (w - f.getDay() + 7) % 7 + 7 * ((ORD[o] || 1) - 1));
+    }],
+    [new RegExp(MON + '\\s*(\\d{1,2})\\s*일'), (m, now) => addMon(day0(now), monOff(m[1]), +m[2])],
+    [new RegExp(MON + '\\s*(초|중순|말|첫\\s*날|마지막\\s*날)?'), (m, now) => { const f = addMon(day0(now), monOff(m[1]), 1), p = (m[2] || '').replace(/\s/g, ''); if (p === '말' || p === '마지막날') return new Date(f.getFullYear(), f.getMonth() + 1, 0); if (p === '중순') return add(f, 14); return f; }],
+    [/월말/, (m, now) => new Date(now.getFullYear(), now.getMonth() + 1, 0)],
+    [/(이번|다다음|다음|담)?\s*(?:주\s*)?주\s*말/, (m, now) => { const t = day0(now), wk = m[1] || ''; const off = wk === '다다음' ? 14 : /다음|담/.test(wk) ? 7 : 0; return add(t, (6 - t.getDay() + 7) % 7 + off); }],
     [/(이번\s*주|다다음\s*주|다음\s*주|담주)?\s*(?<![가-힣])([월화수목금토일])(?:요일)?(?![가-힣])/, (m, now) => {
       const t = day0(now), w = WD[m[2]], wk = (m[1] || '').replace(/\s/g, '');
       if (!wk) return add(t, (w - t.getDay() + 7) % 7);
       const mon = add(t, -((t.getDay() + 6) % 7)); const off = wk === '이번주' ? 0 : wk === '다다음주' ? 14 : 7;
       return add(mon, off + (w + 6) % 7);
     }],
-    [/다음\s*달\s*(\d{1,2})\s*일/, (m, now) => new Date(now.getFullYear(), now.getMonth() + 1, +m[1])],
+    [/(다다음\s*주|다음\s*주|담주)(?!\s*(말|주말|[월화수목금토일]))/, (m, now) => { const t = day0(now), mon = add(t, -((t.getDay() + 6) % 7)); return add(mon, /다다음/.test(m[1]) ? 14 : 7); }],
     [/(?<![\d/.:~-])(\d{1,2})\s*일(?![가-힣])/, (m, now) => { let d = new Date(now.getFullYear(), now.getMonth(), +m[1]); if (d < day0(now)) d = new Date(now.getFullYear(), now.getMonth() + 1, +m[1]); return d; }]
   ];
-  function findDate(s, now) { let best = null; for (const [re, fn] of DATE_RULES) { const m = s.match(re); if (m && (!best || m.index < best.idx)) best = { idx: m.index, len: m[0].length, d: fn(m, now) }; } return best; }
+  function findDate(s, now) { let best = null; for (const [re, fn] of DATE_RULES) { const m = s.match(re); if (m && (!best || m.index < best.idx || (m.index === best.idx && m[0].length > best.len))) best = { idx: m.index, len: m[0].length, d: fn(m, now) }; } return best; }
   const TIME_RE = /(오전|오후|아침|낮|저녁|밤|새벽)?\s*(\d{1,2})\s*시\s*(반|(\d{1,2})\s*분)?|(?<![\d/.])(\d{1,2}):(\d{2})(?![\d/])|정오|자정/;
   function readTime(m) {
     if (m[0] === '정오') return '12:00'; if (m[0] === '자정') return '00:00';
@@ -1753,13 +1834,19 @@ $('fra').onclick = async () => {
   } catch (e) { $('frm').textContent = '⚠ ' + (/duplicate|23505/.test(e.message) ? '이미 요청을 보냈어요' : e.message); }
   $('fra').disabled = false; await loadFriends().catch(() => { }); paintFR();
 };
-function setStab(t) { document.querySelectorAll('#stabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === t)); document.querySelectorAll('.stab').forEach(d => d.classList.toggle('on', d.dataset.s === t)); try { localStorage.setItem('ms-settab', t); } catch (e) { } }
-document.querySelectorAll('#stabs button').forEach(b => b.onclick = () => setStab(b.dataset.s));
-$('setx').onclick = () => { $('set').hidden = true; };
+const STT = { menu: '설정', noti: '알림', look: '화면', cal: '달력', fr: '친구', ai: 'AI 정리', link: '연결', acc: '계정', help: '도움말' };
+function setStab(t) { if (!STT[t]) t = 'menu'; document.querySelectorAll('#set .stab').forEach(d => d.classList.toggle('on', d.dataset.s === t)); $('sett').textContent = STT[t]; $('set').dataset.s = t; const p = $('set').querySelector('.p'); if (p) p.scrollTop = 0; if (t === 'menu') paintSmenu(); }
+function paintSmenu() { try { const T = { '-1': '알림 없음', '0': '정시에', '5': '5분 전', '10': '10분 전', '30': '30분 전', '60': '1시간 전' }; $('sdn').textContent = '시간 있는 일정 ' + (T[$('rmT').value] || $('rmT').selectedOptions[0].textContent); } catch (e) { }
+  try { const b = document.querySelector('#thr button[aria-pressed=true]'); $('sdl').textContent = '디자인: ' + (b ? b.textContent : '기본'); } catch (e) { }
+  try { $('sdc').textContent = '공휴일: ' + ($('cty').selectedOptions[0] ? $('cty').selectedOptions[0].textContent : '대한민국') + ($('obs').checked ? ', 기념일 표시' : ''); } catch (e) { }
+  try { let u = {}; if (CL()) { try { u = JSON.parse(NV.account()); } catch (e) { } } $('sda').textContent = CL() ? (u.email || u.name || '로그인됨') : '로그인하면 기기끼리 동기화돼요'; } catch (e) { } }
+document.querySelectorAll('#set .srow').forEach(b => b.onclick = () => setStab(b.dataset.go));
+document.querySelectorAll('#mcpt button').forEach(b => b.onclick = () => { document.querySelectorAll('#mcpt button').forEach(x => x.setAttribute('aria-pressed', x === b)); document.querySelectorAll('#set .steps').forEach(o => o.hidden = o.dataset.a !== b.dataset.a); });
+$('setx').onclick = () => { if ($('set').dataset.s && $('set').dataset.s !== 'menu') setStab('menu'); else $('set').hidden = true; };
 $('syn2').onclick = () => load(true);
-$('mcpc').onclick = () => { try { navigator.clipboard.writeText($('mcpu').value); } catch (e) { $('mcpu').select(); } $('mcpc').textContent = '복사됨'; setTimeout(() => $('mcpc').textContent = '복사', 1500); };
-function openSet() { let st = 'look'; try { st = localStorage.getItem('ms-settab') || 'look'; } catch (e) { } if (NV && !CL() && !(NV.getToken && NV.getToken())) st = 'link'; setStab(st); $('frno').hidden = CL(); stamp(); openSet0(); paintNt(); }
-function openSet0() { $('tk').value = ''; try { $('nlg').hidden = !(NV && NV.getToken && NV.getToken()); } catch (e) { } $('delacc').hidden = !CL(); $('delbox').hidden = true; paintAcc(); try { paintLook(); } catch (e) { } try { paintFR(); } catch (e) { } try { paintAIset(); } catch (e) { } $('set').hidden = false; }
+$('mcpc').onclick = () => { try { navigator.clipboard.writeText($('mcpu').value); } catch (e) { $('mcpu').select(); } $('mcpc').textContent = '복사됨'; setTimeout(() => $('mcpc').textContent = '주소 복사', 1500); };
+function openSet() { let st = 'menu'; if (NV && !CL() && !(NV.getToken && NV.getToken())) st = 'acc'; setStab(st); $('frno').hidden = CL(); stamp(); openSet0(); paintNt(); paintSmenu(); }
+function openSet0() { $('tk').value = ''; try { $('nlg').hidden = !(NV && NV.getToken && NV.getToken()); } catch (e) { } $('delacc').hidden = !CL(); try { $('delg').hidden = !CL(); } catch (e) { } $('delbox').hidden = true; paintAcc(); try { paintLook(); } catch (e) { } try { paintFR(); } catch (e) { } try { paintAIset(); } catch (e) { } $('set').hidden = false; }
 $('setb').onclick = openSet; $('tkc').onclick = () => { $('set').hidden = true; };
 $('tks').onclick = () => { const v = $('tk').value.trim(); if (!/^(ntn_|secret_)/.test(v)) { $('tkm').textContent = 'ntn_ 또는 secret_ 으로 시작하는 키를 붙여 넣어 주세요.'; return; } NV.setToken(v); $('set').hidden = true; $('msg').textContent = ''; load(true); };
 if (!NV) { const n = el('div', 'note'); n.append(el('b', null, '앱 안에서만 동작해요')); $('msg').append(n); }
@@ -1910,7 +1997,7 @@ $('evtm').addEventListener('input', () => { if (evRm != null && !(($('evtm').val
 if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.openDay != null) window.openDay(e.data.openDay); });
 if (/^#d=\d{4}-\d{2}-\d{2}$/.test(location.hash)) { const k = location.hash.slice(3); history.replaceState(null, '', location.pathname + location.search); setTimeout(() => window.openDay(k), 300); }
 
-const APPV = '0.14.2';
+const APPV = '0.14.5'; try { $('appv').textContent = '데이링크 ' + APPV; } catch (e) { }
 const openU = u => { try { if (NV && NV.openUrl) return NV.openUrl(u); } catch (e) { } window.open(u, '_blank'); };
 function fnCall(path, body) { return new Promise((res, rej) => { const id = 'f' + (++cbn); cbs[id] = (e, j) => e ? rej(e) : res(j); NV.cloud(id, 'POST', '/functions/v1/' + path, JSON.stringify(body || {}), ''); }); }
 $('pvl').onclick = e => { e.preventDefault(); openU('https://miamte.github.io/memosticker/privacy/'); };
@@ -2017,7 +2104,7 @@ function renderCal() {
     const d = new Date(start); d.setDate(start.getDate() + i); const k = key(d);
     const c = el('button', 'cd' + (d.getMonth() !== month.getMonth() ? ' out' : '') + (k === T ? ' tdy' : '') + (i % 7 === 0 ? ' su' : i % 7 === 6 ? ' sa' : ''));
     c.append(el('span', 'n', d.getDate()));
-    const hl = holi(k); if (hl.length) { if (hl.some(x => x.off)) c.classList.add('off'); c.append(el('span', 'hn', hl[0].n)); }
+    const hl = holi(k); if (hl.length) { if (hl.some(x => x.off)) c.classList.add('off'); c.append(el('i', 'ce hl' + (hl[0].off === false ? ' obs' : ''), hl[0].n)); }
     const day = events.filter(e => on(e, k)), multi = day.filter(e => e.e).sort((a, b) => a.k.localeCompare(b.k)), single = day.filter(e => !e.e).sort(byT), tds = memos.filter(m => m.kind === '할 일' && m.date === k);
     const items = [...multi.map(e => ({ e, m: 1 })), ...single.map(e => ({ e })), ...tds.map(m => ({ td: m }))];
     const max = hl.length ? 3 : 4, show = items.length > max ? max - 1 : max;
