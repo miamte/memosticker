@@ -2011,7 +2011,7 @@ $('evtm').addEventListener('input', () => { if (evRm != null && !(($('evtm').val
 if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.openDay != null) window.openDay(e.data.openDay); });
 if (/^#d=\d{4}-\d{2}-\d{2}$/.test(location.hash)) { const k = location.hash.slice(3); history.replaceState(null, '', location.pathname + location.search); setTimeout(() => window.openDay(k), 300); }
 
-const APPV = '0.14.6'; try { $('appv').textContent = '데이링크 ' + APPV; } catch (e) { }
+const APPV = '0.14.7'; try { $('appv').textContent = '데이링크 ' + APPV; } catch (e) { }
 const openU = u => { try { if (NV && NV.openUrl) return NV.openUrl(u); } catch (e) { } window.open(u, '_blank'); };
 function fnCall(path, body) { return new Promise((res, rej) => { const id = 'f' + (++cbn); cbs[id] = (e, j) => e ? rej(e) : res(j); NV.cloud(id, 'POST', '/functions/v1/' + path, JSON.stringify(body || {}), ''); }); }
 $('pvl').onclick = e => { e.preventDefault(); openU('https://miamte.github.io/memosticker/privacy/'); };
