@@ -7,14 +7,14 @@
 <meta name="description" content="일정과 메모를 PC, 맥, 갤럭시, 아이폰 어디서나 같은 구글 계정으로. Claude·ChatGPT 같은 AI와도 연결돼요.">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#f2f4f6">
+<meta name="theme-color" content="#1a1a1d">
 <link rel="manifest" href="app.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="데이링크">
 <script>/* 이 페이지에서 홈 화면에 추가했어도 아이콘을 누르면 앱으로 바로 */
 if (window.navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) location.replace('app/');</script>
 <style>
-:root{--bg:#f2f4f6;--card:#fff;--fill:#f2f4f6;--line:#e5e8eb;--ink:#191f28;--ink2:#4e5968;--sub:#8b95a1;--acc:#3182f6;--accD:#1b64da;--accL:#e8f3ff}
+:root{color-scheme:dark;--bg:#1a1a1d;--card:#26262a;--fill:#323237;--line:#3a3a40;--ink:#f4f1ea;--ink2:#cfcac0;--sub:#a9a59c;--acc:#ffd650;--accD:#f5c518;--accL:rgba(255,214,80,.14);--accInk:#2b2410}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
 a{color:inherit}
@@ -24,7 +24,7 @@ nav.top img{width:32px;height:32px}
 nav.top b{font-size:18px;letter-spacing:-.02em}
 nav.top .sp{flex:1}
 nav.top a.ln{font-size:14px;color:var(--ink2);text-decoration:none;padding:8px 12px;border-radius:10px}
-nav.top a.ln:hover{background:#e5e8eb}
+nav.top a.ln:hover{background:var(--card)}
 nav.top a.ln{white-space:nowrap}@media(max-width:520px){nav.top a.ln[href="#all"]{display:none}}
 
 .hero{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;padding:28px 0 8px}
@@ -32,9 +32,9 @@ nav.top a.ln{white-space:nowrap}@media(max-width:520px){nav.top a.ln[href="#all"
 h1{font-size:clamp(34px,6.4vw,56px);line-height:1.16;letter-spacing:-.035em;margin:0 0 14px;font-weight:800}
 .lead{color:var(--ink2);font-size:clamp(16px,2.2vw,19px);margin:0 0 26px;max-width:30em}
 
-.main{background:var(--card);border-radius:24px;padding:22px;max-width:460px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.main{background:var(--card);border-radius:24px;padding:22px;max-width:460px;border:1px solid var(--line)}
 .main .for{font-size:14px;color:var(--sub)}
-.big{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 8px;width:100%;min-height:56px;border-radius:16px;background:var(--acc);color:#fff;font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;transition:background .15s ease-out,transform .1s ease-out}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 8px;width:100%;min-height:56px;border-radius:16px;background:var(--acc);color:var(--accInk);font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;transition:background .15s ease-out,transform .1s ease-out}
 .big:hover{background:var(--accD)}
 .big:active{transform:scale(.98)}
 .big:focus-visible,.opt:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
@@ -48,7 +48,7 @@ h1{font-size:clamp(34px,6.4vw,56px);line-height:1.16;letter-spacing:-.035em;marg
 
 .phones{position:relative;height:440px;max-width:460px;margin:0 auto;width:100%}
 @media(min-width:860px){.phones{height:560px}}
-.ph{position:absolute;width:56%;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(25,31,40,.16),0 0 0 6px #fff}
+.ph{position:absolute;width:56%;border-radius:30px;overflow:hidden;background:#111;box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 6px #0e0e10,0 0 0 7px #3a3a40}
 .ph img{display:block;width:100%;height:auto}
 .ph.a{left:2%;top:0;z-index:2}
 .ph.b{right:2%;top:56px}
@@ -74,10 +74,13 @@ h2{font-size:clamp(24px,3.6vw,32px);letter-spacing:-.03em;margin:0 0 8px;line-he
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}
 .opt{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--card);border-radius:18px;padding:18px;min-height:112px;border:2px solid transparent;transition:border-color .15s ease-out}
-.opt:hover{border-color:var(--line)}
+.opt:hover{border-color:#55555c}
 .opt svg{width:26px;height:26px;color:var(--ink);margin-bottom:8px}
 .opt b{font-size:16px}
 .opt span{font-size:13px;color:var(--sub)}
+::selection{background:rgba(255,214,80,.35)}
+html{scrollbar-color:#4a4a50 transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:#4a4a50;border-radius:6px}::-webkit-scrollbar-track{background:transparent}
 .opt.me{border-color:var(--acc)}
 .opt.me svg{color:var(--acc)}
 
@@ -85,7 +88,7 @@ h2{font-size:clamp(24px,3.6vw,32px);letter-spacing:-.03em;margin:0 0 8px;line-he
 @media(min-width:760px){.feat{grid-template-columns:1fr 1fr;column-gap:40px}}
 .f{padding:16px 0;border-bottom:1px solid var(--line)}
 .f b{display:block;font-size:16px}
-.f p{margin:2px 0 0;color:var(--sub);font-size:14px}
+.f p{margin:2px 0 0;color:var(--ink2);font-size:14px}
 @media(min-width:760px){.f:nth-last-child(-n+2){border-bottom:0}}
 @media(max-width:759px){.f:last-child{border-bottom:0}}
 
