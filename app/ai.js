@@ -1,4 +1,4 @@
-// 메모 스티커 AI 정리 — 사용자가 고른 AI(내 키)로 공지·메모를 일정/할 일/메모로 나눔.
+// 데이링크 AI 정리 — 사용자가 고른 AI(내 키)로 공지·메모를 일정/할 일/메모로 나눔. 한 줄 입력 보조와 메모 번역도.
 // PC(main.js)와 폰(WebView) 양쪽에서 씀. HTTP 요청 자체는 부르는 쪽이 보냄 (키는 기기 밖으로 우리 서버를 거치지 않음).
 (function (root, f) { if (typeof module === 'object' && module.exports) module.exports = f(); else root.AI = f(); })(this, function () {
   const TYPES = ['수업', '시험', '과제', '촬영', '업로드', '합주', '공연', '약속', '개인', '기타'];
@@ -36,17 +36,53 @@ ${String(text).slice(0, 6000)}
 """`;
   }
 
-  // 요청 만들기: { url, headers, body(문자열) }
-  function request(provider, key, model, text, now) {
+  // 한 줄 입력이 규칙으로 애매할 때: 일정 하나만 읽기
+  function prompt1(text, now) {
+    now = now || new Date();
+    return `한 줄로 쓴 일정을 읽어서 JSON 하나로 바꿔. 사투리, 줄임말, 구어체, 오타, 영어도 있을 수 있어.
+오늘은 ${dkey(now)} (${DOW[now.getDay()]}요일), 지금 시각은 ${pad(now.getHours())}:${pad(now.getMinutes())}이야.
+- date: 실제 날짜 YYYY-MM-DD. 날짜 말이 없으면 "".
+- end: 여러 날이면 끝 날짜, 아니면 "".
+- time/endTime: 24시간 "HH:MM". 시간 말이 없으면 "". 오전/오후 말이 없으면 상식대로 (예: "3시 회의"는 15:00, "새벽 5시"는 05:00, "밤 12시 마감"은 23:59).
+- title: 날짜·시간 말을 뺀 일정 이름. 짧게. 글에 없는 말은 지어내지 마.
+- type: ${TYPES.join(', ')} 중 하나, 애매하면 "".
+- 일정이 여러 개면 가장 앞의 것 하나만.
+JSON만 출력해. 형식: {"title":"","date":"","end":"","time":"","endTime":"","type":""}
+
+글: ${String(text).slice(0, 300)}`;
+  }
+  function item1(raw) {
+    let s = String(raw || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '');
+    const a = s.indexOf('{'), b = s.lastIndexOf('}'); if (a >= 0 && b > a) s = s.slice(a, b + 1);
+    let x; try { x = JSON.parse(s); } catch (e) { throw new Error('AI가 이해할 수 없는 답을 줬어요.'); }
+    if (Array.isArray(x.items)) x = x.items[0] || {};
+    const date = isD(x.date) ? x.date : '';
+    return { title: String(x.title || '').trim().slice(0, 120), date, end: date && isD(x.end) && x.end > date ? x.end : '', time: isT(x.time) ? x.time : '', endTime: isT(x.endTime) ? x.endTime : '', type: TYPES.includes(x.type) ? x.type : '' };
+  }
+  // 메모 번역
+  const LANGS = { ko: '한국어', en: 'English', ja: '日本語', 'zh-CN': '简体中文', es: 'Español', fr: 'Français', de: 'Deutsch', vi: 'Tiếng Việt' };
+  function promptTr(text, to) {
+    return `Translate the text below into ${LANGS[to] || to}. Keep line breaks, lists, emoji, links, numbers and names as they are. If it is already in that language, return it unchanged. Output only the translation, nothing else.
+
+<text>
+${String(text).slice(0, 8000)}
+</text>`;
+  }
+  const plain = raw => String(raw || '').trim().replace(/^```[a-z]*\s*/i, '').replace(/```\s*$/, '').replace(/^<text>\s*|\s*<\/text>$/g, '').trim();
+
+  // 요청 만들기: { url, headers, body(문자열) }. opt.prompt 로 다른 질문, opt.json=false 면 글로 받음
+  function request(provider, key, model, text, now, opt) {
     const P = PROVIDERS[provider]; if (!P) throw new Error('AI를 골라 주세요');
-    const m = (model || '').trim() || P.model, p = prompt(text, now);
+    opt = opt || {};
+    const m = (model || '').trim() || P.model, p = opt.prompt || prompt(text, now), js = opt.json !== false;
     if (provider === 'gemini') return { url: `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`, headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: p }] }], generationConfig: { temperature: 0.2, responseMimeType: 'application/json' } }) };
+      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: p }] }], generationConfig: js ? { temperature: 0.2, responseMimeType: 'application/json' } : { temperature: 0.2 } }) };
     if (provider === 'claude') return { url: 'https://api.anthropic.com/v1/messages', headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: m, max_tokens: 2000, temperature: 0.2, messages: [{ role: 'user', content: p }] }) };
+      body: JSON.stringify({ model: m, max_tokens: js ? 2000 : 4000, temperature: 0.2, messages: [{ role: 'user', content: p }] }) };
     const url = provider === 'groq' ? 'https://api.groq.com/openai/v1/chat/completions' : 'https://api.openai.com/v1/chat/completions';
+    const msg = [{ role: 'user', content: p }];
     return { url, headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: m, messages: [{ role: 'user', content: p }], response_format: { type: 'json_object' } }) };
+      body: JSON.stringify(js ? { model: m, messages: msg, response_format: { type: 'json_object' } } : { model: m, messages: msg }) };
   }
 
   // 응답 본문(JSON) → 글자
@@ -81,5 +117,5 @@ ${String(text).slice(0, 6000)}
       return it;
     }).filter(x => x.title);
   }
-  return { PROVIDERS, HOSTS, TYPES, prompt, request, textOf, errorOf, items };
+  return { PROVIDERS, HOSTS, TYPES, LANGS, prompt, prompt1, promptTr, request, textOf, errorOf, items, item1, plain };
 });

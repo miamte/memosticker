@@ -1000,6 +1000,50 @@ html{scrollbar-width:thin}
 .row.ext .ck{background:none!important;border:0!important;font-size:16px}
 :root[data-theme=pixel] #cac button{border-radius:0}
 </style>
+<style>
+.pv .cp.aiq{background:color-mix(in srgb,#8b7cf6 22%,var(--card2));color:var(--ink)}
+.pv .hint.aiq{font-size:12px}
+#qf .go.busy{opacity:.75}
+</style>
+<style>
+.mtr{margin:8px 0 12px;padding:12px 14px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
+.mtrh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.mtrh b{flex:1;font-size:13px;color:var(--sub);font-weight:700}
+.mtrh .x{width:30px;height:30px;font-size:14px}
+.mtrt{white-space:pre-wrap;font-size:15px;line-height:1.55;color:var(--ink);max-height:34vh;overflow:auto;word-break:break-word}
+.mtr.busy .mtrt{min-height:44px;border-radius:8px;background:linear-gradient(90deg,var(--card2),color-mix(in srgb,var(--ink) 7%,var(--card2)),var(--card2));background-size:200% 100%;animation:mtrsk 1.2s linear infinite}
+@keyframes mtrsk{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.mtr.busy .mtrt{animation:none}}
+.sh .bt.mtrb{margin-top:10px}.sh .bt.mtrb button{min-height:40px;font-size:14px;background:var(--card)}.sh .bt.mtrb .pri{background:var(--acc)}
+.mtr.busy .mtrb{opacity:.4;pointer-events:none}
+</style>
+<style>
+.grit{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);width:100%;text-align:left;color:inherit;background:none}
+.grit .ge{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px;flex:none;background:color-mix(in srgb,var(--gc) 26%,transparent)}
+.grit .gm{flex:1;min-width:0}.grit .gm b{display:block;font-size:15px}.grit .gm small{color:var(--sub);font-size:12.5px}
+.grit .gbt{display:flex;gap:6px}.grit .gbt button{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:13px;color:var(--ink)}
+.grit .gbt button.pri{background:var(--acc);color:#1d1d1f;border-color:transparent}
+.grit svg{width:18px;height:18px;color:var(--sub);transition:transform .15s ease-out}.grit[aria-expanded=true] svg{transform:rotate(90deg)}
+.grdet{padding:2px 0 12px 54px}
+.grdet .mem{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:14px}
+.grdet .mem span{flex:1}.grdet .mem small{color:var(--sub);font-size:12px}
+.grdet .mem button{min-height:32px;padding:0 10px;border-radius:9px;border:1px solid var(--line);font-size:12px;color:var(--sub)}
+.grdet .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.grdet .acts button{min-height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ink)}
+.grdet .acts button.dang{color:var(--late)}.grdet .acts button.arm{background:var(--late);color:#fff;border-color:transparent}
+.grnew{width:100%;min-height:46px;margin-top:8px;border-radius:12px;border:1px dashed var(--line);font-weight:700;font-size:14px;color:var(--ink)}
+.grform{margin-top:10px;padding:12px;border-radius:14px;background:var(--card2)}
+#grg .grform .fi{background:var(--card);border:1px solid var(--line)}.grform .gre{flex:none!important;width:58px;text-align:center;font-size:20px;padding:0}
+.grpal{display:flex;gap:10px;margin-top:10px}
+.grpal button{width:32px;height:32px;border-radius:50%;background:var(--c);border:2px solid transparent;box-shadow:inset 0 0 0 2px var(--card2)}
+.grpal button[aria-checked=true]{border-color:var(--ink)}
+.grfr{display:flex;flex-wrap:wrap;gap:6px}
+.grfr button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink);background:var(--card)}
+#grg .grfr button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:transparent}
+.grfr button[aria-pressed=true]::before{content:'✓ '}
+.grbt{display:flex;gap:8px;margin-top:12px}.grbt button{flex:1;min-height:44px;border-radius:12px;font-weight:700;background:var(--card);color:var(--ink)}
+.grbt button.pri{background:var(--acc);color:#1d1d1f}
+:root[data-theme=pixel] .grit .ge,:root[data-theme=pixel] .grpal button,:root[data-theme=pixel] .grfr button,:root[data-theme=pixel] .grnew,:root[data-theme=pixel] .grform{border-radius:0}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1063,10 +1107,22 @@ html{scrollbar-width:thin}
   <div class="grp"><b>친구 목록</b>
   <div id="frl"></div>
   <div class="small">일정 끝에 <b>@이름</b>을 붙이면 친구 달력에도 같이 생겨요.</div></div>
+   <div class="grp" id="grg"><b>모임</b>
+   <div id="grl"></div>
+   <button type="button" class="grnew" id="grnew">＋ 모임 만들기</button>
+   <div class="grform" id="grf" hidden>
+     <div class="irow"><input class="fi gre" id="gre" maxlength="4" value="🎸" aria-label="모임 이모지"><input class="fi" id="grn" maxlength="20" placeholder="모임 이름 (예: 밴드)" autocomplete="off" aria-label="모임 이름"></div>
+     <div class="grpal" id="grc" role="radiogroup" aria-label="모임 색"></div>
+     <div class="small" style="margin:10px 0 6px">초대할 친구</div>
+     <div class="grfr" id="grfr"></div>
+     <div class="grbt"><button type="button" id="grx">취소</button><button type="button" class="pri" id="grs">만들기</button></div>
+     <div class="small" id="grm" style="margin:6px 0 0"></div>
+   </div>
+   <div class="small">일정 끝에 <b>#모임이름</b>을 붙이면 모임 사람 모두의 달력에 생겨요.</div></div>
   </div></div>
   <div class="stab" data-s="ai">
   <div class="grp"><b>AI 정리 <span class="small">선택 · 내 키 사용</span></b>
-  <div class="small" style="margin:0 0 4px">긴 공지를 붙여 넣으면 일정·할 일·메모로 나눠 줘요.</div>
+  <div class="small" style="margin:0 0 4px">긴 공지를 붙여 넣으면 일정·할 일·메모로 나눠 줘요. 한 줄 입력이 애매할 때 다시 읽기, 메모 번역에도 같은 키를 써요.</div>
   <select id="aip" aria-label="AI 고르기"><option value="">사용 안 함</option></select>
   <input class="fi" id="aik" type="password" autocomplete="off" placeholder="API 키">
   <input class="fi" id="aimd" type="text" autocomplete="off" placeholder="모델 (비워 두면 기본값)">
@@ -1176,84 +1232,197 @@ html{scrollbar-width:thin}
 </div></div>
 <div id="dropbar" hidden></div>
 <div class="sh" id="sheet" hidden><div class="p">
-  <div class="shh"><button class="lnk" id="mpin" aria-pressed="false">📌 고정</button><span style="flex:1"></span><button class="lnk dang" id="mdel" style="color:var(--late)">삭제</button><button class="x" id="mx" aria-label="닫기">✕</button></div>
+  <div class="shh"><button class="lnk" id="mpin" aria-pressed="false">📌 고정</button><button class="lnk" id="mtrb" type="button">🌐 번역</button><span style="flex:1"></span><button class="lnk dang" id="mdel" style="color:var(--late)">삭제</button><button class="x" id="mx" aria-label="닫기">✕</button></div>
   <input class="fi" id="mtt" maxlength="60" autocomplete="off" placeholder="제목 (메모 아래에 보여요)" aria-label="메모 제목">
   <textarea id="mt" aria-label="메모 내용" placeholder="메모를 적어 주세요"></textarea>
+  <div class="mtr" id="mtr" hidden><div class="mtrh"><b id="mtrl">번역</b><button class="x" id="mtrx" type="button" aria-label="번역 닫기">✕</button></div><div class="mtrt" id="mtrt"></div><div class="bt mtrb"><button type="button" id="mtra">아래에 붙이기</button><button type="button" class="pri" id="mtrr">이걸로 바꾸기</button></div></div>
   <div class="sw" id="sw"></div>
   <select id="mf" aria-label="폴더" style="width:100%;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card2);padding:0 12px;font-size:16px;color:inherit;margin-bottom:12px"><option value="">폴더 없음</option></select>
   <div class="bt"><button id="mc">닫기</button><button class="pri" id="ms">저장</button></div>
 </div></div>
 <script>
-/* NLP: 데스크톱 앱과 같은 한국어 일정 해석기 */
+/* 말로 쓴 일정 읽기: "내일 오후 3시 합주", "12/8~12/10 시험", "다음주 금 7시반 약속", "낼 새벽 다섯시쯤", "tomorrow 3pm"
+   PC(nlp.js)와 폰·웹(index.html 안에 같은 코드)이 같이 씀. 고치면 둘 다 바꿀 것.
+   parse() 결과의 unsure=true 는 "규칙으로 확실히 못 읽었다"는 뜻. AI 키가 있으면 그때만 AI에게 다시 물어봄. */
 (function (root) {
   const pad = n => String(n).padStart(2, '0');
   const key = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const day0 = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
   const add = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
   const WD = { 일: 0, 월: 1, 화: 2, 수: 3, 목: 4, 금: 5, 토: 6 };
-  const TYPE_HINT = { 시험: ['시험', '중간고사', '기말고사', '퀴즈', '테스트'], 과제: ['과제', '레포트', '리포트', '제출', '숙제'], 약속: ['약속', '만남', '저녁', '점심', '모임', '미팅', '회의'], 수업: ['수업', '강의'], 촬영: ['촬영'], 업로드: ['업로드'], 합주: ['합주'], 공연: ['공연', '콘서트'] };
-  function yearFix(d, now) { return d < add(day0(now), -60) ? new Date(d.getFullYear() + 1, d.getMonth(), d.getDate()) : d; }
+  const EWD = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
+  const EMON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+  const TYPES = ['수업', '시험', '과제', '촬영', '업로드', '합주', '공연', '약속'];
+  const TYPE_HINT = { 시험: ['시험', '중간고사', '기말고사', '퀴즈', '테스트', 'exam', 'quiz', 'test'], 과제: ['과제', '레포트', '리포트', '제출', '숙제', 'homework', 'assignment', 'report'], 약속: ['약속', '만남', '저녁', '점심', '모임', '미팅', '회의', '회식', 'meeting', 'dinner', 'lunch'], 수업: ['수업', '강의', 'class', 'lecture'], 촬영: ['촬영'], 업로드: ['업로드'], 합주: ['합주'], 공연: ['공연', '콘서트', 'concert'] };
+
   const KDAY = { 하루: 1, 이틀: 2, 사흘: 3, 나흘: 4, 닷새: 5, 엿새: 6, 이레: 7, 열흘: 10, 보름: 15 };
-  const NUMW = { 한: 1, 두: 2, 세: 3, 네: 4, 다섯: 5, 여섯: 6, 일곱: 7, 여덟: 8, 아홉: 9, 열: 10 };
+  const NUMW = { 한: 1, 두: 2, 세: 3, 네: 4, 다섯: 5, 여섯: 6, 일곱: 7, 여덟: 8, 아홉: 9, 열: 10, 열한: 11, 열두: 12 };
+  const SINO = { 일: 1, 이: 2, 삼: 3, 사: 4, 오: 5, 육: 6, 칠: 7, 팔: 8, 구: 9 };
   const ORD = { 첫: 1, 첫째: 1, 첫번째: 1, 둘째: 2, 두번째: 2, 셋째: 3, 세번째: 3, 넷째: 4, 네번째: 4, 다섯째: 5, 다섯번째: 5 };
   const numOf = x => /^\d+$/.test(x) ? +x : (NUMW[x] || 0);
+  // "삼십" "십오" "이십오" → 숫자
+  const sinoOf = x => { if (/^\d+$/.test(x)) return +x; const m = String(x).match(/^([일이삼사오육칠팔구])?(십)?([일이삼사오육칠팔구])?$/); if (!m || (!m[2] && !m[3] && !m[1])) return -1; if (!m[2]) return SINO[m[1]] || -1; return (m[1] ? SINO[m[1]] : 1) * 10 + (m[3] ? SINO[m[3]] : 0); };
   const addMon = (d, n, day) => { const y = d.getFullYear(), m = d.getMonth() + n, last = new Date(y, m + 1, 0).getDate(); return new Date(y, m, Math.min(day, last)); };
   const monOff = w => { w = (w || '').replace(/\s/g, ''); return /다다음/.test(w) ? 2 : /다음|담/.test(w) ? 1 : /지난|저번/.test(w) ? -1 : 0; };
   const MON = '(이번\\s*달|다음\\s*달|담달|다다음\\s*달)';
+  const YO = '(?:요일|욜)?(?:날|에)?';
+  const nextWd = (now, w, wk) => {
+    const t = day0(now);
+    if (!wk) return add(t, (w - t.getDay() + 7) % 7);
+    const mon = add(t, -((t.getDay() + 6) % 7)); const off = /이번|this/.test(wk) ? 0 : /다다음|다담/.test(wk) ? 14 : /지난|저번|last/.test(wk) ? -7 : 7;
+    return add(mon, off + (w + 6) % 7);
+  };
+  const fixed = (now, mo, d) => yearFix(new Date(now.getFullYear(), mo, d), now);
+
+  // 날짜 한 개를 읽는 규칙들. 각 규칙: [정규식, (m, now) => Date]. 같은 위치면 더 긴 쪽이 이김
   const DATE_RULES = [
     [/(\d{4})[./-](\d{1,2})[./-](\d{1,2})/, m => new Date(+m[1], +m[2] - 1, +m[3])],
-    [/(\d{1,2})\s*월\s*(\d{1,2})\s*일?/, (m, now) => yearFix(new Date(now.getFullYear(), +m[1] - 1, +m[2]), now)],
-    [/(?<![\d:])(\d{1,2})[/.](\d{1,2})(?![\d:])/, (m, now) => yearFix(new Date(now.getFullYear(), +m[1] - 1, +m[2]), now)],
-    [/오늘/, (m, now) => day0(now)], [/내일|낼/, (m, now) => add(day0(now), 1)], [/모레/, (m, now) => add(day0(now), 2)], [/글피/, (m, now) => add(day0(now), 3)],
+    [/(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일(?:날)?/, m => new Date(+m[1], +m[2] - 1, +m[3])],
+    [/(\d{1,2})\s*월\s*(\d{1,2})\s*일?(?:날)?/, (m, now) => fixed(now, +m[1] - 1, +m[2])],
+    [/(\d{1,2})\s*월\s*(초|중순|말)/, (m, now) => { const f = fixed(now, +m[1] - 1, 1); return m[2] === '말' ? new Date(f.getFullYear(), f.getMonth() + 1, 0) : m[2] === '중순' ? add(f, 14) : f; }],
+    [/(?<![\d:])(\d{1,2})[/.](\d{1,2})(?![\d:])/, (m, now) => fixed(now, +m[1] - 1, +m[2])],
+    [/오늘|금일/, (m, now) => day0(now)], [/내일|낼|명일/, (m, now) => add(day0(now), 1)], [/모레|모래/, (m, now) => add(day0(now), 2)], [/글피/, (m, now) => add(day0(now), 3)],
+    [/(?:내일|낼)\s*모레/, (m, now) => add(day0(now), 2)], [/어제|어저께/, (m, now) => add(day0(now), -1)],
+    [/크리스마스\s*이브/, (m, now) => fixed(now, 11, 24)], [/크리스마스|성탄절/, (m, now) => fixed(now, 11, 25)], [/새해\s*첫\s*날|신정/, (m, now) => fixed(now, 0, 1)],
+    [/발렌타인\s*데이|밸런타인\s*데이/, (m, now) => fixed(now, 1, 14)], [/화이트\s*데이/, (m, now) => fixed(now, 2, 14)], [/빼빼로\s*데이/, (m, now) => fixed(now, 10, 11)],
     [/(하루|이틀|사흘|나흘|닷새|엿새|이레|열흘|보름)\s*(뒤|후|있다가|지나서)/, (m, now) => add(day0(now), KDAY[m[1]])],
-    [/일\s*주일\s*(뒤|후)/, (m, now) => add(day0(now), 7)],
-    [/(\d{1,3}|한|두|세|네|다섯|여섯|일곱|여덟|아홉|열)\s*(일|주일|주|달|개월)\s*(뒤|후)/, (m, now) => { const n = numOf(m[1]), u = m[2]; if (u === '일') return add(day0(now), n); if (u === '주' || u === '주일') return add(day0(now), n * 7); return addMon(day0(now), n, now.getDate()); }],
-    [new RegExp(MON + '\\s*(첫\\s*째|첫\\s*번째|첫|둘\\s*째|두\\s*번째|셋\\s*째|세\\s*번째|넷\\s*째|네\\s*번째|다섯\\s*째|다섯\\s*번째|마지막)?\\s*(?:주\\s*)?([월화수목금토일])(?:요일)?(?![가-힣])'), (m, now) => {
+    [/일\s*주일\s*(뒤|후|있다가)/, (m, now) => add(day0(now), 7)],
+    [/(\d{1,3}|한|두|세|네|다섯|여섯|일곱|여덟|아홉|열)\s*(일|주일|주|달|개월)\s*(뒤|후|있다가)/, (m, now) => { const n = numOf(m[1]), u = m[2]; if (u === '일') return add(day0(now), n); if (u === '주' || u === '주일') return add(day0(now), 7 * n); return addMon(day0(now), n, now.getDate()); }],
+    [new RegExp(MON + '\\s*(첫\\s*째|첫\\s*번째|첫|둘\\s*째|두\\s*번째|셋\\s*째|세\\s*번째|넷\\s*째|네\\s*번째|다섯\\s*째|다섯\\s*번째|마지막)?\\s*(?:주\\s*)?([월화수목금토일])' + YO), (m, now) => {
       const f = addMon(day0(now), monOff(m[1]), 1), w = WD[m[3]], o = (m[2] || '').replace(/\s/g, '');
       if (o === '마지막') { const l = new Date(f.getFullYear(), f.getMonth() + 1, 0); return add(l, -((l.getDay() - w + 7) % 7)); }
       return add(f, (w - f.getDay() + 7) % 7 + 7 * ((ORD[o] || 1) - 1));
     }],
-    [new RegExp(MON + '\\s*(\\d{1,2})\\s*일'), (m, now) => addMon(day0(now), monOff(m[1]), +m[2])],
+    [new RegExp(MON + '\\s*(\\d{1,2})\\s*일(?:날)?'), (m, now) => addMon(day0(now), monOff(m[1]), +m[2])],
     [new RegExp(MON + '\\s*(초|중순|말|첫\\s*날|마지막\\s*날)?'), (m, now) => { const f = addMon(day0(now), monOff(m[1]), 1), p = (m[2] || '').replace(/\s/g, ''); if (p === '말' || p === '마지막날') return new Date(f.getFullYear(), f.getMonth() + 1, 0); if (p === '중순') return add(f, 14); return f; }],
     [/월말/, (m, now) => new Date(now.getFullYear(), now.getMonth() + 1, 0)],
-    [/(이번|다다음|다음|담)?\s*(?:주\s*)?주\s*말/, (m, now) => { const t = day0(now), wk = m[1] || ''; const off = wk === '다다음' ? 14 : /다음|담/.test(wk) ? 7 : 0; return add(t, (6 - t.getDay() + 7) % 7 + off); }],
-    [/(이번\s*주|다다음\s*주|다음\s*주|담주)?\s*(?<![가-힣])([월화수목금토일])(?:요일)?(?![가-힣])/, (m, now) => {
-      const t = day0(now), w = WD[m[2]], wk = (m[1] || '').replace(/\s/g, '');
-      if (!wk) return add(t, (w - t.getDay() + 7) % 7);
-      const mon = add(t, -((t.getDay() + 6) % 7)); const off = wk === '이번주' ? 0 : wk === '다다음주' ? 14 : 7;
-      return add(mon, off + (w + 6) % 7);
-    }],
-    [/(다다음\s*주|다음\s*주|담주)(?!\s*(말|주말|[월화수목금토일]))/, (m, now) => { const t = day0(now), mon = add(t, -((t.getDay() + 6) % 7)); return add(mon, /다다음/.test(m[1]) ? 14 : 7); }],
-    [/(?<![\d/.:~-])(\d{1,2})\s*일(?![가-힣])/, (m, now) => { let d = new Date(now.getFullYear(), now.getMonth(), +m[1]); if (d < day0(now)) d = new Date(now.getFullYear(), now.getMonth() + 1, +m[1]); return d; }]
+    [/(이번|다다음|다담|다음|담)?\s*(?:주\s*)?주\s*말/, (m, now) => { const t = day0(now), wk = m[1] || ''; const off = /다다음|다담/.test(wk) ? 14 : /다음|담/.test(wk) ? 7 : 0; return add(t, (6 - t.getDay() + 7) % 7 + off); }],
+    [new RegExp('(이번\\s*주|다다음\\s*주|다담\\s*주|다음\\s*주|담\\s*주|지난\\s*주|저번\\s*주)?\\s*(?<![가-힣])([월화수목금토일])' + YO + '(?![가-힣])'), (m, now) => nextWd(now, WD[m[2]], (m[1] || '').replace(/\s/g, ''))],
+    [/(다다음\s*주|다담\s*주|다음\s*주|담\s*주)(?!\s*(말|주말|[월화수목금토일]))/, (m, now) => { const t = day0(now), mon = add(t, -((t.getDay() + 6) % 7)); return add(mon, /다다음|다담/.test(m[1]) ? 14 : 7); }],
+    [/(?<![\d/.:~-])(\d{1,2})\s*일(?:날)?(?![가-힣])/, (m, now) => { let d = new Date(now.getFullYear(), now.getMonth(), +m[1]); if (d < day0(now)) d = new Date(now.getFullYear(), now.getMonth() + 1, +m[1]); return d; }],
+    // English basics
+    [/\b(today|tonight)\b/i, (m, now) => day0(now)], [/\b(tomorrow|tmrw?|tmr)\b/i, (m, now) => add(day0(now), 1)],
+    [/\b(?:(this|next)\s+)?(sun|mon|tue|wed|thu|fri|sat)[a-z]*\b/i, (m, now) => nextWd(now, EWD[m[2].toLowerCase()], m[1] ? (m[1].toLowerCase() === 'next' ? '다음' : '이번') : '')],
+    [/\bnext\s+week\b/i, (m, now) => { const t = day0(now); return add(add(t, -((t.getDay() + 6) % 7)), 7); }],
+    [/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b/i, (m, now) => fixed(now, EMON[m[1].toLowerCase()], +m[2])],
+    [/\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b/i, (m, now) => fixed(now, EMON[m[2].toLowerCase()], +m[1])],
+    [/\bin\s+(\d{1,2})\s+days?\b/i, (m, now) => add(day0(now), +m[1])]
   ];
+  function yearFix(d, now) { return d < add(day0(now), -60) ? new Date(d.getFullYear() + 1, d.getMonth(), d.getDate()) : d; }
+
   function findDate(s, now) { let best = null; for (const [re, fn] of DATE_RULES) { const m = s.match(re); if (m && (!best || m.index < best.idx || (m.index === best.idx && m[0].length > best.len))) best = { idx: m.index, len: m[0].length, d: fn(m, now) }; } return best; }
-  const TIME_RE = /(오전|오후|아침|낮|저녁|밤|새벽)?\s*(\d{1,2})\s*시\s*(반|(\d{1,2})\s*분)?|(?<![\d/.])(\d{1,2}):(\d{2})(?![\d/])|정오|자정/;
+
+  // 시간: "오후 3시 반", "아침 오전 5시", "다섯시쯤", "15:30", "3:30pm", "3pm", "정오"
+  const AP = '(?:오전|오후|아침|낮|점심|저녁|밤|새벽)';
+  const HW = '(\\d{1,2}|열두|열한|열|한|두|세|네|다섯|여섯|일곱|여덟|아홉)';
+  const FUZ = '(?:\\s*(?:쯤|경|즈음|무렵|정각|께))?';
+  const TIME_RE = new RegExp(
+    '(' + AP + '(?:\\s*' + AP + ')?)?\\s*' + HW + '\\s*시(?![간작험청])\\s*(반|(\\d{1,2}|[일이삼사오육칠팔구십]{1,3})\\s*분)?' + FUZ +
+    '|(' + AP + ')?\\s*(?<![\\d/.])(\\d{1,2}):(\\d{2})(?![\\d/])\\s*(am|pm|a\\.m\\.|p\\.m\\.)?' + FUZ +
+    '|(?<![\\d:])\\b(\\d{1,2})\\s*(am|pm|a\\.m\\.|p\\.m\\.)(?![a-z])' +
+    '|\\bat\\s+(\\d{1,2})(?![\\d:])\\b' +
+    '|정오|자정|\\bnoon\\b|\\bmidnight\\b', 'i');
   function readTime(m) {
-    if (m[0] === '정오') return '12:00'; if (m[0] === '자정') return '00:00';
-    let h, mi; if (m[5] != null) { h = +m[5]; mi = +m[6]; } else { h = +m[2]; mi = m[3] === '반' ? 30 : m[4] ? +m[4] : 0; const ap = m[1] || '';
-      if (/오후|저녁|밤/.test(ap) && h < 12) h += 12; else if (/오전|아침|새벽/.test(ap) && h === 12) h = 0; else if (!ap && h >= 1 && h <= 7) h += 12; }
-    return h > 23 || mi > 59 ? '' : pad(h) + ':' + pad(mi);
+    const w = m[0].toLowerCase();
+    if (w === '정오' || w === 'noon') return '12:00'; if (w === '자정' || w === 'midnight') return '00:00';
+    let h, mi = 0, ap = '', en = '';
+    if (m[2] != null) { ap = m[1] || ''; h = numOf(m[2]); mi = m[3] === '반' ? 30 : m[4] ? sinoOf(m[4]) : 0; }
+    else if (m[6] != null) { ap = m[5] || ''; h = +m[6]; mi = +m[7]; en = (m[8] || '').toLowerCase(); }
+    else if (m[9] != null) { h = +m[9]; en = m[10].toLowerCase(); }
+    else if (m[11] != null) { h = +m[11]; }
+    if (en) { if (/^p/.test(en) && h < 12) h += 12; else if (/^a/.test(en) && h === 12) h = 0; }
+    else if (/밤/.test(ap) && h === 12) { h = 23; mi = 59; } // "밤 12시 마감" = 그날 끝
+    else if (/오후|저녁|밤/.test(ap) && h < 12) h += 12;
+    else if (/낮|점심/.test(ap) && h <= 7) h += 12;
+    else if (/오전|아침|새벽/.test(ap) && h === 12) h = 0;
+    else if (!ap && h >= 1 && h <= 7) h += 12; // "3시 합주"는 보통 오후
+    if (!(h >= 0 && h <= 23) || !(mi >= 0 && mi <= 59)) return '';
+    return pad(h) + ':' + pad(mi);
   }
+  // "2시간 뒤", "30분 있다가", "한 시간 반 후"
+  const REL_RE = /(\d{1,2}|한|두|세|네|다섯|여섯|일곱|여덟|아홉|열)\s*시간\s*(반)?\s*(뒤|후|있다가|이따가?)|(\d{1,3})\s*분\s*(뒤|후|있다가|이따가?)|\bin\s+(\d{1,3})\s*(min(?:ute)?s?|hours?|hrs?)\b/i;
+
+  // 규칙으로 못 읽었을 때 남는 흔적들 → 애매함 표시
+  const LEFT_RE = /(오전|오후|새벽|이따|나중에|언제|쯤|정각|요일|\d+\s*(시|분|일|월|주|am|pm)\b|\d+\s*(시|분)(?![가-힣]))/i;
+  const MULTI_RE = /(그리고|그 다음|끝나고|하고 나서|및|\band\b|\bthen\b)/i;
+
   function parse(text, now) {
-    now = now || new Date(); let s = ' ' + String(text || '') + ' ';
-    const cut = (i, l) => { s = s.slice(0, i) + ' ' + s.slice(i + l); };
+    now = now || new Date();
+    let s = ' ' + String(text || '') + ' ';
+    const cut = (idx, len) => { s = s.slice(0, idx) + ' ' + s.slice(idx + len); };
     let start = null, end = null, time = '', endTime = '';
-    const d1 = findDate(s, now);
-    if (d1) { start = d1.d; const rest = s.slice(d1.idx + d1.len), sep = rest.match(/^\s*(~|부터|-|–)\s*/);
-      if (sep) { const r2 = rest.slice(sep[0].length), bare = r2.match(/^(\d{1,2})\s*일?(?![\d/.:시])/); let d2 = null, l2 = 0; const f = findDate(' ' + r2, now);
-        if (f && f.idx <= 1) { d2 = f.d; l2 = f.len + f.idx - 1; } else if (bare) { d2 = new Date(start.getFullYear(), start.getMonth(), +bare[1]); if (d2 < start) d2 = new Date(start.getFullYear(), start.getMonth() + 1, +bare[1]); l2 = bare[0].length; }
-        if (d2 && d2 > start) { end = d2; const tail = r2.slice(l2).match(/^\s*까지/); cut(d1.idx, d1.len + sep[0].length + l2 + (tail ? tail[0].length : 0)); } else cut(d1.idx, d1.len);
-      } else cut(d1.idx, d1.len); }
-    const t1 = s.match(TIME_RE);
-    if (t1) { time = readTime(t1); const after = s.slice(t1.index + t1[0].length), sep = after.match(/^\s*(~|-|부터)\s*/); let used = t1[0].length;
-      if (sep) { const t2 = after.slice(sep[0].length).match(TIME_RE); if (t2 && t2.index === 0) { endTime = readTime(t2); if (!t2[1] && time >= '12:00' && endTime < time && +endTime.slice(0, 2) + 12 <= 23) endTime = pad(+endTime.slice(0, 2) + 12) + endTime.slice(2); used += sep[0].length + t2[0].length; } }
-      cut(t1.index, used); }
-    const title = s.replace(/\s*(에|에서|까지|부터)\s+/g, ' ').replace(/\s+/g, ' ').trim();
-    let type = ''; for (const [t, w] of Object.entries(TYPE_HINT)) if (w.some(x => title.includes(x))) { type = t; break; }
-    return { title: title || type, start: start ? key(start) : key(now), end: end ? key(end) : null, time, endTime, type, hasDate: !!start };
+    const why = [];
+    // 상대 시간 먼저: "2시간 뒤 회의"
+    const rl = s.match(REL_RE);
+    if (rl) {
+      let mins = 0;
+      if (rl[1] != null) mins = numOf(rl[1]) * 60 + (rl[2] ? 30 : 0);
+      else if (rl[4] != null) mins = +rl[4];
+      else mins = +rl[6] * (/^h/i.test(rl[7]) ? 60 : 1);
+      const t = new Date(now.getTime() + mins * 60000); t.setMinutes(Math.round(t.getMinutes() / 5) * 5, 0, 0);
+      start = day0(t); time = pad(t.getHours()) + ':' + pad(t.getMinutes()); cut(rl.index, rl[0].length);
+    }
+    // 기간: A ~ B / A부터 B까지 / A-B
+    const d1 = start ? null : findDate(s, now);
+    if (d1) {
+      start = d1.d;
+      const rest = s.slice(d1.idx + d1.len);
+      const sep = rest.match(/^\s*(~|부터|-|–)\s*/);
+      if (sep) {
+        const r2 = rest.slice(sep[0].length);
+        // "12/8~10" 처럼 뒤 날짜가 숫자 하나면 같은 달의 날
+        const bare = r2.match(/^(\d{1,2})\s*일?(?![\d/.:시])/);
+        let d2 = null, l2 = 0;
+        const f = findDate(' ' + r2, now);
+        if (f && f.idx <= 1) { d2 = f.d; l2 = f.len + f.idx - 1; }
+        else if (bare) { d2 = new Date(start.getFullYear(), start.getMonth(), +bare[1]); if (d2 < start) d2 = new Date(start.getFullYear(), start.getMonth() + 1, +bare[1]); l2 = bare[0].length; }
+        if (d2 && d2 > start) { end = d2; const tail = r2.slice(l2).match(/^\s*까지/); cut(d1.idx, d1.len + sep[0].length + l2 + (tail ? tail[0].length : 0)); }
+        else cut(d1.idx, d1.len);
+      } else cut(d1.idx, d1.len);
+    }
+    // 시간 범위 "오후 3~5시", "3-5시"
+    const hr = !time && s.match(new RegExp('(' + AP + ')?\\s*(?<![\\d/.:])(\\d{1,2})\\s*[~\\-–]\\s*(\\d{1,2})\\s*시(?:\\s*까지)?'));
+    if (hr) {
+      const ap = hr[1] || '';
+      time = readTime([hr[0], ap, hr[2]]); endTime = readTime([hr[0], ap, hr[3]]);
+      if (endTime && time && endTime <= time && +endTime.slice(0, 2) + 12 <= 23) endTime = pad(+endTime.slice(0, 2) + 12) + endTime.slice(2);
+      cut(hr.index, hr[0].length);
+    }
+    // 시간 (시간 범위 "3시~5시"도)
+    const t1 = time ? null : s.match(TIME_RE);
+    if (t1) {
+      time = readTime(t1);
+      const after = s.slice(t1.index + t1[0].length), sep = after.match(/^\s*(~|-|–|부터)\s*/);
+      let used = t1[0].length;
+      if (sep) { const t2 = after.slice(sep[0].length).match(TIME_RE); if (t2 && t2.index === 0) { endTime = readTime(t2); const ap2 = t2[1] || t2[5] || t2[8] || t2[10]; if (!ap2 && time >= '12:00' && endTime && endTime < time && +endTime.slice(0, 2) + 12 <= 23) endTime = pad(+endTime.slice(0, 2) + 12) + endTime.slice(2); used += sep[0].length + t2[0].length; const k = after.slice(sep[0].length + t2[0].length).match(/^\s*까지/); if (k) used += k[0].length; } }
+      cut(t1.index, used);
+    }
+    if (time) s = s.replace(/(^|\s)(이따가?|있다가|좀\s*이따)(?=\s|$)/g, ' ');
+    let title = s.replace(/\s*(에|에서|까지|부터)\s+/g, ' ').replace(/^\s*(에|에서)\s/, ' ').replace(/(^|\s)(at|on)(?=\s|$)/gi, ' ').replace(/\s+/g, ' ').trim();
+    let type = '';
+    const low = title.toLowerCase();
+    for (const [t, words] of Object.entries(TYPE_HINT)) if (words.some(w => low.includes(w))) { type = t; break; }
+    if (!title) title = type || '';
+    // 애매함 판정: 규칙이 확실히 못 읽은 흔적이 있으면
+    if (LEFT_RE.test(title)) why.push('못 읽은 시간 표현');
+    if (MULTI_RE.test(title) || (/[,，]/.test(title) && /\d/.test(String(text)))) why.push('여러 일정');
+    if (title.length > 30) why.push('긴 문장');
+    return { title, start: start ? key(start) : key(now), end: end ? key(end) : null, time, endTime, type, hasDate: !!start, unsure: why.length > 0, why };
   }
-  root.NLP = { parse, key };
-})(window);
+  // "@민수" 같은 친구 부르기를 찾아서 빼냄. friends: [{id,name,email}]
+  function mentions(text, friends) {
+    const ids = [], names = [], unknown = [];
+    const rest = String(text || '').replace(/(^|\s)@([^\s@,]+)/g, (m, sp, tok) => {
+      const t = tok.replace(/(이랑|랑|하고|와|과|이와|한테|에게)$/, '').toLowerCase();
+      const f = (friends || []).find(x => { const n = String(x.name || '').toLowerCase().replace(/\s+/g, ''), e = String(x.email || '').toLowerCase().split('@')[0]; return t && (n === t || n.includes(t) || (n && t.includes(n)) || e === t || e.startsWith(t)); });
+      if (f) { if (!ids.includes(f.id)) { ids.push(f.id); names.push(f.name || f.email); } } else unknown.push(tok);
+      return ' ';
+    }).replace(/\s{2,}/g, ' ').trim();
+    return { text: rest, ids, names, unknown };
+  }
+  const api = { parse, TYPES, key, mentions };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.NLP = api;
+})(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script src="ai.js"></script>
 <script>
@@ -1279,7 +1448,7 @@ function sb(method, path, body, prefer) { return new Promise((res, rej) => { con
 const CL = () => !!(NV && NV.signedIn && NV.signedIn());
 const NCOL = { n1: '노랑', n2: '초록', n3: '분홍', n4: '파랑' }, NREV = { 노랑: 'n1', 초록: 'n2', 분홍: 'n3', 파랑: 'n4' };
 const escH = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])).replace(/\n/g, '<br>');
-let FR = [], MYCODE = '', ME = '', MYBD = null, FOLDERS = [], curFolder = '';
+let GRP = [], FR = [], MYCODE = '', ME = '', MYBD = null, FOLDERS = [], curFolder = '';
 const FPAL = ['#f5c518', '#ff7a59', '#ef5d8a', '#a873f0', '#4f8df7', '#2bb3a3', '#5cb85c', '#8d6e63'];
 const CTRY = () => { try { return localStorage.getItem('ms-country') || 'KR'; } catch (e) { return 'KR'; } };
 const OBS = () => { try { return localStorage.getItem('ms-obs') !== '0'; } catch (e) { return true; } };
@@ -1301,6 +1470,7 @@ async function loadFriends() {
   const B = {}; (bs || []).forEach(b => B[b.user_id] = b); const A = {}; (as || []).forEach(a => A[a.friend] = a.alias); MYBD = B[ME] || null;
   const P = {}; (ps || []).forEach(p => P[p.id] = p); MYCODE = (P[ME] || {}).code || '';
   FR = (fs || []).map(f => { const o = f.requester === ME ? f.addressee : f.requester, p = P[o] || {}; return { id: o, name: p.name || '', email: p.email || '', alias: A[o] || '', bday: B[o] || null, status: f.status === 'accepted' ? 'friend' : f.requester === ME ? 'sent' : 'incoming' }; });
+  try { const gs = await sb('GET', '/groups?select=id,name,emoji,color,owner,group_members(user_id,role,status)&order=created_at.asc'); GRP = (gs || []).map(g => { const ms = g.group_members || [], me = ms.find(m => m.user_id === ME) || {}; return { id: g.id, name: g.name, emoji: g.emoji, color: g.color, owner: g.owner, st: me.status || '', n: ms.filter(m => m.status === 'joined').length }; }); } catch (e) { }
 }
 async function loadCloud(from, to) {
   await loadFriends().catch(() => { });
@@ -1311,7 +1481,7 @@ async function loadCloud(from, to) {
     sb('GET', `/events?select=*,event_shares(user_id,done)&deleted=eq.false&repeat=not.is.null&start_date=lt.${to}&or=(repeat_until.is.null,repeat_until.gte.${from})&limit=500`).catch(() => [])
   ]);
   const seen = {}, a = (a0 || []).concat(rq || []).filter(r => !seen[r.id] && (seen[r.id] = 1));
-  events = (a || []).map(r => { const mine = r.user_id === ME || !ME, sh = r.event_shares || [], my = sh.find(x => x.user_id === ME); const ev = { id: r.id, nid: mine ? r.notion_page_id || '' : '', title: r.title, k: r.start_date, t: r.start_time || '', e: r.end_date && r.end_date > r.start_date ? r.end_date : null, type: r.type || '', st: r.status || '', done: !!r.done, mine, rm: r.remind == null ? null : r.remind, rp: r.repeat || '', ru: r.repeat_until || '', sk: r.repeat_skip || [], rd: r.repeat_done || [] }; if (!mine) { ev.done = !!(my && my.done); ev.from = r.user_id; ev.who = fname(r.user_id); } else if (sh.length) ev.who = sh.map(x => fname(x.user_id)).join(', '); return ev; }); events = expandRep(events, from, to);
+  events = (a || []).map(r => { const mine = r.user_id === ME || !ME, sh = r.event_shares || [], my = sh.find(x => x.user_id === ME); const ev = { id: r.id, nid: mine ? r.notion_page_id || '' : '', title: r.title, k: r.start_date, t: r.start_time || '', e: r.end_date && r.end_date > r.start_date ? r.end_date : null, type: r.type || '', st: r.status || '', done: !!r.done, mine, rm: r.remind == null ? null : r.remind, rp: r.repeat || '', ru: r.repeat_until || '', sk: r.repeat_skip || [], rd: r.repeat_done || [] }; if (!mine) { ev.done = !!(my && my.done); ev.from = r.user_id; ev.who = fname(r.user_id); } else if (sh.length) ev.who = sh.map(x => fname(x.user_id)).join(', '); const g = r.group_id && GRP.find(x => x.id === r.group_id); if (g) { ev.g = g.id; ev.gl = gname(g); ev.c = g.color; ev.who = ''; ev.gadm = !mine && g.owner === ME; } return ev; }); events = expandRep(events, from, to);
   memos = (b || []).map(r => ({ id: r.id, key: r.key, kind: r.kind === 'todo' ? '할 일' : '메모', text: r.text || '', color: NCOL[r.color] || '노랑', pin: !!r.pinned, done: !!r.done, date: r.date || null, mod: r.updated_at || '', folder: r.folder || '', title: r.title || '', made: r.created_at || r.updated_at || '' }));
   FOLDERS = (fo || []).map((f, i) => ({ id: f.id, name: f.name, color: f.color || FPAL[i % FPAL.length] }));
   if (curFolder && !FOLDERS.some(f => f.id === curFolder)) curFolder = '';
@@ -1448,7 +1618,7 @@ function row(ev, sub) {
   const tx = el('div', 'tx'); tx.append(el('div', 't', ev.title)); if (sub) tx.append(el('div', 's', sub));
   r.append(ck, tx); if (ev.t) r.append(el('span', 'tm', ev.t)); r.onclick = () => openEv(ev, 'ev'); return r;
 }
-function subOf(ev, k) { return [ev.rp ? '🔁 ' + RPN[ev.rp] : '', ev.who ? (ev.from ? '👥 ' + ev.who + '님이 공유' : '👥 ' + ev.who + '와 함께') : '', ev.e ? (ev.k < k ? `진행 중 · ~${md(ev.e)}` : `~${md(ev.e)}`) : '', ev.type, ev.st === '진행중' ? '진행중' : ''].filter(Boolean).join(' · '); }
+function subOf(ev, k) { return [ev.rp ? '🔁 ' + RPN[ev.rp] : '', ev.gl || '', ev.who ? (ev.from ? '👥 ' + ev.who + '님이 공유' : '👥 ' + ev.who + '와 함께') : '', ev.e ? (ev.k < k ? `진행 중 · ~${md(ev.e)}` : `~${md(ev.e)}`) : '', ev.type, ev.st === '진행중' ? '진행중' : ''].filter(Boolean).join(' · '); }
 
 const byT = (a, b) => (a.t || '99').localeCompare(b.t || '99');
 function emp(t, btn) { const d = el('div', 'emp', t); if (btn) { const b = el('button', null, btn[0]); b.onclick = btn[1]; d.append(b); } return d; }
@@ -1704,10 +1874,29 @@ function render() {
 let editing = null, ecol = '노랑', tday = '', twk = 0;
 let mpinOn = false;
 function openSheet(m, pre) {
+  $('mtr').hidden = true; trTxt = '';
   editing = m; ecol = m ? m.color : '노랑'; $('mt').value = m ? m.text : (pre || ''); $('mtt').value = m ? (m.title || '') : ''; $('mtt').hidden = !CL(); mpinOn = !!(m && m.pin); $('mpin').setAttribute('aria-pressed', mpinOn); $('mpin').hidden = !CL(); $('mdel').hidden = !m || !CL() || !m.id; const mf = $('mf'); mf.hidden = !CL() || !FOLDERS.length; mf.length = 1; FOLDERS.forEach(f => mf.append(new Option('📁 ' + f.name, f.id))); mf.value = m ? (m.folder || '') : curFolder; paintSw(); $('sheet').hidden = false; setTimeout(() => (m || !CL() ? $('mt') : $('mtt')).focus(), 50);
 }
 function paintSw() { const s = $('sw'); s.textContent = ''; Object.entries(MCOL).forEach(([n, c]) => { const b = el('button'); b.style.setProperty('--mc', c); b.setAttribute('aria-label', n); b.setAttribute('aria-pressed', n === ecol); b.onclick = () => { ecol = n; paintSw(); }; s.append(b); }); $('mt').style.setProperty('--mc', MCOL[ecol]); }
 $('mc').onclick = $('mx').onclick = () => { $('sheet').hidden = true; };
+// 메모 번역 (내 AI 키로)
+let trTxt = '';
+$('mtrb').onclick = () => {
+  const t = $('mt').value.trim(); if (!t) return flash('번역할 내용을 먼저 적어 주세요', true);
+  if (!aiReady()) return flash('번역은 AI 키가 있어야 해요. 설정 → AI 정리에서 넣어 주세요', true, ['설정 열기', () => { $('sheet').hidden = true; openSet(); setStab('ai'); }]);
+  let last = ''; try { last = localStorage.getItem('ms-trl') || ''; } catch (e) { }
+  const hangul = (t.match(/[가-힣]/g) || []).length > t.length / 4, cur = last && !(last === 'ko' && hangul) ? last : (hangul ? 'en' : 'ko');
+  pick('어떤 말로 바꿀까요?', Object.entries(AI.LANGS).map(([k, n]) => [n, k]), cur, async to => {
+    try { localStorage.setItem('ms-trl', to); } catch (e) { }
+    $('mtr').hidden = false; $('mtrl').textContent = AI.LANGS[to] + '로 바꾸는 중…'; $('mtrt').textContent = ''; $('mtr').classList.add('busy'); trTxt = '';
+    const r = await aiRun(t, { prompt: AI.promptTr(t, to), json: false, as: 'text' }); $('mtr').classList.remove('busy');
+    if (!r.ok || !r.text) { $('mtrl').textContent = '번역하지 못했어요'; $('mtrt').textContent = r.msg || ''; return; }
+    trTxt = r.text; $('mtrl').textContent = AI.LANGS[to]; $('mtrt').textContent = r.text;
+  });
+};
+$('mtrx').onclick = () => { $('mtr').hidden = true; };
+$('mtra').onclick = () => { if (!trTxt) return; $('mt').value = $('mt').value.replace(/\s+$/, '') + '\n\n' + trTxt; $('mtr').hidden = true; flash('아래에 붙였어요. 저장을 눌러 주세요'); };
+$('mtrr').onclick = () => { if (!trTxt) return; const old = $('mt').value; $('mt').value = trTxt; $('mtr').hidden = true; flash('바꿨어요. 저장을 눌러 주세요', false, ['되돌리기', () => { $('mt').value = old; }]); };
 $('mpin').onclick = () => { mpinOn = !mpinOn; $('mpin').setAttribute('aria-pressed', mpinOn); };
 $('mdel').onclick = async () => {
   const m = editing; if (!m) return; const path = '/notes?id=eq.' + m.id;
@@ -1753,21 +1942,44 @@ function paintChips(typed) {
   if (dateOv && !opts.some(o => o[1] === dateOv)) opts.unshift([md(dateOv), dateOv]);
   D.classList.toggle('dim', !!typed); D.append(el('span', 'lb', '날짜'));
   opts.forEach(([n, k]) => { const b = el('button', null, n); b.type = 'button'; b.setAttribute('aria-pressed', !typed && dateOv === k); b.onclick = () => { dateOv = dateOv === k ? null : k; preview(); $('q').focus(); }; D.append(b); });
-  const fr = FR.filter(f => f.status === 'friend'); F.hidden = amode !== 'ev' || !fr.length;
-  if (!F.hidden) { F.append(el('span', 'lb', '함께')); fr.forEach(f => { const nm = String(f.alias || f.name || (f.email || '').split('@')[0]).replace(/\s+/g, ''), b = el('button', null, '@' + nm); b.type = 'button'; b.onclick = () => { const q = $('q'); if (!q.value.includes('@' + nm)) q.value = (q.value.trim() + ' @' + nm).trim() + ' '; preview(); q.focus(); }; F.append(b); }); }
+  const fr = FR.filter(f => f.status === 'friend'), gj = GRP.filter(g => g.st === 'joined'); F.hidden = amode !== 'ev' || (!fr.length && !gj.length);
+  if (!F.hidden) { F.append(el('span', 'lb', '함께')); gj.forEach(g => { const tg = '#' + g.name.replace(/\s+/g, ''), b = el('button', null, g.emoji + ' ' + g.name); b.type = 'button'; b.onclick = () => { const q = $('q'); q.value = q.value.replace(/(^|\s)#\S+/g, ' ').replace(/\s{2,}/g, ' ').trim(); if (!b.getAttribute('aria-pressed') || b.getAttribute('aria-pressed') === 'false') q.value = (q.value + ' ' + tg).trim() + ' '; preview(); q.focus(); }; b.setAttribute('aria-pressed', $('q').value.includes(tg)); F.append(b); }); fr.forEach(f => { const nm = String(f.alias || f.name || (f.email || '').split('@')[0]).replace(/\s+/g, ''), b = el('button', null, '@' + nm); b.type = 'button'; b.onclick = () => { const q = $('q'); if (!q.value.includes('@' + nm)) q.value = (q.value.trim() + ' @' + nm).trim() + ' '; preview(); q.focus(); }; F.append(b); }); }
 }
 function preview() {
   const v = $('q').value.trim(); pv.className = 'pv'; pv.textContent = '';
   if (!v) { paintChips(false); pv.append(el('span', 'hint', amode === 'td' ? '한 줄로 써요. 날짜를 쓰면 그날 할 일이 돼요.' : '한 줄로 써요. 날짜·시간은 알아서 읽어요.')); $('go').disabled = true; return; }
   $('go').disabled = false;
-  const mt = amode === 'ev' ? mentions(v, FR.filter(f => f.status === 'friend')) : { text: v, names: [], unknown: [] }; const r0 = NLP.parse(mt.text); paintChips(r0.hasDate); const r = applyOv(r0);
+  const mt = amode === 'ev' ? mentions(v, FR.filter(f => f.status === 'friend')) : { text: v, names: [], unknown: [] }; const gt = amode === 'ev' ? gtag(mt.text) : { text: mt.text }; mt.text = gt.text; const r0 = readQ(mt.text); paintChips(r0.hasDate); const r = applyOv(r0);
   const rp0 = amode === 'ev' ? repOf(r.title) : null; if (rp0) r.title = rp0.text;
   pv.append(el('b', null, r.title || '(제목)')); if (rp0) pv.append(el('span', 'cp', '🔁 ' + RPN[rp0.rp]));
   if (amode === 'ev' && r.type) { const t = el('span', 'tag', r.type); t.style.setProperty('--c', TC[r.type]); pv.append(t); }
   const date = amode === 'td' && !r.hasDate ? '날짜 없음' : md(r.start) + (r.end ? ' ~ ' + md(r.end) : '') + (r.hasDate ? '' : ' (오늘)');
   pv.append(el('span', 'cp', '📅 ' + date)); if (amode === 'ev' && r.time) pv.append(el('span', 'cp', '🕒 ' + hm(r.time) + (r.endTime ? ' ~ ' + hm(r.endTime) : '')));
   if (amode === 'ev') { const tm = !!r.time, o = rmOpts(tm).find(x => x[1] === addRm) || rmOpts(tm)[0], c = el('button', 'cp rmc', '🔔 ' + o[0].replace('기본 · ', '')); c.type = 'button'; c.onclick = () => pick('알림', rmOpts(tm), addRm, v => { addRm = v; preview(); }, tm ? '시간 있는 일정' : '종일 일정'); pv.append(c); }
+  if (r.ai) pv.append(el('span', 'cp aiq', '✨ AI가 읽었어요')); else if (r.unsure && aiReady()) pv.append(el('span', 'hint aiq', '✨ 넣기 전에 AI가 한 번 더 읽어요'));
+  if (gt.g) { const c = el('span', 'cp', gname(gt.g) + ' 모두에게'); c.style.background = 'color-mix(in srgb,' + gt.g.color + ' 24%,var(--card2))'; pv.append(c); } if (gt.unknown) { const u = el('span', 'cp', '⚠ #' + gt.unknown + ' 모임 없음'); u.style.color = 'var(--late)'; pv.append(u); }
   if (mt.names.length) pv.append(el('span', 'cp', '👥 ' + mt.names.join(', '))); if (mt.unknown.length) { const u = el('span', 'cp', '⚠ @' + mt.unknown[0] + ' 친구 없음'); u.style.color = 'var(--late)'; pv.append(u); }
+}
+// 한 줄 입력: 규칙 먼저, 애매하면 AI (내 키가 있을 때만). 저장 전에 미리보기로 한 번 보여 줌
+let aiQ = null;
+const aiReady = () => { try { const c = aiConf(); return !!(AI.PROVIDERS[c.provider] && c.hasKey) && navigator.onLine !== false; } catch (e) { return false; } };
+function readQ(text) {
+  const r = NLP.parse(text);
+  if (!aiQ || aiQ.v !== text || !aiQ.one) return r;
+  const x = aiQ.one;
+  return { title: x.title || r.title, start: x.date || r.start, end: x.date ? (x.end || null) : r.end, time: x.time || (x.date ? '' : r.time), endTime: x.time ? x.endTime : r.endTime, type: x.type || r.type, hasDate: !!x.date || r.hasDate, ai: true };
+}
+// 애매해서 AI에게 물어봤으면 true (이번엔 저장하지 않고 미리보기만 바꿈)
+async function aiCheck(text) {
+  if (aiQ && aiQ.v === text) return false;
+  if (!NLP.parse(text).unsure || !aiReady()) return false;
+  const q0 = $('q').value, g = $('go'), t0 = g.textContent; g.disabled = true; g.textContent = '읽는 중…'; g.classList.add('busy');
+  const res = await aiRun(text, { prompt: AI.prompt1(text), as: 'one' });
+  g.disabled = false; g.textContent = t0; g.classList.remove('busy');
+  if ($('q').value !== q0) return true; // 그새 글을 바꿨으면 그냥 둠
+  if (res.ok && res.one && (res.one.title || res.one.date)) { aiQ = { v: text, one: res.one }; preview(); flash('✨ AI가 읽었어요. 맞으면 한 번 더 눌러 넣어요'); }
+  else { aiQ = { v: text }; preview(); flash((res.msg || 'AI가 못 읽었어요.') + ' 한 번 더 누르면 보이는 대로 넣어요', true); }
+  return true;
 }
 let addRm = null;
 function openAdd(k, mode) {
@@ -1777,14 +1989,15 @@ document.querySelectorAll('#amode button').forEach(b => b.onclick = () => { if (
 $('addx').onclick = () => { $('add').hidden = true; };
 $('fab').onclick = () => { const T = key(new Date()); if (view === 'memo') return msub === 'td' ? openAdd(null, 'td') : openSheet(null); openAdd(view === 'cal' ? sel : (tday && tday !== T ? tday : null)); };
 document.querySelectorAll('.sh').forEach(x => x.addEventListener('click', e => { if (e.target === x) x.hidden = true; }));
-function done(msg) { $('q').value = ''; dateOv = null; $('add').hidden = true; flash(msg); try { NV.refreshWidget(); } catch (e) { } render(); setTimeout(load, 1500); }
+function done(msg) { $('q').value = ''; dateOv = null; aiQ = null; $('add').hidden = true; flash(msg); try { NV.refreshWidget(); } catch (e) { } render(); setTimeout(load, 1500); }
 $('q').addEventListener('input', preview);
 try { if (NV && NV.canVoice && NV.canVoice()) { $('mic').hidden = false; $('mic').onclick = () => { $('mic').classList.add('on'); NV.voice(); }; } } catch (e) { }
 window.voiceQuick = (t, err) => { $('mic').classList.remove('on'); if (err) { try { flash(err); } catch (e) { } return; } if (!t) return; if ($('add').hidden) window.focusQuick(); const q = $('q'); q.value = (q.value.trim() ? q.value.trim() + ' ' : '') + t; q.dispatchEvent(new Event('input')); };
 $('qf').addEventListener('submit', async ev => {
   ev.preventDefault(); const v = $('q').value.trim(); if (!v || !NV) return; if (!CL() && !NV.getToken()) { $('add').hidden = true; return openSet(); }
   if (amode === 'td') {
-    const r = applyOv(NLP.parse(v)), text = r.title || v, date = r.hasDate ? r.start : null; $('go').disabled = true;
+    if (await aiCheck(v)) return;
+    const r = applyOv(readQ(v)), text = r.title || v, date = r.hasDate ? r.start : null; $('go').disabled = true;
     try {
       if (CL()) await sb('POST', '/notes', { key: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), kind: 'todo', text, html: escH(text), color: 'n1', date }, 'return=minimal');
       else await api('POST', '/pages', { parent: { type: 'data_source_id', data_source_id: MEMO }, properties: { '제목': { title: rt(text) }, '내용': { rich_text: rt(text) }, '종류': { select: { name: '할 일' } } } });
@@ -1794,7 +2007,9 @@ $('qf').addEventListener('submit', async ev => {
     $('go').disabled = false; return;
   }
   const mt = mentions(v, FR.filter(f => f.status === 'friend')); if (mt.unknown.length) return flash(`@${mt.unknown[0]} 친구를 찾지 못했어요. 설정 → 친구에서 먼저 추가해 주세요.`, true);
-  const r = applyOv(NLP.parse(mt.text)); const rp0 = repOf(r.title); if (rp0) r.title = rp0.text; if (!r.title) return flash('내용을 적어 주세요', true);
+  const gt = gtag(mt.text); mt.text = gt.text; if (gt.unknown) return flash(`#${gt.unknown} 모임을 찾지 못했어요. 설정 → 친구 → 모임에서 만들 수 있어요.`, true);
+  if (await aiCheck(mt.text)) return;
+  const r = applyOv(readQ(mt.text)); const rp0 = repOf(r.title); if (rp0) r.title = rp0.text; if (!r.title) return flash('내용을 적어 주세요', true);
   const off = (k => { const m = -new Date(k + 'T12:00:00').getTimezoneOffset(), a = Math.abs(m); return (m >= 0 ? '+' : '-') + pad(Math.floor(a / 60)) + ':' + pad(a % 60); })(r.start);
   const at = (k, t) => t ? `${k}T${t}:00${off}` : k;
   const dt = { start: at(r.start, r.time) };
@@ -1805,11 +2020,11 @@ $('qf').addEventListener('submit', async ev => {
   try {
     if (CL()) {
       let nid = null; if (NV.getToken()) { try { const j = await api('POST', '/pages', { parent: { type: 'data_source_id', data_source_id: CAL }, properties: p }); nid = plain(j.id); } catch (e) { } }
-      const made = await sb('POST', '/events', { title: r.title, start_date: r.start, end_date: r.end || null, start_time: r.time || '', end_time: r.endTime || '', type: r.type || '', status: '할 일', done: false, color: TC[r.type] || '', notion_page_id: nid, source: nid ? 'notion' : 'app', repeat: rp0 ? rp0.rp : null, remind: addRm }, 'return=representation');
-      if (mt.ids.length) await sb('POST', '/event_shares', mt.ids.map(u => ({ event_id: (made[0] || made).id, user_id: u })), 'return=minimal');
+      const made = await sb('POST', '/events', { title: r.title, start_date: r.start, end_date: r.end || null, start_time: r.time || '', end_time: r.endTime || '', type: r.type || '', status: '할 일', done: false, color: TC[r.type] || '', notion_page_id: nid, source: nid ? 'notion' : 'app', repeat: rp0 ? rp0.rp : null, remind: addRm, group_id: gt.g ? gt.g.id : null }, 'return=representation');
+      if (mt.ids.length) await sb('POST', '/event_shares?on_conflict=event_id,user_id', mt.ids.map(u => ({ event_id: (made[0] || made).id, user_id: u })), 'resolution=ignore-duplicates,return=minimal');
     } else await api('POST', '/pages', { parent: { type: 'data_source_id', data_source_id: CAL }, properties: p });
     events.push({ id: '', title: r.title, k: r.start, t: r.time, e: r.end, type: r.type, st: '할 일', done: false, rm: addRm }); addRm = null;
-    done(`✓ ${md(r.start)}${rp0 ? ' · 🔁 ' + RPN[rp0.rp] : ''} "${r.title}" 넣었어요` + (mt.names.length ? ` · 👥 ${mt.names.join(', ')}님에게도` : ''));
+    done(`✓ ${md(r.start)}${rp0 ? ' · 🔁 ' + RPN[rp0.rp] : ''} "${r.title}" 넣었어요` + (gt.g ? ` · ${gname(gt.g)} 모두에게` : '') + (mt.names.length ? ` · 👥 ${mt.names.join(', ')}님에게도` : ''));
   } catch (e) { flash('넣지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.', true); }
   $('go').disabled = false;
 });
@@ -1820,14 +2035,15 @@ function openEv(x, kind) {
   if (x.ext) return flash('📅 ' + x.type + ' 캘린더 일정이에요' + (x.loc ? ' · ' + x.loc : '') + ' · 구글·애플에서 고쳐 주세요'); if (x.bday) return flash('🎂 ' + x.title + ' · 친구가 등록한 생일이에요');
   if (!CL()) return flash('노션 모드에서는 PC 앱에서 고칠 수 있어요');
   if (!x.id) return flash('방금 넣은 항목이에요. 잠시 후 다시 눌러 주세요');
-  evCur = x; evKind = kind; const td = kind === 'td', ro = !td && !!x.from;
-  $('evh').textContent = td ? '할 일' : ro ? '공유받은 일정' : '일정';
+  evCur = x; evKind = kind; const td = kind === 'td', ro = !td && !!x.from && !x.gadm;
+  $('evh').textContent = td ? '할 일' : x.gl ? '모임 일정' : ro ? '공유받은 일정' : '일정';
   $('evt').value = td ? x.text.split('\n')[0] : x.title; $('evt').readOnly = ro;
   $('evd').value = td ? (x.date || '') : (x.k0 || x.k); $('evd').disabled = ro;
   $('evtl').hidden = td; $('evtm').value = x.t || ''; $('evtm').disabled = ro; $('evtc').hidden = ro;
   $('everow').hidden = td; $('eve').value = (x.rp ? x.e0 : x.e) || ''; $('eve').disabled = ro;
   evType = x.type || ''; $('evty').hidden = td; paintTy(ro); evRm = td ? null : (x.rm == null ? null : x.rm); paintRm();
   $('evi').textContent = td ? '날짜를 비우면 날짜 없는 할 일이 돼요.' : x.from ? `👥 ${x.who}님이 공유한 일정이에요. 완료 표시만 할 수 있어요.` : x.who ? `👥 ${x.who}와 함께하는 일정이에요.` : '';
+  if (!td && x.gl) $('evi').textContent = `${x.gl} 모임 일정이에요. ` + (ro ? '완료 표시만 할 수 있어요.' : x.gadm ? '모임장이라 고칠 수 있어요.' : '고치면 모임 사람 모두에게 바뀌어요.');
   evRp = td ? '' : (x.rp || ''); $('evru').value = x.ru || ''; paintRp(ro); $('evrp').hidden = td || ro; $('evdel1').hidden = td || ro || !x.rp; $('evdel').textContent = x.rp ? '전체 삭제' : '삭제';
   if (!td && x.rp) $('evi').textContent = (x.from ? $('evi').textContent + ' ' : '') + `🔁 ${RPN[x.rp]} 반복돼요. 고치면 모든 날에 적용돼요.`;
   $('evdel').hidden = ro; $('evsv').hidden = ro; $('evdone').textContent = x.done ? '완료 취소' : '✓ 완료';
@@ -1896,7 +2112,94 @@ function paintFR() {
   FR.filter(x => x.status === 'incoming').forEach(x => item(x, '친구 요청이 왔어요', [['수락', () => sb('PATCH', `/friendships?requester=eq.${x.id}&addressee=eq.${ME}`, { status: 'accepted' }, 'return=minimal'), 1], ['거절', () => del(x.id)]]));
   FR.filter(x => x.status === 'friend').forEach(x => item(x, x.bday ? `🎂 ${x.bday.lunar ? '음력 ' : ''}${x.bday.month}월 ${x.bday.day}일` : '친구', [['별명', null], ['끊기', () => del(x.id)]]));
   FR.filter(x => x.status === 'sent').forEach(x => item(x, '수락 기다리는 중', [['취소', () => del(x.id)]]));
+  paintGR();
 }
+
+// ---- 모임 ----
+const GPAL = ['#7c6cf2', '#3182f6', '#2bb3a3', '#f5a524', '#e5484d', '#ff8ec7'];
+let grOpen = '', grCol = GPAL[0], grSel = [];
+const gname = g => g.emoji + ' ' + g.name;
+const gkey = s => String(s || '').toLowerCase().replace(/\s+/g, '');
+// "#밴드" 찾아서 빼냄 (들어가 있는 모임만)
+function gtag(text) {
+  let g = null, unknown = '';
+  const rest = String(text || '').replace(/(^|\s)#([^\s#@,]+)/g, (m, sp, tok) => {
+    const t = gkey(tok.replace(/(이랑|랑|하고|에서|에|모임)$/, ''));
+    const f = GRP.filter(x => x.st === 'joined').find(x => gkey(x.name) === t) || GRP.filter(x => x.st === 'joined').find(x => t && gkey(x.name).startsWith(t));
+    if (f) { if (!g) g = f; } else if (!unknown) unknown = tok;
+    return ' ';
+  }).replace(/\s{2,}/g, ' ').trim();
+  return { text: rest, g, unknown };
+}
+function paintGR() {
+  const L = $('grl'); if (!L) return; L.textContent = '';
+  const inv = GRP.filter(g => g.st === 'invited'), mine = GRP.filter(g => g.st === 'joined');
+  inv.forEach(g => { const r = el('div', 'grit'); const e = el('span', 'ge', g.emoji); r.style.setProperty('--gc', g.color); const m = el('div', 'gm'); m.append(el('b', null, g.name), el('small', null, '모임 초대가 왔어요'));
+    const bt = el('div', 'gbt'), ok = el('button', 'pri', '수락'), no = el('button', null, '거절');
+    ok.onclick = async () => { ok.disabled = true; try { await sb('PATCH', `/group_members?group_id=eq.${g.id}&user_id=eq.${ME}`, { status: 'joined' }, 'return=minimal'); flash(`${gname(g)} 모임에 들어갔어요`); } catch (e) { flash('수락하지 못했어요', true); } await loadFriends().catch(() => { }); paintGR(); load(true); };
+    no.onclick = async () => { no.disabled = true; try { await sb('DELETE', `/group_members?group_id=eq.${g.id}&user_id=eq.${ME}`, null, 'return=minimal'); } catch (e) { } await loadFriends().catch(() => { }); paintGR(); };
+    bt.append(ok, no); r.append(e, m, bt); L.append(r); });
+  mine.forEach(g => {
+    const r = el('button', 'grit'); r.type = 'button'; r.style.setProperty('--gc', g.color); r.setAttribute('aria-expanded', grOpen === g.id);
+    const m = el('div', 'gm'); m.append(el('b', null, g.name), el('small', null, `${g.n}명${g.owner === ME ? ' · 내가 모임장' : ''}`));
+    r.append(el('span', 'ge', g.emoji), m, SVG('chev')); r.onclick = () => { grOpen = grOpen === g.id ? '' : g.id; paintGR(); };
+    L.append(r); if (grOpen === g.id) L.append(grDetail(g));
+  });
+  if (!GRP.length) L.append(el('div', 'small', '아직 모임이 없어요. 밴드, 스터디처럼 자주 같이 하는 친구들을 묶어 두면 일정을 한 번에 나눌 수 있어요.'));
+}
+function grDetail(g) {
+  const d = el('div', 'grdet'), list = el('div'); list.append(el('div', 'small', '불러오는 중…')); d.append(list);
+  const admin = g.owner === ME;
+  sb('POST', '/rpc/group_roster', { g: g.id }).then(rs => { list.textContent = ''; (rs || []).forEach(u => { const row = el('div', 'mem'); const nm = u.user_id === ME ? '나' : (FR.find(f => f.id === u.user_id) || {}).alias || u.name;
+    row.append(el('span', null, nm), el('small', null, u.role === 'owner' ? '모임장' : u.status === 'invited' ? '초대 보냄' : ''));
+    if (admin && u.role !== 'owner') { const k = el('button', null, u.status === 'invited' ? '취소' : '내보내기'); k.onclick = async () => { k.disabled = true; try { await sb('DELETE', `/group_members?group_id=eq.${g.id}&user_id=eq.${u.user_id}`, null, 'return=minimal'); } catch (e) { flash('하지 못했어요', true); } await loadFriends().catch(() => { }); paintGR(); }; row.append(k); }
+    list.append(row); }); }).catch(() => { list.textContent = '사람 목록을 불러오지 못했어요'; });
+  const acts = el('div', 'acts');
+  if (admin) {
+    const add = el('button', null, '＋ 친구 초대'); add.onclick = () => grInvite(g, d); acts.append(add);
+    const del = el('button', 'dang', '모임 삭제'); del.onclick = async () => { if (!del.classList.contains('arm')) { del.classList.add('arm'); del.textContent = '한 번 더 누르면 삭제돼요'; setTimeout(() => { del.classList.remove('arm'); del.textContent = '모임 삭제'; }, 3000); return; }
+      try { await sb('DELETE', '/groups?id=eq.' + g.id, null, 'return=minimal'); flash(`${gname(g)} 모임을 지웠어요. 일정은 내 달력에 남아요`); } catch (e) { flash('지우지 못했어요', true); } grOpen = ''; await loadFriends().catch(() => { }); paintGR(); load(true); }; acts.append(del);
+  } else {
+    const out = el('button', 'dang', '모임 나가기'); out.onclick = async () => { if (!out.classList.contains('arm')) { out.classList.add('arm'); out.textContent = '한 번 더 누르면 나가요'; setTimeout(() => { out.classList.remove('arm'); out.textContent = '모임 나가기'; }, 3000); return; }
+      try { await sb('DELETE', `/group_members?group_id=eq.${g.id}&user_id=eq.${ME}`, null, 'return=minimal'); flash(`${gname(g)} 모임에서 나왔어요`); } catch (e) { flash('나가지 못했어요', true); } grOpen = ''; await loadFriends().catch(() => { }); paintGR(); load(true); }; acts.append(out);
+  }
+  d.append(acts); return d;
+}
+function grInvite(g, d) {
+  const old = d.querySelector('.grinv'); if (old) return old.remove();
+  const box = el('div', 'grinv grfr'); box.style.marginTop = '8px'; const sel = [];
+  const fr = FR.filter(f => f.status === 'friend');
+  sb('POST', '/rpc/group_roster', { g: g.id }).then(rs => { const ids = (rs || []).map(u => u.user_id); const left = fr.filter(f => !ids.includes(f.id));
+    if (!left.length) { box.append(el('div', 'small', '초대할 수 있는 친구가 없어요. 모임에는 친구만 초대할 수 있어요.')); return; }
+    left.forEach(f => { const b = el('button', null, f.alias || f.name || '친구'); b.type = 'button'; b.setAttribute('aria-pressed', false); b.onclick = () => { const i = sel.indexOf(f.id); if (i < 0) sel.push(f.id); else sel.splice(i, 1); b.setAttribute('aria-pressed', i < 0); }; box.append(b); });
+    const go = el('button', null, '초대 보내기'); go.style.cssText = 'background:var(--acc);color:#1d1d1f;border-color:transparent;font-weight:700';
+    go.onclick = async () => { if (!sel.length) return; go.disabled = true; try { await sb('POST', '/group_members', sel.map(u => ({ group_id: g.id, user_id: u })), 'return=minimal'); flash(`${sel.length}명에게 초대를 보냈어요`); } catch (e) { flash(/30명/.test(e.message || '') ? '모임은 30명까지예요' : '초대하지 못했어요', true); } await loadFriends().catch(() => { }); paintGR(); };
+    box.append(go); });
+  d.append(box);
+}
+function grForm(open) {
+  $('grf').hidden = !open; $('grnew').hidden = open; if (!open) return;
+  $('grn').value = ''; $('grm').textContent = ''; grSel = []; grCol = GPAL[0];
+  const P = $('grc'); P.textContent = ''; GPAL.forEach(c => { const b = el('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.style.setProperty('--c', c); b.setAttribute('aria-checked', c === grCol); b.setAttribute('aria-label', '색'); b.onclick = () => { grCol = c; P.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', x === b)); }; P.append(b); });
+  const F = $('grfr'); F.textContent = ''; const fr = FR.filter(f => f.status === 'friend');
+  if (!fr.length) F.append(el('div', 'small', '먼저 친구를 추가해 주세요. 친구 없이 만들고 나중에 초대해도 돼요.'));
+  fr.forEach(f => { const b = el('button', null, f.alias || f.name || '친구'); b.type = 'button'; b.setAttribute('aria-pressed', false); b.onclick = () => { const i = grSel.indexOf(f.id); if (i < 0) grSel.push(f.id); else grSel.splice(i, 1); b.setAttribute('aria-pressed', i < 0); }; F.append(b); });
+  setTimeout(() => $('grn').focus(), 50);
+}
+$('grnew').onclick = () => grForm(true);
+$('grx').onclick = () => grForm(false);
+$('grs').onclick = async () => {
+  const name = $('grn').value.trim().slice(0, 20), emoji = ($('gre').value.trim() || '👥').slice(0, 4);
+  if (!name) { $('grm').textContent = '모임 이름을 적어 주세요'; return $('grn').focus(); }
+  if (/[#@\s]/.test(name) && /[#@]/.test(name)) { $('grm').textContent = '이름에 # @ 는 쓸 수 없어요'; return; }
+  $('grs').disabled = true;
+  try {
+    const g = ((await sb('POST', '/groups', { name, emoji, color: grCol }, 'return=representation')) || [])[0];
+    if (g && grSel.length) await sb('POST', '/group_members', grSel.map(u => ({ group_id: g.id, user_id: u })), 'return=minimal');
+    flash(`${emoji} ${name} 모임을 만들었어요${grSel.length ? ' · ' + grSel.length + '명 초대' : ''}`); grForm(false); if (g) grOpen = g.id;
+  } catch (e) { $('grm').textContent = /20개/.test(e.message || '') ? '모임은 20개까지 만들 수 있어요' : '만들지 못했어요. 인터넷 연결을 확인해 주세요.'; }
+  $('grs').disabled = false; await loadFriends().catch(() => { }); paintGR();
+};
 function aliasEdit(r, x) {
   const w = el('div'); w.style.cssText = 'display:flex;gap:6px;padding:8px 0;border-top:1px solid var(--line)'; const i = el('input', 'fin'); i.maxLength = 30; i.value = x.alias || ''; i.placeholder = x.name || '별명';
   const ok = el('button', null, '저장'); ok.style.cssText = 'min-height:40px;padding:0 12px;border-radius:10px;background:var(--acc);color:#1d1d1f;font-weight:700';
@@ -1979,10 +2282,11 @@ $('aisv').onclick = async () => {
   $('aih').textContent = '시험 중…'; const r = await aiRun('내일 오후 3시 팀 회의');
   $('aih').textContent = r.ok ? '✓ 연결됐어요! 시험 결과: ' + ((r.items[0] || {}).title || '') : '⚠ ' + r.msg;
 };
-async function aiRun(text) {
+async function aiRun(text, opt) {
   const c = aiConf(); if (!AI.PROVIDERS[c.provider] || !c.hasKey) return { ok: false, msg: '⚙ 설정에서 AI를 골라 키를 넣어 주세요.' };
-  const rq = AI.request(c.provider, '__KEY__', c.model, text);
-  try { const j = await aiCall(rq.url, rq.headers, rq.body); return { ok: true, items: AI.items(AI.textOf(c.provider, j)) }; }
+  opt = opt || {};
+  const rq = AI.request(c.provider, '__KEY__', c.model, text, null, opt.prompt ? { prompt: opt.prompt, json: opt.json !== false } : null);
+  try { const j = await aiCall(rq.url, rq.headers, rq.body), t = AI.textOf(c.provider, j); return opt.as === 'one' ? { ok: true, one: AI.item1(t) } : opt.as === 'text' ? { ok: true, text: AI.plain(t) } : { ok: true, items: AI.items(t) }; }
   catch (e) { return { ok: false, msg: e.status != null && e.raw !== undefined ? AI.errorOf(e.status, e.raw) : AI.errorOf(e.status || 0, { message: e.message }) }; }
 }
 let aiItems = [];
@@ -2103,7 +2407,7 @@ $('evtm').addEventListener('input', () => { if (evRm != null && !(($('evtm').val
 if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.openDay != null) window.openDay(e.data.openDay); });
 if (/^#d=\d{4}-\d{2}-\d{2}$/.test(location.hash)) { const k = location.hash.slice(3); history.replaceState(null, '', location.pathname + location.search); setTimeout(() => window.openDay(k), 300); }
 
-const APPV = '0.15.0'; try { $('appv').textContent = '데이링크 ' + APPV; } catch (e) { }
+const APPV = '0.15.2'; try { $('appv').textContent = '데이링크 ' + APPV; } catch (e) { }
 const openU = u => { try { if (NV && NV.openUrl) return NV.openUrl(u); } catch (e) { } window.open(u, '_blank'); };
 function fnCall(path, body) { return new Promise((res, rej) => { const id = 'f' + (++cbn); cbs[id] = (e, j) => e ? rej(e) : res(j); NV.cloud(id, 'POST', '/functions/v1/' + path, JSON.stringify(body || {}), ''); }); }
 $('pvl').onclick = e => { e.preventDefault(); openU('https://miamte.github.io/memosticker/privacy/'); };
@@ -2132,7 +2436,7 @@ const SVG = (n, c) => { const s = document.createElementNS('http://www.w3.org/20
 const ymd = k => { const d = new Date(k + 'T00:00:00'); return `${d.getMonth() + 1}. ${d.getDate()}. (${DOW[d.getDay()]})`; };
 const mdl = k => { const d = new Date(k + 'T00:00:00'); return `${d.getMonth() + 1}월 ${d.getDate()}일`; };
 let JUST = '', srOpen = false, curDay = '';
-function sub2(ev, k) { return [ev.rp ? RPN[ev.rp] + ' 반복' : '', ev.who ? (ev.from ? ev.who + '님이 공유' : ev.who + '와 함께') : '', ev.e ? (ev.k < k ? '진행 중 · ' + md(ev.e) + '까지' : md(ev.e) + '까지') : '', ev.type].filter(Boolean).join(' · '); }
+function sub2(ev, k) { return [ev.rp ? RPN[ev.rp] + ' 반복' : '', ev.gl || '', ev.who ? (ev.from ? ev.who + '님이 공유' : ev.who + '와 함께') : '', ev.e ? (ev.k < k ? '진행 중 · ' + md(ev.e) + '까지' : md(ev.e) + '까지') : '', ev.type].filter(Boolean).join(' · '); }
 function ckBtn(done, label, onTap, jd) {
   const b = el('button', 'ckb' + (jd ? ' jd' : '')); b.setAttribute('aria-label', label); b.append(SVG('check'));
   b.onclick = e => { e.stopPropagation(); try { navigator.vibrate && navigator.vibrate(10); } catch (er) { } onTap(); }; return b;
